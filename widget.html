@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tronergy live TRON energy price — embeddable widget</title>
+<meta name="description" content="Embeddable live TRON energy price card: 65,000 and 131,000 energy, savings vs burning TRX, 24h low. Data from Tronergy's public API.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--te-orange:#ff6a1a;--fg:#0e0e10;--muted:#6b6b76;--line:#e6e6ea;--bg:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--fg);background:transparent}
+  .w{max-width:520px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+  .brand{font-weight:700;letter-spacing:.08em;font-size:12px}
+  .stamp{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .lbl{color:var(--muted)}
+  .val{font-weight:650;font-variant-numeric:tabular-nums}
+  .price{font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .price small{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+  .save{color:#0a7d3b;font-weight:700}
+  .foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:11px;color:var(--muted)}
+  .foot a{color:var(--te-orange);text-decoration:none;font-weight:600}
+  .err{color:#b00020;font-size:12px}
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <div class="top">
+    <span class="brand">TRONERGY · LIVE PRICE</span>
+    <span class="stamp" id="stamp">loading…</span>
+  </div>
+  <div class="row"><span class="lbl">USDT transfer · 65,000 energy</span><span class="val price" id="p65">—</span></div>
+  <div class="row"><span class="lbl">New holder · 131,000 energy</span><span class="val" id="p131">—</span></div>
+  <div class="row"><span class="lbl">Burned without energy</span><span class="val">6.5 · 13 TRX</span></div>
+  <div class="row"><span class="lbl">You save vs burning</span><span class="val save" id="save">—</span></div>
+  <div class="row"><span class="lbl">Lowest in last 24h (65k)</span><span class="val" id="low24">—</span></div>
+  <div class="foot">
+    <span>Energy only. Bandwidth and activation extra when needed.</span>
+    <a href="https://tronergy.io/price" target="_blank" rel="noopener">tronergy.io/price ↗</a>
+  </div>
+</div>
+<script>
+const API='https://apiv2.tronergy.io/api/relayer_tron/public';
+const $=id=>document.getElementById(id);
+const trx=n=>Number(n).toFixed(2);
+(async()=>{
+  try{
+    const [r65,r131,h]=await Promise.all([
+      fetch(`${API}/rate?energy=65000`).then(r=>r.json()),
+      fetch(`${API}/rate?energy=131000`).then(r=>r.json()),
+      fetch(`${API}/price-history?hours=24&energy=65000`).then(r=>r.json())
+    ]);
+    if(!r65.ok) throw new Error(r65.error||'rate unavailable');
+    const a=Number(r65.priceTrx), b=Number(r131.priceTrx);
+    $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;
+    $('p131').textContent=`${trx(b)} TRX`;
+    $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
+    const pts=(h.points||[]).filter(p=>p.priceTrx!=null).map(p=>p.priceTrx);
+    if(pts.length) $('low24').textContent=`${trx(Math.min(...pts))} TRX`;
+    $('stamp').textContent=new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';
+  }catch(e){
+    $('stamp').innerHTML='<span class="err">live price unavailable</span>';
+  }
+})();
+</script>
+</body>
+</html>

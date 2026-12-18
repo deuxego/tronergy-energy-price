@@ -70,6 +70,12 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p class="muted">TRON energy moves with the market. Over the last 72 hours the price ranged from 1.03 to 2.04 TRX per 65,000 energy — roughly 2× inside a day. Batchable transfers are cheapest around 04:00–06:00 UTC. Raw data: <a href="https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=72&energy=65000">public price-history API</a> (no key).</p>
 <div id="chart" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px"></div>
 
+
+<h2>Embed this live price card on your site</h2>
+<p class="muted">A self-contained card (no scripts from us, one iframe, reads the public API in the visitor's browser). Paste this where a price quote is useful — guides, fee explainers, comparison articles. It carries a timestamp and links back to <a href="https://tronergy.io/price">tronergy.io/price</a>; remove the link if you need a neutral embed.</p>
+<pre style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px">&lt;iframe src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="300" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;</pre>
+<p class="muted"><a href="widget.html">Open the widget on its own →</a></p>
+
 <h2>How the price is set</h2>
 <p>Tronergy rents energy per transfer from providers and publishes one price for 65,000 / 131,000 energy. The price is dynamic: it follows the market and changes during the day. Every number on this page comes from the public endpoint <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code> — no key needed.</p>
 <p>Also: gasless relay — a user signs a USDT transfer, Tronergy supplies the energy and bandwidth and broadcasts it, so the sending wallet needs zero TRX. <a href="https://docs.tronergy.io">Docs</a>.</p>
