@@ -44,6 +44,28 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <tr><td>To a new holder</td><td>131,000</td><td>13 TRX</td><td id="t131">—</td><td id="v131">—</td></tr>
 </tbody></table>
 
+
+<h2>Monthly savings calculator</h2>
+<p class="muted">Same live price as above. Burning costs are the network's: 6.5 TRX per transfer to an address that already holds USDT, 13 TRX to a new holder (energy only; bandwidth and 1.2 TRX activation are charged separately when needed).</p>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <label style="font-size:14px">Transfers per month
+      <input id="cxN" type="number" min="1" max="1000000" value="1000" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:16px">
+    </label>
+    <label style="font-size:14px">Share sent to new (never-held-USDT) addresses
+      <input id="cxNew" type="number" min="0" max="100" value="10" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:16px"> %
+    </label>
+  </div>
+  <table style="margin-top:14px">
+    <thead><tr><th>Per month</th><th>Burn TRX</th><th>Rent via Tronergy (now)</th><th>Save</th></tr></thead>
+    <tbody>
+      <tr><td>All transfers</td><td id="cxBurn">—</td><td id="cxRent">—</td><td id="cxSave">—</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="muted" id="cxNote" style="margin-top:10px">—</p>
+</div>
+<p class="muted">Batchable transfers (payouts, sweeps, payroll) can also be sent in the cheap window: read the hourly history from the same public API before scheduling.</p>
+
 <h2>Price by hour of day (last 24h, 65,000 energy)</h2>
 <p class="muted">TRON energy moves with the market. Over the last 72 hours the price ranged from 1.03 to 2.04 TRX per 65,000 energy — roughly 2× inside a day. Batchable transfers are cheapest around 04:00–06:00 UTC. Raw data: <a href="https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=72&energy=65000">public price-history API</a> (no key).</p>
 <div id="chart" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px"></div>
@@ -73,6 +95,7 @@ const fmt=n=>Number(n).toFixed(2);
     $('t65').textContent=fmt(a)+' TRX'; $('t131').textContent=fmt(b)+' TRX';
     $('v65').textContent=Math.round((1-a/6.5)*100)+'%'; $('v131').textContent=Math.round((1-b/13)*100)+'%';
     $('stamp').textContent='Live price '+new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC · source: Tronergy public API';
+    window.__rates={a:a,b:b};calc();
   }catch(e){$('stamp').textContent='Live price unavailable right now — see tronergy.io/price';}
   try{
     const h=await fetch(API+'/price-history?hours=24&energy=65000').then(r=>r.json());
@@ -84,6 +107,19 @@ const fmt=n=>Number(n).toFixed(2);
     document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+w+' '+H+'" width="100%" height="130">'+bars+'</svg><div class="muted" style="display:flex;justify-content:space-between"><span>lowest '+min.toFixed(2)+' TRX</span><span>highest '+max.toFixed(2)+' TRX</span></div>';
   }catch(e){}
 })();
+
+function calc(){
+  const R=window.__rates; if(!R) return;
+  const n=Math.max(0,Math.min(1000000,Number(document.getElementById('cxN').value)||0));
+  const pct=Math.max(0,Math.min(100,Number(document.getElementById('cxNew').value)||0))/100;
+  const burn=n*(1-pct)*6.5+n*pct*13;
+  const rent=n*(1-pct)*R.a+n*pct*R.b;
+  document.getElementById('cxBurn').textContent=burn.toLocaleString('en-US',{maximumFractionDigits:0})+' TRX';
+  document.getElementById('cxRent').textContent=rent.toLocaleString('en-US',{maximumFractionDigits:0})+' TRX';
+  document.getElementById('cxSave').textContent=(burn-rent).toLocaleString('en-US',{maximumFractionDigits:0})+' TRX ('+Math.round((1-rent/burn)*100)+'%)';
+  document.getElementById('cxNote').textContent='Assumes '+n.toLocaleString('en-US')+' transfers/month, '+Math.round(pct*100)+'% to new holders, at today\'s live price of '+R.a.toFixed(2)+' TRX (65k) and '+R.b.toFixed(2)+' TRX (131k). Energy only.';
+}
+['cxN','cxNew'].forEach(id=>document.addEventListener('DOMContentLoaded',()=>document.getElementById(id).addEventListener('input',calc)));
 </script>
 </body>
 </html>
