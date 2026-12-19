@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deuxego.github.io/tronergy-energy-price/sitemap.xml

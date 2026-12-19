@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Is TRON Energy Cheapest? Hour-by-Hour Price Schedule (Live)</title>
+<meta name="description" content="TRON energy is cheapest at 04:00–06:00 UTC and most expensive at 17:00–19:00 UTC — roughly 2x inside one day. Live 7-day hourly averages computed from a public price API, plus a schedule calculator for payouts and batch transfers.">
+<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/cheapest-time.html">
+<meta property="og:title" content="When is TRON energy cheapest? Hour-by-hour schedule (live)">
+<meta property="og:description" content="7-day hourly averages from a public TRON energy price API: cheapest 04:00–06:00 UTC (avg 1.04 TRX / 65k), dearest 17:00–19:00 UTC (avg 1.87 TRX).">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.bar{height:10px;background:var(--accent);border-radius:3px}
+a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:560px){h1{font-size:28px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When is TRON energy cheapest?","acceptedAnswer":{"@type":"Answer","text":"Over the 7 days to 2026-12-19 10:00 UTC, the lowest average price for 65,000 energy was 04:00–05:00 UTC at 1.039 TRX (range 1.03–1.09), and the two-hour window 04:00–06:00 UTC averaged 1.039 TRX. The dearest hour was 17:00–19:00 UTC at 1.866 TRX (up to 2.04 TRX). Source: public price-history API, 168 hourly points."}},
+{"@type":"Question","name":"How much does TRON energy cost at the cheapest hour?","acceptedAnswer":{"@type":"Answer","text":"At 04:00–05:00 UTC the 7-day average was 1.039 TRX per 65,000 energy and the low was 1.03 TRX — versus 6.5 TRX burned by the network for the same USDT-TRC20 transfer to an address that already holds USDT."}},
+{"@type":"Question","name":"Does the TRON energy price change during the day?","acceptedAnswer":{"@type":"Answer","text":"Yes. Over the 168 hours to 2026-12-19 10:00 UTC the price ranged from 1.03 TRX to 2.0427 TRX per 65,000 energy — about 2x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around 17:00–19:00 UTC."}},
+{"@type":"Question","name":"Which UTC hours are the most expensive for TRON energy?","acceptedAnswer":{"@type":"Answer","text":"17:00–19:00 UTC averaged 1.866 TRX per 65,000 energy over the past 7 days (high 2.04 TRX). 16:00 UTC averaged 1.826 TRX and 14:00 UTC 1.776 TRX."}},
+{"@type":"Question","name":"Can batch transfers be scheduled into the cheap window?","acceptedAnswer":{"@type":"Answer","text":"Yes — payouts, sweeps and payroll run as batch API calls (up to 100 per request), so they can be timed to 04:00–06:00 UTC. The hourly history is public and needs no API key: GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+<h1>When is TRON energy cheapest?</h1>
+<p class="muted">Hour-by-hour price schedule, 7-day rolling averages of 65,000 energy (one USDT-TRC20 transfer to a holder). Recomputed in your browser from the public price-history API.</p>
+
+<p>TRON energy is priced by the market, not by the network, and it moves in a daily pattern. Over the 168 hours to <strong>2026-12-19 10:00 UTC</strong> the price for 65,000 energy ran from <strong>1.03 TRX to 2.0427 TRX</strong> — about <strong>2× inside a single day</strong>.</p>
+
+<p>Short answer: <strong>04:00–06:00 UTC is the cheapest window</strong> (7-day average 1.039 TRX, low 1.03), and <strong>17:00–19:00 UTC is the most expensive</strong> (7-day average 1.866 TRX, high 2.04). The spread between the two is 0.83 TRX per transfer — on 1,000 transfers a month that is 827 TRX.</p>
+
+<h2>7-day average by UTC hour</h2>
+<p class="muted">Snapshot at 2026-12-19 10:00 UTC (168 hourly points). The live table further down refreshes from the API on every page load.</p>
+<table>
+<thead><tr><th>UTC window</th><th>Avg TRX / 65k</th><th>vs cheapest</th></tr></thead>
+<tbody>
+<tr><td>00:00–04:00</td><td>1.29</td><td>+0.25</td></tr>
+<tr><td><strong>04:00–06:00</strong></td><td><strong>1.04</strong></td><td><strong>cheapest</strong></td></tr>
+<tr><td>06:00–08:00</td><td>1.18</td><td>+0.14</td></tr>
+<tr><td>08:00–12:00</td><td>1.42</td><td>+0.38</td></tr>
+<tr><td>12:00–16:00</td><td>1.73</td><td>+0.69</td></tr>
+<tr><td>16:00–20:00</td><td>1.86</td><td>+0.82</td></tr>
+<tr><td>20:00–24:00</td><td>1.67</td><td>+0.63</td></tr>
+</tbody></table>
+
+<h2>Live: average price by hour of day (last 7 days)</h2>
+<p class="muted">Computed in your browser from <a href="https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000">price-history?hours=168</a> — no key, CORS open.</p>
+<div id="sched" class="box" style="overflow-x:auto"><span class="muted">Loading 7-day hourly data…</span></div>
+<p class="muted" id="schedNote"></p>
+
+<h2>Monthly savings by sending in the cheap window</h2>
+<p class="muted">Assumes the 7-day average for each window; energy only (bandwidth and activation are charged separately when needed).</p>
+<table>
+<thead><tr><th>Transfers / month</th><th>At 17:00–19:00 UTC (1.87 TRX)</th><th>At 04:00–06:00 UTC (1.04 TRX)</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>187 TRX</td><td>104 TRX</td><td>83 TRX</td></tr>
+<tr><td>1,000</td><td>1,866 TRX</td><td>1,039 TRX</td><td>827 TRX</td></tr>
+<tr><td>10,000</td><td>18,662 TRX</td><td>10,390 TRX</td><td>8,272 TRX</td></tr>
+</tbody></table>
+<p class="muted">For comparison, the network burns 6.5 TRX per transfer to an address that already holds USDT and 13 TRX to a new holder (100 SUN per energy). Renting energy is cheaper than burning at any hour; the schedule only decides how much cheaper.</p>
+
+<h2>How to check it yourself</h2>
+<div class="box">
+<p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code> — current quote (no key).</p>
+<p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code> — hourly history (no key).</p>
+<p class="muted" style="margin:0">Group the hourly points by UTC hour and average them to reproduce the table above.</p>
+</div>
+
+<h2>How to actually use the cheap window</h2>
+<p>Single transfers can't wait, but batchable work can: exchange hot-wallet sweeps, payout runs, payroll, airdrops. Tronergy's API rents energy per transfer (<code>delegate_energy</code>) or relays the signed transaction (<code>sponsored_broadcast</code>, the sender needs zero TRX), and accepts <strong>batches of up to 100 relays</strong> per request — so a cron job at 04:30 UTC does the rest. The price is quoted at the moment of the request; the history above is your forecast.</p>
+<p>Payout volume: <a href="https://tronergy.io/business">tronergy.io/business</a>.</p>
+
+<h2>Related</h2>
+<p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="widget.html">Embeddable live price widget</a></p>
+<a class="cta" href="https://tronergy.io/price">See Tronergy's live price page →</a>
+
+<footer>
+  Published by Tronergy (affiliation disclosed). Data: Tronergy public API, no key, read at page load. Snapshot figures computed 2026-12-19 10:00 UTC from 168 hourly points (1.03–2.0427 TRX). Prices are market-based and change hourly; historical averages are not a quote.<br>
+  <a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
+</footer>
+</div>
+<script>
+(async()=>{
+  const el=document.getElementById('sched');
+  try{
+    const h=await fetch('https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000').then(r=>r.json());
+    const by={};
+    (h.points||[]).forEach(p=>{ if(p.priceTrx==null) return; const hr=Number(p.time.slice(11,13)); (by[hr]=by[hr]||[]).push(Number(p.priceTrx)); });
+    const hours=Object.keys(by).map(Number).sort((a,b)=>a-b);
+    if(hours.length<24) throw new Error('not enough data');
+    const st=hours.map(hr=>{const v=by[hr]; return {hr,avg:v.reduce((a,b)=>a+b,0)/v.length,min:Math.min(...v),max:Math.max(...v),n:v.length};});
+    const hi=Math.max(...st.map(x=>x.avg));
+    let rows='',two=null;
+    st.forEach((x,i)=>{
+      const nx=st[(i+1)%st.length], pair=(x.avg+nx.avg)/2;
+      if(!two||pair<two.avg) two={hr:x.hr,avg:pair};
+      const pc=Math.round(x.avg/hi*100);
+      rows+='<tr><td>'+String(x.hr).padStart(2,'0')+':00</td><td>'+x.avg.toFixed(3)+'</td><td>'+x.min.toFixed(2)+'</td><td>'+x.max.toFixed(2)+'</td><td style="width:46%"><div class="bar" style="width:'+pc+'%"></div></td></tr>';
+    });
+    el.innerHTML='<table><thead><tr><th>UTC hour</th><th>Avg TRX</th><th>Low</th><th>High</th><th>Relative</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    const lo=st.reduce((a,b)=>b.avg<a.avg?b:a);
+    document.getElementById('schedNote').textContent='7-day window: '+String(h.window.from).slice(0,10)+' → '+String(h.window.to).slice(0,10)+'. Cheapest hour: '+String(lo.hr).padStart(2,'0')+':00 UTC (avg '+lo.avg.toFixed(3)+' TRX). Cheapest 2-hour window: '+String(two.hr).padStart(2,'0')+':00–'+String((two.hr+2)%24).padStart(2,'0')+':00 UTC (avg '+two.avg.toFixed(3)+' TRX).';
+  }catch(e){ el.innerHTML='<span class="muted">Hourly schedule unavailable right now — see the price-history API above.</span>'; }
+})();
+</script>
+</body>
+</html>
