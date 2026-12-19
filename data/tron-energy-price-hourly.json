@@ -1,0 +1,212 @@
+{
+  "name": "Tronergy TRON energy price \u2014 hourly averages (65,000 energy)",
+  "description": "Average, min and max price of 65,000 TRON energy (one USDT-TRC20 transfer) per UTC hour of day, aggregated from Tronergy's public hourly price-history API.",
+  "source": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000",
+  "source_api": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history",
+  "generated_at": "2026-12-19T23:29:56Z",
+  "window": {
+    "from": "2026-12-13T00:00:00.000Z",
+    "to": "2026-12-20T00:00:00.000Z"
+  },
+  "energy": 65000,
+  "interval": "hour",
+  "units": {
+    "price": "TRX per 65,000 energy",
+    "sun_per_energy": "SUN (1e-6 TRX) per unit of energy"
+  },
+  "license": "CC BY 4.0 \u2014 attribution: Tronergy (tronergy.io), link https://tronergy.io",
+  "hourly": [
+    {
+      "hour_utc": "00:00",
+      "avg_trx": 1.3348,
+      "min_trx": 1.29,
+      "max_trx": 1.4135,
+      "samples": 7,
+      "avg_sun_per_energy": 20.535
+    },
+    {
+      "hour_utc": "01:00",
+      "avg_trx": 1.2828,
+      "min_trx": 1.1654,
+      "max_trx": 1.3642,
+      "samples": 7,
+      "avg_sun_per_energy": 19.735
+    },
+    {
+      "hour_utc": "02:00",
+      "avg_trx": 1.2704,
+      "min_trx": 1.1656,
+      "max_trx": 1.3095,
+      "samples": 7,
+      "avg_sun_per_energy": 19.544
+    },
+    {
+      "hour_utc": "03:00",
+      "avg_trx": 1.2703,
+      "min_trx": 1.1655,
+      "max_trx": 1.3094,
+      "samples": 7,
+      "avg_sun_per_energy": 19.544
+    },
+    {
+      "hour_utc": "04:00",
+      "avg_trx": 1.0391,
+      "min_trx": 1.03,
+      "max_trx": 1.089,
+      "samples": 7,
+      "avg_sun_per_energy": 15.986
+    },
+    {
+      "hour_utc": "05:00",
+      "avg_trx": 1.039,
+      "min_trx": 1.03,
+      "max_trx": 1.0882,
+      "samples": 7,
+      "avg_sun_per_energy": 15.985
+    },
+    {
+      "hour_utc": "06:00",
+      "avg_trx": 1.1821,
+      "min_trx": 1.0885,
+      "max_trx": 1.2443,
+      "samples": 7,
+      "avg_sun_per_energy": 18.186
+    },
+    {
+      "hour_utc": "07:00",
+      "avg_trx": 1.1824,
+      "min_trx": 1.0885,
+      "max_trx": 1.2465,
+      "samples": 7,
+      "avg_sun_per_energy": 18.191
+    },
+    {
+      "hour_utc": "08:00",
+      "avg_trx": 1.3311,
+      "min_trx": 1.16,
+      "max_trx": 1.42,
+      "samples": 7,
+      "avg_sun_per_energy": 20.478
+    },
+    {
+      "hour_utc": "09:00",
+      "avg_trx": 1.3315,
+      "min_trx": 1.16,
+      "max_trx": 1.42,
+      "samples": 7,
+      "avg_sun_per_energy": 20.484
+    },
+    {
+      "hour_utc": "10:00",
+      "avg_trx": 1.5217,
+      "min_trx": 1.29,
+      "max_trx": 1.68,
+      "samples": 7,
+      "avg_sun_per_energy": 23.41
+    },
+    {
+      "hour_utc": "11:00",
+      "avg_trx": 1.5142,
+      "min_trx": 1.1719,
+      "max_trx": 1.68,
+      "samples": 7,
+      "avg_sun_per_energy": 23.296
+    },
+    {
+      "hour_utc": "12:00",
+      "avg_trx": 1.6873,
+      "min_trx": 1.3811,
+      "max_trx": 1.853,
+      "samples": 7,
+      "avg_sun_per_energy": 25.959
+    },
+    {
+      "hour_utc": "13:00",
+      "avg_trx": 1.7079,
+      "min_trx": 1.42,
+      "max_trx": 1.853,
+      "samples": 7,
+      "avg_sun_per_energy": 26.276
+    },
+    {
+      "hour_utc": "14:00",
+      "avg_trx": 1.7756,
+      "min_trx": 1.4785,
+      "max_trx": 1.9937,
+      "samples": 7,
+      "avg_sun_per_energy": 27.317
+    },
+    {
+      "hour_utc": "15:00",
+      "avg_trx": 1.7621,
+      "min_trx": 1.4785,
+      "max_trx": 1.9366,
+      "samples": 7,
+      "avg_sun_per_energy": 27.11
+    },
+    {
+      "hour_utc": "16:00",
+      "avg_trx": 1.8161,
+      "min_trx": 1.2593,
+      "max_trx": 2.0427,
+      "samples": 7,
+      "avg_sun_per_energy": 27.94
+    },
+    {
+      "hour_utc": "17:00",
+      "avg_trx": 1.8539,
+      "min_trx": 1.485,
+      "max_trx": 2.0407,
+      "samples": 7,
+      "avg_sun_per_energy": 28.521
+    },
+    {
+      "hour_utc": "18:00",
+      "avg_trx": 1.8514,
+      "min_trx": 1.5087,
+      "max_trx": 2.0355,
+      "samples": 7,
+      "avg_sun_per_energy": 28.483
+    },
+    {
+      "hour_utc": "19:00",
+      "avg_trx": 1.848,
+      "min_trx": 1.4853,
+      "max_trx": 2.0352,
+      "samples": 7,
+      "avg_sun_per_energy": 28.43
+    },
+    {
+      "hour_utc": "20:00",
+      "avg_trx": 1.7599,
+      "min_trx": 1.3553,
+      "max_trx": 1.9341,
+      "samples": 7,
+      "avg_sun_per_energy": 27.076
+    },
+    {
+      "hour_utc": "21:00",
+      "avg_trx": 1.7599,
+      "min_trx": 1.3553,
+      "max_trx": 1.9341,
+      "samples": 7,
+      "avg_sun_per_energy": 27.076
+    },
+    {
+      "hour_utc": "22:00",
+      "avg_trx": 1.5538,
+      "min_trx": 1.1603,
+      "max_trx": 1.76,
+      "samples": 7,
+      "avg_sun_per_energy": 23.905
+    },
+    {
+      "hour_utc": "23:00",
+      "avg_trx": 1.5575,
+      "min_trx": 1.1602,
+      "max_trx": 1.7581,
+      "samples": 7,
+      "avg_sun_per_energy": 23.961
+    }
+  ]
+}
