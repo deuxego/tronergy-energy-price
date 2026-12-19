@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USDT TRC-20 Fees at Volume: 1,000 to 100,000 Transfers a Month</title>
+<meta name="description" content="What USDT-TRC20 payouts cost per month at 1,000 to 100,000 transfers: burning TRX, renting TRON energy, or staking. Live calculator using a public keyless price API.">
+<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html">
+<meta property="og:title" content="USDT TRC-20 fees at volume: 1,000 to 100,000 transfers a month">
+<meta property="og:description" content="1,000 transfers/month: 7,800 TRX burned vs 1,164 TRX renting energy vs 270,743 TRX staked. Live calculator, public price API, no key.">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.calc label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+.calc input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.calc table{font-size:14px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:560px){h1{font-size:28px}.calc .row{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does it cost to send 1,000 USDT TRC-20 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At the network burn rate (100 SUN per energy, 6.5 TRX for a transfer to an address that already holds USDT and 13 TRX to a new holder) 1,000 transfers a month costs 7,800 TRX if you burn, assuming 20% go to new holders. Renting TRON energy per transfer at the 0.97 TRX / 1.94 TRX list price costs 1,164 TRX. Staking enough TRX to cover the same energy requires locking about 270,743 TRX."}},
+{"@type":"Question","name":"Is renting TRON energy cheaper than staking?","acceptedAnswer":{"@type":"Answer","text":"For a fixed monthly payout volume, renting needs no locked capital: staking enough TRX for 10,000 transfers a month locks about 2,707,428 TRX and unstaking takes 14 days. Renting is priced per transfer and sized per transfer (65,000 energy to a holder, 130,000 to a new address)."}},
+{"@type":"Question","name":"Why do transfers to new addresses cost more?","acceptedAnswer":{"@type":"Answer","text":"A USDT transfer to an address that has never held the token needs about twice the energy — 130,000 instead of 65,000 — because the recipient's token balance has to be created. An order can also activate an address that has never been used."}},
+{"@type":"Question","name":"What is the USDT TRC-20 fee at 100,000 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At 100,000 transfers a month, burning costs 780,000 TRX, renting energy at list price costs 116,400 TRX, and staking would require locking about 27,074,273 TRX. Bandwidth and address activation are extra in every case."}},
+{"@type":"Question","name":"How do I get the current TRON energy price?","acceptedAnswer":{"@type":"Answer","text":"GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 returns the live quote with no API key. The price is market-based and changes hourly — over the 72 hours to 2026-12-19 it ranged from 1.03 to 2.04 TRX per 65,000 energy."}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+<h1>USDT TRC-20 fees at volume</h1>
+<p class="muted">What 1,000 to 100,000 USDT transfers a month cost: burning TRX, renting TRON energy per transfer, or staking. Energy only; bandwidth and address activation are extra in every case.</p>
+
+<p>Every USDT-TRC20 transfer from a wallet with no energy burns TRX: <strong>6.5 TRX</strong> to an address that already holds USDT and <strong>13 TRX</strong> to a holder that is new (100 SUN per energy, 65,000 and 130,000 energy). That is the network's price, and it does not fall with volume — 100,000 transfers a month burns 780,000 TRX.</p>
+
+<p>Renting energy per transfer does fall with volume in relative terms: the same 100,000 transfers cost <strong>116,400 TRX</strong> at Tronergy's list price instead of 780,000 burned. Staking is the third option, and it trades a large locked balance for a smaller per-transfer cost.</p>
+
+<h2>Per month, energy only</h2>
+<p class="muted">Assumes 20% of transfers go to addresses that have never held USDT; burn at 100 SUN per energy; staking at about 9.60 energy per TRX a day. Rent figures are at the list price (0.97 TRX per 65,000 / 1.94 TRX per 130,000), not a quote.</p>
+<table>
+<thead><tr><th>Transfers / month</th><th>Burn TRX</th><th>Rent from Tronergy</th><th>Or stake (TRX locked)</th></tr></thead>
+<tbody>
+<tr><td>1,000</td><td>7,800 TRX</td><td>1,164 TRX</td><td>270,743 TRX</td></tr>
+<tr><td>10,000</td><td>78,000 TRX</td><td>11,640 TRX</td><td>2,707,428 TRX</td></tr>
+<tr><td>50,000</td><td>390,000 TRX</td><td>58,200 TRX</td><td>13,537,137 TRX</td></tr>
+<tr><td>100,000</td><td>780,000 TRX</td><td>116,400 TRX</td><td>27,074,273 TRX</td></tr>
+</tbody></table>
+<p class="muted">Source: <a href="https://tronergy.io/business">tronergy.io/business</a>, read 2026-12-19. The rental price is live and hourly — see the calculator below.</p>
+
+<h2>Run your own numbers (live price)</h2>
+<div class="box calc">
+  <div class="row">
+    <div><label for="tx">Transfers per month</label><input id="tx" type="number" min="0" step="100" value="10000"></div>
+    <div><label for="pct">% to addresses that never held USDT</label><input id="pct" type="number" min="0" max="100" step="5" value="20"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td>Burned TRX (no energy)</td><td id="burn">…</td></tr>
+      <tr><td>Renting energy at today's live price</td><td id="rent">…</td></tr>
+      <tr><td>Saving vs burning</td><td id="save">…</td></tr>
+      <tr><td>Stake needed for the same energy</td><td id="stake">…</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" id="calcNote" style="margin:12px 0 0">Loading live price…</p>
+</div>
+<p class="muted">Formula: 65,000 energy per ordinary transfer, 130,000 per transfer to a new holder; burn 100 SUN per energy; stake ≈ 9.60 energy per TRX per day over 30 days. Live quotes come from the public <code>/rate</code> endpoint, no key.</p>
+
+<h2>Why rent instead of stake</h2>
+<table>
+<thead><tr><th></th><th>Rent per transfer</th><th>Stake</th></tr></thead>
+<tbody>
+<tr><td>Capital locked</td><td>None — paid per transfer</td><td>≈ 2.7M TRX for 10,000 transfers/month</td></tr>
+<tr><td>Time to unwind</td><td>Immediate</td><td>14 days to unstake</td></tr>
+<tr><td>Right sized</td><td>65,000 or 130,000 per send, priced per order</td><td>Fixed — overpay on normal sends, underpay on new holders</td></tr>
+<tr><td>Tracking</td><td>Order status polled or streamed before the send</td><td>On-chain delegation state</td></tr>
+</tbody></table>
+
+<h2>Fees at the cheapest hour</h2>
+<p>Energy is priced hourly. Over the 168 hours to 2026-12-19 10:00 UTC it ranged from <strong>1.03 TRX</strong> (04:00–05:00 UTC) to <strong>2.0427 TRX</strong> (17:00–19:00 UTC) per 65,000 energy — about 2× inside a day. Batchable work (sweeps, payroll, payout runs) can be timed into the cheap window, and Tronergy's API accepts batches of up to 100 relays per request. See <a href="cheapest-time.html">the hourly schedule</a>.</p>
+
+<h2>How to check it yourself</h2>
+<div class="box">
+<p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code></p>
+<p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=131000</code></p>
+<p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code></p>
+<p class="muted" style="margin:0">No API key. CORS open, so the calculator above reads them in your browser.</p>
+</div>
+
+<h2>Related</h2>
+<p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="widget.html">Embeddable live price widget</a></p>
+<a class="cta" href="https://tronergy.io/business">Volume pricing →</a>
+
+<footer>
+  Published by Tronergy (affiliation disclosed). Volume table reproduced from tronergy.io/business, read 2026-12-19; live prices from the Tronergy public API, read at page load. Prices are market-based and change hourly; the list price is not a quote. Bandwidth and address activation are extra.
+  <br><a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
+</footer>
+</div>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id);
+  const tx=$('tx'),pct=$('pct');
+  let q65=null,q131=null;
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  function render(){
+    const n=Math.max(0,Number(tx.value)||0), p=Math.min(100,Math.max(0,Number(pct.value)||0))/100;
+    const energy=(n*(1-p)*65000+n*p*130000);
+    const burn=energy*100/1e6;
+    $('burn').textContent=fmt(burn)+' TRX';
+    $('stake').textContent=fmt(energy/30/9.60)+' TRX locked';
+    if(q65==null){ $('rent').textContent='…'; $('save').textContent='…'; return; }
+    const rent=n*(1-p)*q65+n*p*(q131!=null?q131:q65*2);
+    $('rent').textContent=fmt(rent)+' TRX ('+fmt(rent/n)+' TRX per 1,000 sends)';
+    $('save').textContent=fmt(burn-rent)+' TRX ('+Math.round((1-rent/burn)*100)+'%)';
+  }
+  tx.addEventListener('input',render);pct.addEventListener('input',render);
+  try{
+    const [a,b]=await Promise.all([
+      fetch('https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000').then(r=>r.json()),
+      fetch('https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=131000').then(r=>r.json())
+    ]);
+    if(!a.ok||a.priceTrx==null) throw new Error('no quote');
+    q65=Number(a.priceTrx); if(b.ok&&b.priceTrx!=null) q131=Number(b.priceTrx);
+    $('calcNote').textContent='Live quote at '+String(a.quotedAt||'').replace('T',' ').slice(0,16)+' UTC: '+q65.toFixed(4)+' TRX per 65,000 energy, '+(q131!=null?q131.toFixed(4):'—')+' TRX per 131,000.';
+  }catch(e){ $('calcNote').textContent='Live quote unavailable right now — figures above use the list price.'; q65=0.97;q131=1.94; }
+  render();
+})();
+</script>
+</body>
+</html>
