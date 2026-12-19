@@ -59,3 +59,37 @@ print(tg.wait(op["operationId"])["status"])
   plus 429 retry, 202/200 handling, error mapping, `wait()` polling and SSE parsing
 
 The live relay endpoints need an account key and are not called by the tests.
+
+# Tronergy Node.js SDK (tronergy.mjs)
+
+Single-file ESM client for the same API — Node 18+ (native `fetch`), no dependencies, no build step.
+TypeScript declarations ship next to it in `tronergy.d.ts`.
+
+    curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.mjs
+
+```js
+import { Tronergy, TronergyError } from "./tronergy.mjs";
+
+const tg = new Tronergy();                       // no key: price reads only
+console.log((await tg.price()).priceTrx);        // live price for 65,000 energy
+console.log((await tg.cheapestHours()).cheapest_window);   // e.g. 04:00-06:00 UTC
+
+const relay = new Tronergy("omk_1a2b3c4d.<secret>");       // key: relays
+const op = await relay.delegateEnergy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000, { environment: "live" });
+console.log((await relay.wait(op.operationId)).status);
+```
+
+Methods mirror the Python client in camelCase: `price`, `priceHistory`, `cheapestHours`, `estimate`,
+`execute`, `delegateEnergy`, `sponsoredBroadcast`, `getOperation`, `wait`, `listOperations`,
+`submitBatch`, `getBatch`, `retryBatch`, `stream` (async iterator over SSE), `balance`, `modes`.
+Errors throw `TronergyError` with `.status`, `.code`, `.message`, `.hint`, `.details`, `.body`.
+
+## Tests
+
+    node --test sdk/tests/test_client.mjs      # 13 tests: live price reads + mocked keyed paths
+
+    npx -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext <file>.ts
+
+The keyed methods are exercised against a local mock server (paths, `x-api-key`, body fields,
+idempotency replay, 429 retry, `SIMULATION_REVERTED` mapping, polling, SSE termination). Live relay
+endpoints are not called — they need an account key.

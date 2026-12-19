@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tronergy Node.js SDK — TRON energy &amp; gasless USDT API client in one file, zero dependencies</title>
+<meta name="description" content="A single-file Node.js/ESM client for the Tronergy API: live TRON energy price without a key, rent energy, relay signed USDT-TRC20 transactions (gasless), batch relays, poll or stream status. Node 18+, no dependencies, TypeScript types included.">
+<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/node-sdk.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Tronergy Node.js SDK — TRON energy and gasless USDT-API client in one file","url":"https://deuxego.github.io/tronergy-energy-price/node-sdk.html","description":"Single-file, zero-dependency Node.js client for the Tronergy API: keyless price reads, energy rental, sponsored broadcast relay, batch relays, status polling and SSE streaming, with TypeScript declarations.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareSourceCode","name":"tronergy-node","programmingLanguage":"JavaScript","codeRepository":"https://github.com/deuxego/tronergy-energy-price/tree/main/sdk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is there an official Tronergy Node.js SDK?","acceptedAnswer":{"@type":"Answer","text":"Tronergy publishes a single-file ESM client, tronergy.mjs, with a matching tronergy.d.ts for TypeScript. It needs only Node 18 or newer (native fetch) and has no dependencies. It wraps the public price endpoints (no key) and the keyed relay endpoints: estimate, execute, operations, batches, balance and the status stream. You can vendor it into your project as one file."}},
+{"@type":"Question","name":"Do I need an API key to read the TRON energy price from Node.js?","acceptedAnswer":{"@type":"Answer","text":"No. price(), priceHistory() and cheapestHours() call the public /api/relayer_tron/public/rate and /price-history endpoints, which need no key. Relay calls such as delegateEnergy() and sponsoredBroadcast() require an API key passed to new Tronergy('omk_...'); keys are created on tronergy.io."}},
+{"@type":"Question","name":"Does the Node.js client default to sandbox or live?","acceptedAnswer":{"@type":"Answer","text":"Sandbox, matching the API. Pass { environment: 'live' } to rent energy or relay a real transaction. Each environment has its own prepaid balance."}},
+{"@type":"Question","name":"Can the Node.js SDK relay a USDT transfer without TRX in the sender's wallet?","acceptedAnswer":{"@type":"Answer","text":"Yes. sponsoredBroadcast(signedTx) submits a transaction the user already signed; Tronergy supplies the energy and bandwidth and broadcasts it, so the sending wallet needs no TRX. The client generates the idempotencyKey for you, retries only safe requests, and can poll with wait() or async-iterate stream() until the operation reaches a final status."}}
+]}
+</script>
+<style>
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:22px 0 6px}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pc .l{color:var(--muted);font-size:13px}.pc .v{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.pc .s{color:#0a7d3b;font-weight:600;font-size:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{background:#f1f1ee;border-radius:5px;padding:1px 5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#141416;color:#e9e9e6;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{background:none;padding:0;color:inherit}
+a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:560px){.price{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tronergy Node.js SDK</h1>
+<p class="muted" id="stamp">Loading live quote…</p>
+
+<p>A client for the <a href="https://docs.tronergy.io">Tronergy API</a> in <strong>one ES module</strong> — Node 18+, native <code>fetch</code>, no dependencies, no build step, with TypeScript declarations (<code>tronergy.d.ts</code>) next to it. It covers both halves of the product: the public price API (no key) and the keyed relay API — rent energy to any address, or relay a user-signed USDT-TRC20 transaction so the sender needs zero TRX.</p>
+
+<div class="price">
+  <div class="pc"><div class="l">65,000 energy (USDT transfer)</div><div class="v" id="p65">—</div><div class="s" id="s65"></div></div>
+  <div class="pc"><div class="l">131,000 energy (new holder)</div><div class="v" id="p131">—</div><div class="s" id="s131"></div></div>
+</div>
+
+<h2>Get it</h2>
+<pre><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.mjs
+curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.d.ts   # TypeScript, optional
+# or vendor both under your project: vendor/tronergy.mjs — one file, no package.json change</code></pre>
+<p class="muted">Source and tests: <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk">github.com/deuxego/tronergy-energy-price/sdk</a>. Not on npm yet — ask and it ships.</p>
+
+<h2>Prices without a key</h2>
+<pre><code>import { Tronergy } from "./tronergy.mjs";
+
+const tg = new Tronergy();                 // no key needed for price reads
+const p = await tg.price();                // 65,000 energy by default
+console.log(p.priceTrx, "TRX", p.sunPerEnergy, "SUN/energy", p.quotedAt);
+
+const h = await tg.priceHistory(168);      // 168 hourly points
+const c = await tg.cheapestHours();        // avg per UTC hour + cheapest 2-hour window
+console.log(c.cheapest_window, c.dearest_hour);</code></pre>
+<p class="muted">Actual output while this page was built (2026-12-19T21:24Z): <code>1.355273 TRX 20.8504 SUN/energy</code>, latest history point <code>1.355273</code> at 20:00Z, cheapest hour <code>05:00 UTC 1.0390 TRX avg</code>, cheapest 2-hour window <code>04:00–06:00 UTC 1.0391 TRX avg</code>, dearest hour <code>17:00 UTC 1.8539 TRX</code>. The price moves hourly — that is why you read it from the API rather than hard-coding it.</p>
+
+<h2>Rent energy</h2>
+<pre><code>const tg = new Tronergy("omk_1a2b3c4d.&lt;secret&gt;");   // create a key at tronergy.io
+
+// 1. optional: lock the price for ~30 seconds
+const q = await tg.estimate("delegate_energy",
+  { target_address: "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", token: "USDT", operation: "transfer" });
+
+// 2. submit — idempotencyKey is generated for you
+const op = await tg.delegateEnergy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000,
+  { environment: "live", quoteId: q.quoteId });
+console.log(op.operationId, op.status);              // 202 accepted → pending
+console.log((await tg.wait(op.operationId)).status); // polls until completed/failed/voided/expired</code></pre>
+
+<h2>Gasless USDT transfer (sponsored broadcast)</h2>
+<pre><code>// the user signs their USDT transfer; Tronergy pays energy + bandwidth and broadcasts it
+const op = await tg.sponsoredBroadcast(signedTx, { environment: "live", sync: true, syncTimeoutMs: 8000 });
+console.log(op.settled, op.status, op.txHash);</code></pre>
+<p class="muted">With <code>sync: true</code> the API waits up to 8 s and answers <code>settled: true</code> plus the final status and <code>txHash</code>. Without it you get an operation ID back immediately and can poll with <code>wait()</code> or stream with <code>stream()</code>.</p>
+
+<h2>Batch and stream</h2>
+<pre><code>const batch = await tg.submitBatch("delegate_energy", [
+  { payload: { target_address: "TAddr1...", energy_amount: 65000 } },
+  { payload: { target_address: "TAddr2...", energy_amount: 131000 } },
+], { environment: "live" });
+console.log(batch.batchId, batch.itemCount);
+
+for await (const event of tg.stream(op.operationId)) {   // SSE, one object per event
+  console.log(event.id, event.payload.status);           // stops after completed/failed/expired/voided
+}</code></pre>
+
+<h2>Methods</h2>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Key</th></tr></thead>
+<tbody>
+<tr><td><code>price(energy=65000)</code></td><td><code>GET /api/relayer_tron/public/rate</code></td><td>no</td></tr>
+<tr><td><code>priceHistory(hours=48, energy=65000)</code></td><td><code>GET /api/relayer_tron/public/price-history</code></td><td>no</td></tr>
+<tr><td><code>cheapestHours(hours=168, energy=65000)</code></td><td>computed client-side from priceHistory</td><td>no</td></tr>
+<tr><td><code>estimate(mode, payload, environment="sandbox")</code></td><td><code>POST /api/chain_relayers/portal/estimate</code></td><td>yes</td></tr>
+<tr><td><code>execute(mode, payload, options)</code></td><td><code>POST /api/chain_relayers/portal/execute</code></td><td>yes</td></tr>
+<tr><td><code>delegateEnergy(targetAddress, energyAmount, opts)</code></td><td>wraps execute, mode <code>delegate_energy</code></td><td>yes</td></tr>
+<tr><td><code>sponsoredBroadcast(signedTx, opts)</code></td><td>wraps execute, mode <code>sponsored_broadcast</code></td><td>yes</td></tr>
+<tr><td><code>getOperation(id)</code> · <code>wait(id, {timeoutMs})</code></td><td><code>GET /api/chain_relayers/portal/operations/:id</code></td><td>yes</td></tr>
+<tr><td><code>listOperations({page, pageSize, status, mode, environment, dateFrom, dateTo})</code></td><td><code>GET /api/chain_relayers/portal/operations</code></td><td>yes</td></tr>
+<tr><td><code>submitBatch(mode, items)</code> · <code>getBatch(id)</code> · <code>retryBatch(id)</code></td><td><code>POST/GET /api/chain_relayers/portal/batch</code></td><td>yes</td></tr>
+<tr><td><code>stream(operationId)</code></td><td><code>GET /api/chain_relayers/portal/stream</code> (SSE)</td><td>yes</td></tr>
+<tr><td><code>balance(environment="live")</code> · <code>modes()</code></td><td>gas tank balance · enabled relay modes</td><td>yes</td></tr>
+</tbody></table>
+
+<h2>What the client handles for you</h2>
+<p><code>x-api-key</code> header and JSON bodies; a fresh <code>idempotencyKey</code> (UUID) per relay so a network retry cannot double-charge; <code>environment</code>, <code>quoteId</code>, <code>priority</code> and <code>sync</code> fields under their exact API names; 429 and 5xx retries with <code>Retry-After</code> — only on GETs and on POSTs that carry an idempotency key, never on an unkeyed relay; SSE parsing with heartbeat lines ignored and the stream closed on the first final status; and <code>TronergyError</code> with <code>.status</code>, <code>.code</code> (the API's <code>error</code> string, e.g. <code>SIMULATION_REVERTED</code>, <code>TX_EXPIRED</code>, <code>INSUFFICIENT_BALANCE</code>), <code>.message</code>, <code>.hint</code> and <code>.details</code>.</p>
+<p class="muted">Environment defaults to <code>sandbox</code>, matching the API. Pass <code>{ environment: "live" }</code> for real transactions. Keys look like <code>omk_1a2b3c4d.&lt;secret&gt;</code> — keep them server-side. The Python client is the API mirror: <a href="python-sdk.html">Tronergy Python SDK →</a></p>
+
+<h2>How it was tested</h2>
+<p class="muted"><code>node --test sdk/tests/test_client.mjs</code> — 13 tests, all passing on Node 26. Price methods were run against the live API (output above). Keyed methods were exercised end-to-end against a local mock server that mirrors the documented request and response shapes, checking method, path, <code>x-api-key</code>, <code>content-type</code> and body fields (<code>idempotencyKey</code>, <code>quoteId</code>, <code>environment</code>, <code>batchIdempotencyKey</code>), idempotency replay (200), the 429 retry, error mapping (<code>SIMULATION_REVERTED</code> → 422), polling to a final status and SSE parsing. <code>tsc --strict --noEmit</code> passes against <code>tronergy.d.ts</code>. The live relay endpoints were not called, since that needs an account key.</p>
+
+<h2>Related</h2>
+<p><a href="price-api.html">The price API this client wraps (free, no key) →</a><br>
+<a href="python-sdk.html">Python SDK — same surface for Python 3.9+ →</a><br>
+<a href="mcp-server.html">MCP server — the same price data as tools for AI agents →</a><br>
+<a href="gasless-trc20-api.html">Gasless TRC-20 transfers over the API, step by step →</a><br>
+<a href="/tronergy-energy-price/">Today's live TRON energy price →</a></p>
+
+<footer>Data: Tronergy public price API, apiv2.tronergy.io — no key for price reads. Source: github.com/deuxego/tronergy-energy-price (sdk/).</footer>
+</div>
+<script>
+(() => {
+  const BASE='https://apiv2.tronergy.io/api/relayer_tron/public';
+  const stamp=document.getElementById('stamp');
+  const fmt=n=>Number(n).toFixed(3);
+  (async()=>{
+    try{
+      const a=await fetch(BASE+'/rate?energy=65000').then(r=>r.json());
+      const b=await fetch(BASE+'/rate?energy=131000').then(r=>r.json());
+      document.getElementById('p65').textContent=fmt(a.priceTrx)+' TRX';
+      document.getElementById('p131').textContent=fmt(b.priceTrx)+' TRX';
+      document.getElementById('s65').textContent=Math.round((1-Number(a.priceTrx)/6.5)*100)+'% vs burn (6.5 TRX)';
+      document.getElementById('s131').textContent=Math.round((1-Number(b.priceTrx)/13)*100)+'% vs burn (13 TRX)';
+      stamp.textContent='Live quote '+String(a.quotedAt).slice(0,16).replace('T',' ')+' UTC — '+a.sunPerEnergy+' SUN/energy';
+    }catch(e){
+      stamp.textContent='Live quote unavailable right now — the API endpoints above return the current number.';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
