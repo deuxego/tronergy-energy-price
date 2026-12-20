@@ -130,9 +130,16 @@ def main():
                  f'<span class="muted">Loading 7-day hourly data… (no-JS snapshot {stamp}: 04:00–06:00 UTC is the cheap window)</span>',
                  src, count=1)
     open(OUT, "w", encoding="utf-8").write(src)
+    # a fresh quote clears any stale-feed notice left by tools/mark_stale.py
+    try:
+        import mark_stale
+        notice = mark_stale.apply(os.path.dirname(OUT)).get("pages", {}).get("index.html", {}).get("action")
+    except Exception as e:  # never fail the price write because of the notice step
+        notice = f"skipped: {e}"
     print(json.dumps({"out": OUT, "stamp": stamp, "p65": two(a), "p131": two(b),
                       "save65": save65, "save131": save131, "range72": [two(lo72), two(hi72)],
                       "range168": [two(lo7), two(hi7)],
+                      "stale_notice": notice,
                       "cheapest_hour": [cheap_h, two(avgs[cheap_h])],
                       "dearest_hour": [dear_h, two(avgs[dear_h])], "points": len(pts)}, indent=1))
 

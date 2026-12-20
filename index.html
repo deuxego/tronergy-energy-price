@@ -34,6 +34,10 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h1>TRON energy price today</h1>
 <!--STATIC:PRICE-->
 <p class="muted" id="stamp">Price quoted 2026-12-20 16:10 UTC by Tronergy's public API · refreshes live in your browser</p>
+<!--STATIC:STALE:INDEX-->
+<div id="staleNotice" style="border:1px solid #b45309;background:#fff7ed;color:#7c2d12;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.5"><strong>Price feed is stale — this quote is 4 h 21 min old.</strong> Tronergy’s public price API has not returned a newer quote since 2026-12-20 16:10 UTC; this page was last regenerated 2026-12-20 20:30 UTC. The figures below are the last published quote, not a current price. Check <a href="https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000">the public rate endpoint</a> directly.
+</div>
+<!--/STATIC:STALE:INDEX-->
 <div class="price">
   <div class="pc"><div class="l">USDT transfer · 65,000 energy</div><div class="v" id="p65">1.55 TRX</div><div class="s" id="s65">Save 76% vs burning</div></div>
   <div class="pc"><div class="l">New holder · 131,000 energy</div><div class="v" id="p131">3.13 TRX</div><div class="s" id="s131">Save 76% vs burning</div></div>
@@ -157,6 +161,7 @@ const fmt=n=>Number(n).toFixed(2);
     $('t65').textContent=fmt(a)+' TRX'; $('t131').textContent=fmt(b)+' TRX';
     $('v65').textContent=(6.5-a).toFixed(2)+' TRX ('+Math.round((1-a/6.5)*100)+'%)'; $('v131').textContent=(13-b).toFixed(2)+' TRX ('+Math.round((1-b/13)*100)+'%)';
     $('stamp').textContent='Live price '+new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC · source: Tronergy public API';
+    {const sn=document.getElementById('staleNotice'); if(sn) sn.remove();}
     window.__rates={a:a,b:b};calc();
   }catch(e){const st0=document.getElementById('stamp'); st0.textContent=st0.textContent.replace(' · refreshes live in your browser','')+' · live refresh failed at '+new Date().toISOString().slice(11,16)+' UTC (API not responding) — showing the last published quote; see tronergy.io/price'; document.getElementById('cxNote').textContent='Live calculator needs the public API, which is not responding right now. See tronergy.io/price.';}
   try{

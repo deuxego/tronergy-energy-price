@@ -36,6 +36,10 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <body>
 <div class="wrap">
 <p class="muted">Affiliation disclosed: this page is published by Tronergy. Data for other providers comes from the public TEnergy market API; Tronergy's own price comes from its public price API. Snapshot taken 2026-12-20 16:10 UTC. Regenerated from those two endpoints at every refresh; the table is a timestamped snapshot, not a quote.</p>
+<!--STATIC:STALE:COMPARE-->
+<div id="staleNotice" style="border:1px solid #b45309;background:#fff7ed;color:#7c2d12;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.5"><strong>This comparison is stale — the snapshot is 4 h 21 min old.</strong> The data could not be refreshed since 2026-12-20 16:10 UTC (checked 2026-12-20 20:30 UTC): Tronergy’s public price API is not returning a quote. Other providers’ prices below are the 16:10 UTC board values and Tronergy’s row is its last published quote — neither is a current price.
+</div>
+<!--/STATIC:STALE:COMPARE-->
 <h1>TRON Energy Price Comparison — 65,000 Energy for 1 Hour</h1>
 <p>What 65,000 energy (one USDT-TRC20 transfer to an address that already holds USDT, 1-hour rental) costs at every provider that was active and taking orders at <strong>2026-12-20 16:10 UTC</strong>. 16 of the 27 providers tracked by the TEnergy board were live at that moment; the other 11 were stale or not taking orders and are excluded.</p>
 
@@ -101,6 +105,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
   try{
     const r=await fetch('https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000').then(r=>r.json());
     document.getElementById('live').textContent=r.priceTrx+' TRX ('+r.sunPerEnergy+' SUN) at '+r.quotedAt;
+    {const sn=document.getElementById('staleNotice'); if(sn) sn.remove();}
   }catch(e){ document.getElementById('live').textContent='live refresh failed at '+new Date().toISOString().slice(11,16)+' UTC (public API not responding) — see public API'; }
 })();
 </script>
