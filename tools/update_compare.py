@@ -383,13 +383,7 @@ def main():
                                      "upserted on each refresh.",
                        "licence": "CC BY 4.0 — credit \"Tronergy, tronergy.io\"",
                        "generated_from": snap["generated_from"], "hours": len(rows_out),
-                       "summary": {"hours": len(rows_out),
-                                   "tronergy_cheapest_hours": cheapest_hours,
-                                   "guarantee_met_hours": len(rows_out) - exposed_hours,
-                                   "guarantee_exposed_hours": exposed_hours,
-                                   "guarantee_trx": GUARANTEE_TRX,
-                                   "missing_hours": len(missing_hours),
-                                   "missing_hour_utc": missing_hours},
+                       "summary": _stats,
                        "rows": rows_out}, f, indent=2, ensure_ascii=False)
             f.write("\n")
     print(f"wrote {hist_csv} ({len(rows_out)} hours) and {hist_json}")
