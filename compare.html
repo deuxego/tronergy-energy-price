@@ -101,7 +101,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
   try{
     const r=await fetch('https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000').then(r=>r.json());
     document.getElementById('live').textContent=r.priceTrx+' TRX ('+r.sunPerEnergy+' SUN) at '+r.quotedAt;
-  }catch(e){ document.getElementById('live').textContent='see public API'; }
+  }catch(e){ document.getElementById('live').textContent='live refresh failed at '+new Date().toISOString().slice(11,16)+' UTC (public API not responding) — see public API'; }
 })();
 </script>
 </body>

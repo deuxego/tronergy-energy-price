@@ -70,7 +70,12 @@ const trx=n=>Number(n).toFixed(2);
     }catch(e){}
 
   }catch(e){
-    $('stamp').innerHTML='<span class="err">live price unavailable</span>';
+    $('stamp').innerHTML='<span class="err">live price feed temporarily unavailable</span>';
+    setTimeout(async()=>{try{const r=await fetch(`${API}/rate?energy=65000`).then(r=>r.json());if(!r.ok)return;
+      const r2=await fetch(`${API}/rate?energy=131000`).then(r=>r.json());const a=Number(r.priceTrx),b=Number(r2.priceTrx);
+      $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;$('p131').textContent=`${trx(b)} TRX`;
+      $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
+      $('stamp').textContent=new Date(r.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';}catch(_){}},5000);
   }
 })();
 </script>

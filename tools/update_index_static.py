@@ -115,13 +115,20 @@ def main():
         # drop the now-duplicated filler rows in the cost table's placeholders
     # 2. keep the 72h range sentence (prose + JSON-LD) in sync with live history
     src = re.sub(r"ranged from [0-9.]+ to [0-9.]+ TRX", f"ranged from {two(lo72)} to {two(hi72)} TRX", src)
-    # 3. fill the cost-table cells and calculator immediately (JS overwrites)
-    src = src.replace('<td id="t65">—</td>', f'<td id="t65">{two(a)} TRX</td>')
-    src = src.replace('<td id="v65">—</td>', f'<td id="v65">{two(6.5 - a)} TRX ({save65}%)</td>')
-    src = src.replace('<td id="t131">—</td>', f'<td id="t131">{two(b)} TRX</td>')
-    src = src.replace('<td id="v131">—</td>', f'<td id="v131">{two(13 - b)} TRX ({save131}%)</td>')
-    src = src.replace('<span class="muted">Loading 7-day hourly data…</span>',
-                      f'<span class="muted">Loading 7-day hourly data… (no-JS snapshot {stamp}: 04:00–06:00 UTC is the cheap window)</span>')
+    # 3. fill the cost-table cells and calculator immediately (JS overwrites).
+    #    Regex, not literal "—" replacement: earlier runs already filled the cells,
+    #    so a literal match would silently leave stale numbers behind.
+    def cell(sid, value):
+        nonlocal src
+        pat = re.compile(r'(<td id="%s">).*?(</td>)' % sid)
+        if not pat.search(src):
+            sys.exit(f"cost-table cell {sid} not found in index.html")
+        src = pat.sub(lambda m: m.group(1) + value + m.group(2), src, count=1)
+    cell("t65", f"{two(a)} TRX"); cell("v65", f"{two(6.5 - a)} TRX ({save65}%)")
+    cell("t131", f"{two(b)} TRX"); cell("v131", f"{two(13 - b)} TRX ({save131}%)")
+    src = re.sub(r'<span class="muted">Loading 7-day hourly data…[^<]*</span>',
+                 f'<span class="muted">Loading 7-day hourly data… (no-JS snapshot {stamp}: 04:00–06:00 UTC is the cheap window)</span>',
+                 src, count=1)
     open(OUT, "w", encoding="utf-8").write(src)
     print(json.dumps({"out": OUT, "stamp": stamp, "p65": two(a), "p131": two(b),
                       "save65": save65, "save131": save131, "range72": [two(lo72), two(hi72)],
