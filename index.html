@@ -32,12 +32,26 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <body>
 <div class="wrap">
 <h1>TRON energy price today</h1>
-<p class="muted" id="stamp">Loading live price…</p>
-
+<!--STATIC:PRICE-->
+<p class="muted" id="stamp">Price quoted 2026-12-20 11:59 UTC by Tronergy's public API · refreshes live in your browser</p>
 <div class="price">
-  <div class="pc"><div class="l">USDT transfer · 65,000 energy</div><div class="v" id="p65">—</div><div class="s" id="s65"></div></div>
-  <div class="pc"><div class="l">New holder · 131,000 energy</div><div class="v" id="p131">—</div><div class="s" id="s131"></div></div>
+  <div class="pc"><div class="l">USDT transfer · 65,000 energy</div><div class="v" id="p65">1.29 TRX</div><div class="s" id="s65">Save 80% vs burning</div></div>
+  <div class="pc"><div class="l">New holder · 131,000 energy</div><div class="v" id="p131">2.61 TRX</div><div class="s" id="s131">Save 80% vs burning</div></div>
 </div>
+<noscript>
+<p class="muted">JavaScript is off, so the figures above are a frozen snapshot taken 2026-12-20 11:59 UTC. Live JSON: <a href="https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000">https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</a> (no key). Over the last 7 days the 65,000-energy price ranged 1.03–2.04 TRX; the cheapest hour averaged 1.04 TRX (05:00 UTC), the dearest 1.85 TRX (17:00 UTC).</p>
+<table>
+<thead><tr><th>7-day average, 65,000 energy (no JS)</th><th>Average price</th></tr></thead>
+<tbody>
+<tr><td>00:00–03:59 UTC</td><td>1.29 TRX</td></tr>
+<tr><td>04:00–07:59 UTC</td><td>1.11 TRX</td></tr>
+<tr><td>08:00–11:59 UTC</td><td>1.43 TRX</td></tr>
+<tr><td>12:00–15:59 UTC</td><td>1.73 TRX</td></tr>
+<tr><td>16:00–19:59 UTC</td><td>1.84 TRX</td></tr>
+<tr><td>20:00–23:59 UTC</td><td>1.66 TRX</td></tr>
+</tbody></table>
+</noscript>
+<!--/STATIC:PRICE-->
 
 <p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that has never held USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.2 TRX to activate.</p>
 
@@ -45,8 +59,8 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <table>
 <thead><tr><th>Transfer</th><th>Energy</th><th>Burn TRX</th><th>Rent from Tronergy</th><th>Save</th></tr></thead>
 <tbody>
-<tr><td>To a holder of USDT</td><td>65,000</td><td>6.5 TRX</td><td id="t65">—</td><td id="v65">—</td></tr>
-<tr><td>To a new holder</td><td>131,000</td><td>13 TRX</td><td id="t131">—</td><td id="v131">—</td></tr>
+<tr><td>To a holder of USDT</td><td>65,000</td><td>6.5 TRX</td><td id="t65">1.29 TRX</td><td id="v65">5.21 TRX (80%)</td></tr>
+<tr><td>To a new holder</td><td>131,000</td><td>13 TRX</td><td id="t131">2.61 TRX</td><td id="v131">10.39 TRX (80%)</td></tr>
 </tbody></table>
 
 
@@ -77,7 +91,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 <h2>Average price by hour of day (last 7 days, 65,000 energy)</h2>
 <p class="muted">Computed in your browser from the same public <a href="https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000">price-history API</a> (168 hourly points, no key). Energy is cheapest 04:00–05:00 UTC and dearest 17:00–19:00 UTC — roughly 2× apart, every day. Batchable work (payouts, sweeps, payroll) can be scheduled into the cheap window.</p>
-<div id="sched" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto"><span class="muted">Loading 7-day hourly data…</span></div>
+<div id="sched" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto"><span class="muted">Loading 7-day hourly data… (no-JS snapshot 2026-12-20 11:59 UTC: 04:00–06:00 UTC is the cheap window)</span></div>
 <p class="muted" id="schedNote"></p>
 <p>Full write-up, savings by window and how to use it: <a href="cheapest-time.html">When is TRON energy cheapest? →</a> · <a href="compare.html">TRON energy price comparison (16 active providers)</a></p>
 <p>Paying at volume? <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at 1,000–100,000 transfers a month →</a></p>
