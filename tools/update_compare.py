@@ -186,6 +186,76 @@ def main():
           f"window {hmin:02d}:00-{(hmin + 2) % 24:02d}:00 UTC was {win_avg:.4f} TRX and at {hmax:02d}:00 UTC "
           f"{havg[hmax]:.4f} TRX. Batch payouts can be scheduled into the cheap window.")
 
+    # ---- hourly archive: loaded before rendering so the page shows the series ----
+    import csv
+    data_dir = os.path.join(os.path.dirname(os.path.abspath(OUT)), "data")
+    os.makedirs(data_dir, exist_ok=True)
+    hist_csv = os.path.join(data_dir, "compare-history.csv")
+    hist_json = os.path.join(data_dir, "compare-history.json")
+    fields = ["hour_utc", "snapshot_as_of", "board_total", "board_active", "cheapest_sun",
+              "cheapest_providers", "median_sun", "mean_sun", "max_sun", "tronergy_sun",
+              "tronergy_trx_65k", "rank_if_listed", "rows_compared", "cheaper_providers",
+              "gap_to_cheapest_trx", "tied_for_cheapest"]
+    row = {
+        "hour_utc": m["as_of"][:13] + ":00Z",
+        "snapshot_as_of": m["as_of"], "board_total": total, "board_active": n,
+        "cheapest_sun": sun_str(cheapest["sun"]), "cheapest_providers": "; ".join(cheapest_names),
+        "median_sun": sun_str(med_sun), "mean_sun": f"{mean_sun:.4f}", "max_sun": sun_str(max_sun),
+        "tronergy_sun": sun_str(us_sun), "tronergy_trx_65k": f"{us_trx:.4f}",
+        "rank_if_listed": pos, "rows_compared": n + 1, "cheaper_providers": above,
+        "gap_to_cheapest_trx": f"{gap:.4f}", "tied_for_cheapest": "yes" if tied else "no",
+    }
+    rows_out = []
+    if os.path.exists(hist_csv):
+        with open(hist_csv, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("hour_utc") and r["hour_utc"] != row["hour_utc"]:
+                    rows_out.append(r)
+    rows_out.append(row)
+    rows_out.sort(key=lambda r: r["hour_utc"])
+
+    def _num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    GUARANTEE_TRX = 0.05
+    hrows, cheapest_hours, exposed_hours = [], 0, 0
+    for r in rows_out:
+        gv = _num(r.get("gap_to_cheapest_trx"))
+        gv = 0.0 if gv is None else gv
+        held = gv <= GUARANTEE_TRX + 1e-9
+        if gv <= 0:
+            cheapest_hours += 1
+        if not held:
+            exposed_hours += 1
+        rank = r.get("rank_if_listed", "")
+        rank_txt = "1st" if str(rank) == "1" else (ordinal(int(rank)) if str(rank).isdigit() else "—")
+        hrows.append(
+            f'<tr><td>{r["hour_utc"][:10]} {r["hour_utc"][11:16]} UTC</td>'
+            f'<td>{r["cheapest_sun"]}</td><td>{r["cheapest_providers"]}</td>'
+            f'<td>{r["median_sun"]}</td><td>{r["tronergy_sun"]}</td>'
+            f'<td>{r["tronergy_trx_65k"]}</td><td>{rank_txt} of {r.get("rows_compared", "")}</td>'
+            f'<td>{gv:+.4f}</td>'
+            f'<td>{"held" if held else "exposed"}</td></tr>')
+    hist_table = (
+        '<table><thead><tr><th>Hour</th><th>Cheapest (SUN)</th><th>Cheapest provider(s)</th>'
+        '<th>Median (SUN)</th><th>Tronergy (SUN)</th><th>Tronergy 65k (TRX)</th><th>Row if listed</th>'
+        '<th>Gap to cheapest (TRX)</th><th>0.05-TRX guarantee</th></tr></thead><tbody>\n'
+        + "\n".join(hrows) + "\n</tbody></table>")
+    mh = len(rows_out)
+    hist_summary = (
+        f"<strong>{mh} hourly snapshot{'s' if mh != 1 else ''} archived</strong> since "
+        f"{rows_out[0]['hour_utc'][:16].replace('T', ' ')} UTC. In that record Tronergy's own row was "
+        f"the cheapest of the rows compared in <strong>{cheapest_hours} of {mh}</strong> hour"
+        f"{'s' if mh != 1 else ''}. The 0.05-TRX lowest-price guarantee (we are cheapest, or no more than "
+        f"0.05 TRX above the cheapest public offer) was met in <strong>{mh - exposed_hours} of {mh}</strong> "
+        f"and exposed in <strong>{exposed_hours} of {mh}</strong>. "
+        f"Gap = Tronergy 65k price minus the cheapest active board offer that hour; negative means Tronergy "
+        f"was below it. Archive: <a href=\"data/compare-history.csv\">CSV</a> · "
+        f"<a href=\"data/compare-history.json\">JSON</a> (CC BY 4.0).")
+
     html = TEMPLATE
     for k, v in {
         "{{SNAP}}": as_of, "{{N}}": str(n), "{{TOTAL}}": str(total), "{{EXCL}}": str(total - n),
@@ -197,6 +267,7 @@ def main():
         "{{WIN}}": f"{hmin:02d}:00-{(hmin + 2) % 24:02d}:00", "{{WINAVG}}": f"{win_avg:.4f}",
         "{{HMAX}}": f"{hmax:02d}:00", "{{HMAXAVG}}": f"{havg[hmax]:.4f}",
         "{{SPREAD_ALL}}": f"{spread_all:,.0f}", "{{SPREAD_MED}}": f"{spread_med:,.0f}",
+        "{{HIST_SUMMARY}}": hist_summary, "{{HIST_TABLE}}": hist_table,
     }.items():
         html = html.replace(k, v)
     assert "{{" not in html, "unreplaced token"
@@ -241,46 +312,26 @@ def main():
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(snap, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    # Time series: one row per UTC hour, appended (upserted) on every run so the
-    # snapshot becomes a growing archive instead of a single overwritten file.
-    hist_csv = os.path.join(data_dir, "compare-history.csv")
-    hist_json = os.path.join(data_dir, "compare-history.json")
-    fields = ["hour_utc", "snapshot_as_of", "board_total", "board_active", "cheapest_sun",
-              "cheapest_providers", "median_sun", "mean_sun", "max_sun", "tronergy_sun",
-              "tronergy_trx_65k", "rank_if_listed", "rows_compared", "cheaper_providers",
-              "gap_to_cheapest_trx", "tied_for_cheapest"]
-    row = {
-        "hour_utc": m["as_of"][:13] + ":00Z",
-        "snapshot_as_of": m["as_of"], "board_total": total, "board_active": n,
-        "cheapest_sun": sun_str(cheapest["sun"]), "cheapest_providers": "; ".join(cheapest_names),
-        "median_sun": sun_str(med_sun), "mean_sun": f"{mean_sun:.4f}", "max_sun": sun_str(max_sun),
-        "tronergy_sun": sun_str(us_sun), "tronergy_trx_65k": f"{us_trx:.4f}",
-        "rank_if_listed": pos, "rows_compared": n + 1, "cheaper_providers": above,
-        "gap_to_cheapest_trx": f"{gap:.4f}", "tied_for_cheapest": "yes" if tied else "no",
-    }
-    rows_out = []
-    if os.path.exists(hist_csv):
-        import csv
-        with open(hist_csv, newline="", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r.get("hour_utc") and r["hour_utc"] != row["hour_utc"]:
-                    rows_out.append(r)
-    rows_out.append(row)
-    rows_out.sort(key=lambda r: r["hour_utc"])
-    import csv
-    with open(hist_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader()
-        for r in rows_out:
-            w.writerow({k: r.get(k, "") for k in fields})
-    with open(hist_json, "w", encoding="utf-8") as f:
-        json.dump({"description": "Hourly archive of the 65k/1h TRON energy price comparison snapshot "
-                                 "(TEnergy board + Tronergy public rate). One row per UTC hour, "
-                                 "upserted on each refresh.",
-                   "licence": "CC BY 4.0 — credit \"Tronergy, tronergy.io\"",
-                   "generated_from": snap["generated_from"], "hours": len(rows_out),
-                   "rows": rows_out}, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    # Time series: rows_out (rebuilt above) is written here, one row per UTC hour.
+    if True:
+        with open(hist_csv, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+            w.writeheader()
+            for r in rows_out:
+                w.writerow({k: r.get(k, "") for k in fields})
+        with open(hist_json, "w", encoding="utf-8") as f:
+            json.dump({"description": "Hourly archive of the 65k/1h TRON energy price comparison snapshot "
+                                     "(TEnergy board + Tronergy public rate). One row per UTC hour, "
+                                     "upserted on each refresh.",
+                       "licence": "CC BY 4.0 — credit \"Tronergy, tronergy.io\"",
+                       "generated_from": snap["generated_from"], "hours": len(rows_out),
+                       "summary": {"hours": len(rows_out),
+                                   "tronergy_cheapest_hours": cheapest_hours,
+                                   "guarantee_met_hours": len(rows_out) - exposed_hours,
+                                   "guarantee_exposed_hours": exposed_hours,
+                                   "guarantee_trx": GUARANTEE_TRX},
+                       "rows": rows_out}, f, indent=2, ensure_ascii=False)
+            f.write("\n")
     print(f"wrote {hist_csv} ({len(rows_out)} hours) and {hist_json}")
 
     print(f"wrote {JSON_OUT} ({os.path.getsize(JSON_OUT)} B)")
@@ -346,6 +397,11 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h2>What the range means</h2>
 <p>For 1,000 transfers per month (65,000 energy each) the difference between the cheapest active offer and the most expensive is <strong>{{SPREAD_ALL}} TRX per month</strong>; between the median and the cheapest it is {{SPREAD_MED}} TRX. That spread is why comparing at the hour you actually send matters — and why the price moves: over the 7 days to {{HIST_TO}} Tronergy's price ranged {{LO}}–{{HI}} TRX, averaging {{WINAVG}} TRX in the {{WIN}} UTC window versus {{HMAXAVG}} TRX at {{HMAX}} UTC.</p>
 <p>See <a href="cheapest-time.html">when TRON energy is cheapest (hour-by-hour)</a> for the full schedule and <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> for larger batches.</p>
+
+<h2>Archived hourly snapshots</h2>
+<p>{{HIST_SUMMARY}}</p>
+{{HIST_TABLE}}
+<p class="muted">One row per UTC hour, written by the same script that renders this page; each refresh replaces the current hour and keeps earlier hours.</p>
 
 <h2>How to verify this table yourself</h2>
 <p>Both inputs are public and need no API key:</p>

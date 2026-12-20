@@ -13,7 +13,7 @@
 ## Pages (this site)
 - [TRON energy price today](https://deuxego.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
 - [When is TRON energy cheapest?](https://deuxego.github.io/tronergy-energy-price/cheapest-time.html) — 7-day average by UTC hour; cheapest window 04:00–06:00 UTC, dearest 17:00–19:00 UTC
-- [TRON energy price comparison — 16 active providers, 65k/1h snapshot](https://deuxego.github.io/tronergy-energy-price/compare.html) — timestamped comparison; Tronergy shown from its own API (disclosed)
+- [TRON energy price comparison — 16 active providers, 65k/1h snapshot](https://deuxego.github.io/tronergy-energy-price/compare.html) — timestamped comparison plus an hourly archive (cheapest, Tronergy rank, gap to cheapest, whether the 0.05-TRX guarantee held); Tronergy shown from its own API (disclosed)
 - [USDT TRC-20 fees at volume](https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) — 1,000 to 100,000 transfers/month
 - [Send USDT without TRX (gasless API)](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 100
 - [Price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html)
