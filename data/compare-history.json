@@ -12,7 +12,16 @@
     "tronergy_cheapest_hours": 2,
     "guarantee_met_hours": 2,
     "guarantee_exposed_hours": 0,
-    "guarantee_trx": 0.05
+    "guarantee_trx": 0.05,
+    "missing_hours": 6,
+    "missing_hour_utc": [
+      "2026-12-20T15:00Z",
+      "2026-12-20T17:00Z",
+      "2026-12-20T18:00Z",
+      "2026-12-20T19:00Z",
+      "2026-12-20T20:00Z",
+      "2026-12-20T21:00Z"
+    ]
   },
   "rows": [
     {
@@ -36,8 +45,8 @@
     {
       "hour_utc": "2026-12-20T16:00Z",
       "snapshot_as_of": "2026-12-20T16:10:31.437Z",
-      "board_total": 27,
-      "board_active": 16,
+      "board_total": "27",
+      "board_active": "16",
       "cheapest_sun": "25",
       "cheapest_providers": "Netts; TEnergy",
       "median_sun": "35.65",
@@ -45,9 +54,9 @@
       "max_sun": "73",
       "tronergy_sun": "23.8462",
       "tronergy_trx_65k": "1.5500",
-      "rank_if_listed": 1,
-      "rows_compared": 17,
-      "cheaper_providers": 0,
+      "rank_if_listed": "1",
+      "rows_compared": "17",
+      "cheaper_providers": "0",
       "gap_to_cheapest_trx": "-0.0750",
       "tied_for_cheapest": "no"
     }

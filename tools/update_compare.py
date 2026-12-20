@@ -56,6 +56,105 @@ def ordinal(n):
     return f"{n}{suf}"
 
 
+GUARANTEE_TRX = 0.05
+
+
+def archive_block(rows_out, now_utc=None):
+    """Render the hourly-archive table + summary from the archive rows.
+
+    Pure function (no network): every figure comes from the CSV rows. Hours
+    between the first and the last row that have no snapshot at all (e.g. the
+    public API was down then) are shown as "no snapshot" rows - nothing is
+    estimated, interpolated or invented. Returns (table_html, summary_html,
+    missing_hours, stats).
+    """
+    cheapest_hours, exposed_hours = 0, 0
+
+    def _num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    def _row_html(r):
+        gv = _num(r.get("gap_to_cheapest_trx"))
+        gv = 0.0 if gv is None else gv
+        held = gv <= GUARANTEE_TRX + 1e-9
+        rank = r.get("rank_if_listed", "")
+        rank_txt = "1st" if str(rank) == "1" else (ordinal(int(rank)) if str(rank).isdigit() else "\u2014")
+        return (f'<tr><td>{r["hour_utc"][:10]} {r["hour_utc"][11:16]} UTC</td>'
+                f'<td>{r["cheapest_sun"]}</td><td>{r["cheapest_providers"]}</td>'
+                f'<td>{r["median_sun"]}</td><td>{r["tronergy_sun"]}</td>'
+                f'<td>{r["tronergy_trx_65k"]}</td><td>{rank_txt} of {r.get("rows_compared", "")}</td>'
+                f'<td>{gv:+.4f}</td>'
+                f'<td>{"held" if held else "exposed"}</td></tr>')
+
+    for r in rows_out:
+        gv = _num(r.get("gap_to_cheapest_trx"))
+        gv = 0.0 if gv is None else gv
+        if gv <= 0:
+            cheapest_hours += 1
+        if gv > GUARANTEE_TRX + 1e-9:
+            exposed_hours += 1
+
+    def _hour_key(h):
+        return datetime.strptime(h[:13], "%Y-%m-%dT%H").replace(tzinfo=timezone.utc)
+
+    present = {r["hour_utc"] for r in rows_out}
+    missing_hours = []
+    if rows_out:
+        # The window runs to the last archived row, or to the last fully-elapsed
+        # UTC hour (whichever is later): an hour that has already finished and
+        # still has no snapshot is shown as a gap rather than silently skipped.
+        end_h = _hour_key(rows_out[-1]["hour_utc"])
+        now = now_utc or datetime.now(timezone.utc)
+        last_full = now.replace(minute=0, second=0, microsecond=0) - __import__("datetime").timedelta(hours=1)
+        if last_full > end_h:
+            end_h = last_full
+        cur = _hour_key(rows_out[0]["hour_utc"])
+        while cur <= end_h:
+            k = cur.strftime("%Y-%m-%dT%H:00Z")
+            if k not in present:
+                missing_hours.append(k)
+            cur += __import__("datetime").timedelta(hours=1)
+
+    def _gap_row(k):
+        return (f'<tr style="background:#fafaf8;color:#6b6b76"><td>{k[:10]} {k[11:16]} UTC</td>'
+                f'<td>\u2014</td><td>no snapshot recorded</td><td>\u2014</td><td>\u2014</td>'
+                f'<td>\u2014</td><td>\u2014</td><td>\u2014</td><td>\u2014</td></tr>')
+
+    items = [(r["hour_utc"], _row_html(r)) for r in rows_out]
+    items += [(k, _gap_row(k)) for k in missing_hours]
+    items.sort(key=lambda t: t[0])
+    hist_table = (
+        '<table><thead><tr><th>Hour</th><th>Cheapest (SUN)</th><th>Cheapest provider(s)</th>'
+        '<th>Median (SUN)</th><th>Tronergy (SUN)</th><th>Tronergy 65k (TRX)</th><th>Row if listed</th>'
+        '<th>Gap to cheapest (TRX)</th><th>0.05-TRX guarantee</th></tr></thead><tbody>\n'
+        + "\n".join(html for _, html in items) + "\n</tbody></table>")
+    mh = len(rows_out)
+    hist_summary = (
+        f"<strong>{mh} hourly snapshot{'s' if mh != 1 else ''} archived</strong> since "
+        f"{rows_out[0]['hour_utc'][:16].replace('T', ' ')} UTC. In that record Tronergy's own row was "
+        f"the cheapest of the rows compared in <strong>{cheapest_hours} of {mh}</strong> hour"
+        f"{'s' if mh != 1 else ''}. The 0.05-TRX lowest-price guarantee (we are cheapest, or no more than "
+        f"0.05 TRX above the cheapest public offer) was met in <strong>{mh - exposed_hours} of {mh}</strong> "
+        f"and exposed in <strong>{exposed_hours} of {mh}</strong>. "
+        + (f"<strong>{len(missing_hours)} hour{'s' if len(missing_hours) != 1 else ''} in this range "
+           f"{'have' if len(missing_hours) != 1 else 'has'} no snapshot</strong> "
+           f"({', '.join(k[11:16] for k in missing_hours)} UTC) \u2014 the price feed did not answer or no "
+           f"hourly snapshot was taken then; they are shown as \"no snapshot recorded\" and nothing was "
+           f"estimated or filled in. "
+           if missing_hours else "")
+        + f"Gap = Tronergy 65k price minus the cheapest active board offer that hour; negative means Tronergy "
+        f"was below it. Archive: <a href=\"data/compare-history.csv\">CSV</a> \u00b7 "
+        f"<a href=\"data/compare-history.json\">JSON</a> (CC BY 4.0).")
+    stats = {"hours": mh, "tronergy_cheapest_hours": cheapest_hours,
+             "guarantee_met_hours": mh - exposed_hours,
+             "guarantee_exposed_hours": exposed_hours, "guarantee_trx": GUARANTEE_TRX,
+             "missing_hours": len(missing_hours), "missing_hour_utc": missing_hours}
+    return hist_table, hist_summary, missing_hours, stats
+
+
 def main():
     if os.environ.get("SSL_CERT_FILE") is None and os.path.exists("/etc/ssl/cert.pem"):
         ssl._create_default_https_context = ssl.create_default_context
@@ -214,48 +313,7 @@ def main():
     rows_out.append(row)
     rows_out.sort(key=lambda r: r["hour_utc"])
 
-    def _num(v):
-        try:
-            return float(v)
-        except (TypeError, ValueError):
-            return None
-
-    GUARANTEE_TRX = 0.05
-    hrows, cheapest_hours, exposed_hours = [], 0, 0
-    for r in rows_out:
-        gv = _num(r.get("gap_to_cheapest_trx"))
-        gv = 0.0 if gv is None else gv
-        held = gv <= GUARANTEE_TRX + 1e-9
-        if gv <= 0:
-            cheapest_hours += 1
-        if not held:
-            exposed_hours += 1
-        rank = r.get("rank_if_listed", "")
-        rank_txt = "1st" if str(rank) == "1" else (ordinal(int(rank)) if str(rank).isdigit() else "—")
-        hrows.append(
-            f'<tr><td>{r["hour_utc"][:10]} {r["hour_utc"][11:16]} UTC</td>'
-            f'<td>{r["cheapest_sun"]}</td><td>{r["cheapest_providers"]}</td>'
-            f'<td>{r["median_sun"]}</td><td>{r["tronergy_sun"]}</td>'
-            f'<td>{r["tronergy_trx_65k"]}</td><td>{rank_txt} of {r.get("rows_compared", "")}</td>'
-            f'<td>{gv:+.4f}</td>'
-            f'<td>{"held" if held else "exposed"}</td></tr>')
-    hist_table = (
-        '<table><thead><tr><th>Hour</th><th>Cheapest (SUN)</th><th>Cheapest provider(s)</th>'
-        '<th>Median (SUN)</th><th>Tronergy (SUN)</th><th>Tronergy 65k (TRX)</th><th>Row if listed</th>'
-        '<th>Gap to cheapest (TRX)</th><th>0.05-TRX guarantee</th></tr></thead><tbody>\n'
-        + "\n".join(hrows) + "\n</tbody></table>")
-    mh = len(rows_out)
-    hist_summary = (
-        f"<strong>{mh} hourly snapshot{'s' if mh != 1 else ''} archived</strong> since "
-        f"{rows_out[0]['hour_utc'][:16].replace('T', ' ')} UTC. In that record Tronergy's own row was "
-        f"the cheapest of the rows compared in <strong>{cheapest_hours} of {mh}</strong> hour"
-        f"{'s' if mh != 1 else ''}. The 0.05-TRX lowest-price guarantee (we are cheapest, or no more than "
-        f"0.05 TRX above the cheapest public offer) was met in <strong>{mh - exposed_hours} of {mh}</strong> "
-        f"and exposed in <strong>{exposed_hours} of {mh}</strong>. "
-        f"Gap = Tronergy 65k price minus the cheapest active board offer that hour; negative means Tronergy "
-        f"was below it. Archive: <a href=\"data/compare-history.csv\">CSV</a> · "
-        f"<a href=\"data/compare-history.json\">JSON</a> (CC BY 4.0).")
-
+    hist_table, hist_summary, missing_hours, _stats = archive_block(rows_out)
     html = TEMPLATE
     for k, v in {
         "{{SNAP}}": as_of, "{{N}}": str(n), "{{TOTAL}}": str(total), "{{EXCL}}": str(total - n),
@@ -329,7 +387,9 @@ def main():
                                    "tronergy_cheapest_hours": cheapest_hours,
                                    "guarantee_met_hours": len(rows_out) - exposed_hours,
                                    "guarantee_exposed_hours": exposed_hours,
-                                   "guarantee_trx": GUARANTEE_TRX},
+                                   "guarantee_trx": GUARANTEE_TRX,
+                                   "missing_hours": len(missing_hours),
+                                   "missing_hour_utc": missing_hours},
                        "rows": rows_out}, f, indent=2, ensure_ascii=False)
             f.write("\n")
     print(f"wrote {hist_csv} ({len(rows_out)} hours) and {hist_json}")
@@ -430,5 +490,45 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 </html>
 """
 
+def refresh_archive_offline():
+    """Re-render ONLY the archived-snapshots block of compare.html from the CSV.
+
+    No network: used while the price API is unreachable so the archive can still
+    show the hours that could not be recorded. Idempotent.
+    """
+    import csv as _csv
+    site = os.path.dirname(os.path.abspath(OUT))
+    hist_csv = os.path.join(site, "data", "compare-history.csv")
+    hist_json = os.path.join(site, "data", "compare-history.json")
+    with open(hist_csv, newline="", encoding="utf-8") as f:
+        rows_out = [r for r in _csv.DictReader(f) if r.get("hour_utc")]
+    rows_out.sort(key=lambda r: r["hour_utc"])
+    if not rows_out:
+        raise SystemExit("archive CSV is empty")
+    hist_table, hist_summary, missing, stats = archive_block(rows_out)
+    html = open(OUT, encoding="utf-8").read()
+    pat = re.compile(r"(<h2>Archived hourly snapshots</h2>\n<p>)(.*?)(</p>\n)(.*?)(\n<p class=\"muted\">One row per UTC hour)", re.S)
+    if not pat.search(html):
+        raise SystemExit("archive section not found in " + OUT)
+    html = pat.sub(lambda m: m.group(1) + hist_summary + m.group(3) + hist_table + m.group(5), html, count=1)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html)
+    if os.path.exists(hist_json):
+        with open(hist_json, encoding="utf-8") as f:
+            j = json.load(f)
+        j["hours"] = stats["hours"]
+        j["summary"] = stats
+        j["rows"] = rows_out
+        with open(hist_json, "w", encoding="utf-8") as f:
+            json.dump(j, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    print(f"refreshed archive block: {stats['hours']} hours, {len(missing)} missing, "
+          f"{stats['tronergy_cheapest_hours']} cheapest, {stats['guarantee_exposed_hours']} exposed")
+    return stats
+
+
 if __name__ == "__main__":
-    main()
+    if "--refresh-archive" in sys.argv[1:]:
+        refresh_archive_offline()
+    else:
+        main()
