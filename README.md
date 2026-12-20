@@ -61,6 +61,22 @@ cannot publish a half-rendered page. The same run also writes
 median, Tronergy rank, 168h history window) from the identical inputs, for
 directories and AI agents.
 
+## Server-rendered price on the index page
+
+`index.html` carries a static snapshot of the live quote (65k / 131k TRX, saving vs
+burn, 7-day range, 4-hour averages in a `<noscript>` block) between
+`<!--STATIC:PRICE-->` and `<!--/STATIC:PRICE-->`, so a crawler or a visitor without
+JavaScript still sees real numbers; the browser replaces them with the live quote on
+load. Regenerate it from the public API with:
+
+```sh
+python3 tools/update_index_static.py
+```
+
+It stamps the quote time, rewrites the "ranged from X to Y TRX" sentence from the
+same 72-hour history, and is idempotent (safe to re-run). Same script lives in the
+growth workspace as `tools/update_index_static.py`.
+
 ## Local preview
 
 Static HTML, no build step:
