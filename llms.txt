@@ -1,0 +1,30 @@
+# Tronergy — TRON energy price, data and API (free, keyless)
+
+> Tronergy rents TRON energy for USDT-TRC20 transfers and relays gasless transactions.
+> A USDT-TRC20 transfer to an existing holder needs ~65,000 energy; to a new holder ~131,000.
+> Without rented energy the TRON network burns ~6.5 TRX (65k) / ~13 TRX (131k) per transfer.
+> Tronergy's price is market-based and moves hourly (72h range 1.03–2.04 TRX per 65,000 energy).
+
+## Live price (no API key, CORS open)
+- [Rate for 65,000 energy](https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000) — JSON: priceTrx, sunPerEnergy, quotedAt
+- [Rate for 131,000 energy](https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=131000)
+- [Price history, last 168 hours](https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000) — hourly averages
+
+## Pages (this site)
+- [TRON energy price today](https://deuxego.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
+- [When is TRON energy cheapest?](https://deuxego.github.io/tronergy-energy-price/cheapest-time.html) — 7-day average by UTC hour; cheapest window 04:00–06:00 UTC, dearest 17:00–19:00 UTC
+- [USDT TRC-20 fees at volume](https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) — 1,000 to 100,000 transfers/month
+- [Send USDT without TRX (gasless API)](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 100
+- [Price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html)
+- [Hourly price dataset (CSV/JSON, CC BY 4.0)](https://deuxego.github.io/tronergy-energy-price/data.html)
+- [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html) · [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html) · [MCP server for AI agents](https://deuxego.github.io/tronergy-energy-price/mcp-server.html)
+- [Embeddable live price widget](https://deuxego.github.io/tronergy-energy-price/widget.html)
+
+## Machine-readable data
+- [Hourly average price CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")
+- [Same data as JSON](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
+- [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
+
+## Docs
+- [Tronergy documentation](https://docs.tronergy.io) · [llms-full.txt](https://docs.tronergy.io/llms-full.txt)
+- Main site: https://tronergy.io
