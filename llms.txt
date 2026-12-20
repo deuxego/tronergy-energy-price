@@ -24,6 +24,7 @@
 ## Machine-readable data
 - [Hourly average price CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")
 - [Same data as JSON](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
+- [Comparison snapshot JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-snapshot.json) — the latest 65k/1h market snapshot: all active board providers, cheapest, median, Tronergy rank (CC BY 4.0)
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
 ## Docs

@@ -56,7 +56,10 @@ SSL_CERT_FILE=/etc/ssl/cert.pem python3 tools/update_compare.py
 
 Same script lives in the growth workspace as `tools/update_compare.py`. It exits
 non-zero on any HTTP/parse failure and leaves the file untouched, so a failed fetch
-cannot publish a half-rendered page.
+cannot publish a half-rendered page. The same run also writes
+`data/compare-snapshot.json` — a machine-readable copy of the table (rows, cheapest,
+median, Tronergy rank, 168h history window) from the identical inputs, for
+directories and AI agents.
 
 ## Local preview
 

@@ -203,6 +203,45 @@ def main():
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
+
+    # Machine-readable twin of the table (same inputs, same run) for directories and agents.
+    snap = {
+        "generated_from": {"board": BOARD, "rate": RATE, "history": HIST},
+        "publisher": "Tronergy (tronergy.io) — affiliation disclosed",
+        "as_of": m["as_of"], "energy": 65000, "term": "1h",
+        "board_providers_total": total, "board_providers_active": n,
+        "board_excluded_stale_or_off": total - n,
+        "cheapest": {"sun": cheapest["sun"], "trx_65k": round(trx_65k(cheapest["sun"]), 6),
+                     "providers": cheapest_names},
+        "second_cheapest": ({"name": second["name"], "sun": second["sun"],
+                             "trx_65k": round(trx_65k(second["sun"]), 6)} if second else None),
+        "median_sun": round(med_sun, 4), "median_trx_65k": round(trx_65k(med_sun), 6),
+        "mean_sun": round(mean_sun, 4), "mean_trx_65k": round(trx_65k(mean_sun), 6),
+        "max": {"sun": round(max_sun, 4), "trx_65k": round(trx_65k(max_sun), 6)},
+        "tronergy": {"listed_on_tenergy_board": False, "sun": us_sun, "trx_65k": us_trx,
+                     "quoted_at": rate.get("quotedAt"), "rank_if_listed": pos,
+                     "rows_compared": n + 1, "cheaper_providers": above,
+                     "gap_to_cheapest_trx": round(gap, 6), "tied_for_cheapest": bool(tied)},
+        "history_168h": {"window_to": hist["window"]["to"], "min_trx": lo, "max_trx": hi,
+                         "cheapest_2h_utc": f"{hmin:02d}:00-{(hmin + 2) % 24:02d}:00",
+                         "cheapest_2h_avg_trx": round(win_avg, 4),
+                         "dearest_hour_utc": f"{hmax:02d}:00",
+                         "dearest_hour_avg_trx": round(havg[hmax], 4)},
+        "rows": [{"rank": i, "provider": ("Tronergy" if r["is_us"] else r["name"]),
+                  "sun": r["sun"], "trx_65k": round(r["trx"], 6),
+                  "trx_65k_1d": (float(r["day"]) if r["day"] else None),
+                  "access": r["access"], "is_publisher": r["is_us"]}
+                 for i, r in enumerate(rows, 1)],
+        "licence": "CC BY 4.0 — credit \"Tronergy, tronergy.io\"",
+        "note": "Timestamped snapshot, not a quote. Prices are market-based and change hourly.",
+    }
+    data_dir = os.path.join(os.path.dirname(os.path.abspath(OUT)), "data")
+    os.makedirs(data_dir, exist_ok=True)
+    JSON_OUT = os.path.join(data_dir, "compare-snapshot.json")
+    with open(JSON_OUT, "w", encoding="utf-8") as f:
+        json.dump(snap, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"wrote {JSON_OUT} ({os.path.getsize(JSON_OUT)} B)")
     print(f"wrote {OUT} ({len(html)} B) snapshot {as_of}: {n} active of {total}; cheapest "
           f"{sun_str(cheapest['sun'])} SUN; Tronergy {us_sun} SUN rank {pos}/{n + 1}")
 
@@ -270,7 +309,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p>Both inputs are public and need no API key:</p>
 <p><code>curl -s https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code><br>
 <code>curl -s https://api.tenergy.me/v1/market</code></p>
-<p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0).</p>
+<p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0). This exact table is also available as machine-readable JSON: <a href="data/compare-snapshot.json">data/compare-snapshot.json</a> (regenerated from the same two endpoints in the same run).</p>
 
 <h2>Related</h2>
 <p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> · <a href="gasless-trc20-api.html">Send USDT without TRX (gasless API)</a> · <a href="price-api.html">Price API (free, no key)</a> · <a href="data.html">Hourly price dataset</a></p>
