@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Regenerate content/site/compare.html from live public data.
+
+Inputs (both keyless, verified public):
+  https://api.tenergy.me/v1/market                       -> all board providers
+  https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 -> Tronergy
+  https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000
+
+Run: python3 tools/update_compare.py   (set SSL_CERT_FILE=/etc/ssl/cert.pem on python.org 3.14)
+Nothing is invented: every number in the page comes from these three responses.
+"""
+import json, os, re, ssl, sys, urllib.request
+from datetime import datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
+
+# Works from two places: the workspace (tools/update_compare.py) and the site repo
+# (tools/update_compare.py inside content/site). OUT is the compare.html to regenerate.
+_here = os.path.dirname(os.path.abspath(__file__))
+if os.path.isdir(os.path.join(_here, "..", "content", "site")):
+    ROOT = os.path.dirname(_here)
+    OUT = os.path.join(ROOT, "content", "site", "compare.html")
+else:
+    ROOT = os.path.dirname(os.path.dirname(_here))
+    OUT = os.path.join(_here, "..", "compare.html")
+BOARD = "https://api.tenergy.me/v1/market"
+RATE = "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000"
+HIST = "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
+UA = "Mozilla/5.0 (compatible; tronergy-growth-bot/1.0)"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def two_dp(v):
+    """Round half-up to 2 decimals (2.925 -> 2.93), never banker's rounding."""
+    return str(Decimal(str(v)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def sun_str(v):
+    s = f"{v:.4f}".rstrip("0").rstrip(".")
+    return s
+
+
+def trx_65k(sun):
+    return sun * 65000 / 1_000_000
+
+
+def ordinal(n):
+    if 10 <= n % 100 <= 20:
+        suf = "th"
+    else:
+        suf = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suf}"
+
+
+def main():
+    if os.environ.get("SSL_CERT_FILE") is None and os.path.exists("/etc/ssl/cert.pem"):
+        ssl._create_default_https_context = ssl.create_default_context
+
+    m = fetch(BOARD)
+    rate = fetch(RATE)
+    hist = fetch(HIST)
+
+    as_of = m["as_of"][:16].replace("T", " ") + " UTC"
+    providers = m["providers"]
+    total = len(providers)
+    active = [p for p in providers
+              if not p.get("stale") and not p.get("off_for_orders")
+              and p.get("price_sun_1h") is not None]
+    active.sort(key=lambda p: (p["price_sun_1h"], p["name"].lower()))
+
+    us_sun = float(rate["sunPerEnergy"])
+    us_trx = float(rate["priceTrx"])
+
+    rows = []
+    for p in active:
+        sun = float(p["price_sun_1h"])
+        day = None
+        if p.get("price_sun_1d") is not None:
+            day = two_dp(round(trx_65k(float(p['price_sun_1d'])), 6))
+        rows.append({"name": p["name"], "sun": sun, "trx": trx_65k(sun), "day": day,
+                     "access": ",".join(p.get("kinds") or []) or "—", "is_us": False})
+    rows.append({"name": "Tronergy", "sun": us_sun, "trx": us_trx, "day": None,
+                 "access": "api", "is_us": True})
+    rows.sort(key=lambda r: (r["sun"], r["name"].lower()))
+
+    pos = [i for i, r in enumerate(rows, 1) if r["is_us"]][0]
+    above = sum(1 for r in rows if r["sun"] < us_sun)  # strictly cheaper rows (= board rows cheaper than us)
+    tied = above == 0 and abs(us_sun - min(r["sun"] for r in rows if not r["is_us"])) < 1e-9
+    board = [r for r in rows if not r["is_us"]]
+    cheapest = board[0]
+    cheapest_names = [r["name"] for r in board if r["sun"] == cheapest["sun"]]
+    # second distinct board price, for the "followed by ..." clause
+    second = None
+    for r in board:
+        if r["sun"] > cheapest["sun"]:
+            second = r
+            break
+    suns = sorted(r["sun"] for r in rows if not r["is_us"])
+    n = len(suns)
+    mean_sun = sum(suns) / n
+    med_sun = suns[n // 2] if n % 2 else (suns[n // 2 - 1] + suns[n // 2]) / 2
+    max_sun = suns[-1]
+    gap = us_trx - trx_65k(cheapest["sun"])
+
+    # 168h own-price history, hour-of-day averages
+    pts = hist["points"]
+    byh = {}
+    for p in pts:
+        byh.setdefault(int(p["time"][11:13]), []).append(float(p["priceTrx"]))
+    havg = {h: sum(v) / len(v) for h, v in byh.items()}
+    hmax = max(havg, key=havg.get)
+    # cheapest contiguous 2-hour window (wrap allowed) over the hour-of-day averages
+    wins = {}
+    for h in havg:
+        vals = [havg.get((h + k) % 24) for k in (0, 1)]
+        if all(v is not None for v in vals):
+            wins[h] = sum(vals) / 2
+    hmin = min(wins, key=wins.get)
+    win_avg = wins[hmin]
+    lo, hi = min(p["priceTrx"] for p in pts), max(p["priceTrx"] for p in pts)
+    hist_to = hist["window"]["to"][:16].replace("T", " ") + " UTC"
+
+    # table
+    trs = []
+    for i, r in enumerate(rows, 1):
+        day = r["day"] if r["day"] else "—"
+        if r["is_us"]:
+            trs.append(f'<tr style="background:#fff4ec;font-weight:600"><td>{i}</td><td>Tronergy '
+                       f'<span class="muted">(this site — not on the board; price from Tronergy public API)</span></td>'
+                       f'<td>{sun_str(r["sun"])}</td><td>{r["trx"]:.4f}</td><td>—</td><td>{r["access"]}</td></tr>')
+        else:
+            trs.append(f'<tr><td>{i}</td><td>{r["name"]}</td><td>{sun_str(r["sun"])}</td>'
+                       f'<td>{r["trx"]:.4f}</td><td>{day}</td><td>{r["access"]}</td></tr>')
+    table = "\n".join(trs)
+
+    cheapest_txt = (" and ".join(cheapest_names) if len(cheapest_names) <= 2
+                    else ", ".join(cheapest_names[:-1]) + " and " + cheapest_names[-1])
+    second_clause = ""
+    if second is not None:
+        second_clause = (f", followed by {second['name']} at {second['trx']:.4f} TRX "
+                         f"({sun_str(second['sun'])} SUN)")
+    if tied:
+        reading = (f"<strong>Tronergy ties for the cheapest of the {n + 1} rows</strong> at this hour: "
+                   f"{us_trx:.4f} TRX ({sun_str(us_sun)} SUN), level with the cheapest board offer "
+                   f"({cheapest['name']} at {sun_str(cheapest['sun'])} SUN).")
+    elif above == 0:
+        reading = (f"<strong>Tronergy is the cheapest of the {n + 1} rows</strong> at this hour: "
+                   f"{us_trx:.4f} TRX ({sun_str(us_sun)} SUN); the cheapest board provider is "
+                   f"{cheapest['name']} at {cheapest['trx']:.4f} TRX ({sun_str(cheapest['sun'])} SUN).")
+    else:
+        reading = (f"cheapest is <strong>{trx_65k(cheapest['sun']):.3f} TRX</strong> "
+                   f"({sun_str(cheapest['sun'])} SUN, {cheapest_txt}){second_clause}; "
+                   f"<strong>Tronergy {us_trx:.4f} TRX ranks {ordinal(pos)} of the {n + 1} rows</strong>, "
+                   f"{gap:.4f} TRX above the cheapest ({above} cheaper).")
+    reading += (f" Median of the {n} board providers {trx_65k(med_sun):.2f} TRX, average "
+                f"{trx_65k(mean_sun):.2f} TRX, most expensive active provider {trx_65k(max_sun):.3f} TRX "
+                f"({sun_str(max_sun)} SUN).")
+
+    spread_all = (trx_65k(max_sun) - trx_65k(cheapest["sun"])) * 1000
+    spread_med = (trx_65k(med_sun) - trx_65k(cheapest["sun"])) * 1000
+
+    if tied:
+        rank_txt = f"level with the cheapest board offer (would rank joint 1st of {n + 1} rows)"
+    elif above == 0:
+        rank_txt = f"which would rank 1st of {n + 1} rows"
+    else:
+        rank_txt = f"which would rank {ordinal(pos)} of {n + 1} rows"
+    q1 = (f"In the snapshot of {as_of} from the public TEnergy market API, {n} of {total} tracked providers "
+          f"were active and taking orders. The cheapest 1-hour price for 65,000 energy among them was "
+          f"{sun_str(cheapest['sun'])} SUN = {trx_65k(cheapest['sun']):.3f} TRX, offered by "
+          f"{' and '.join(cheapest_names) if len(cheapest_names) == 2 else ', '.join(cheapest_names)}"
+          + (f", followed by {second['name']} at {sun_str(second['sun'])} SUN ({second['trx']:.4f} TRX)" if second else "")
+          + f". Tronergy's own public quote at the same time was {sun_str(us_sun)} SUN ({us_trx:.4f} TRX), "
+            f"{rank_txt}. Prices change hourly.")
+    q2 = (f"A provider quoting X SUN per energy unit charges X x 65,000 / 1,000,000 TRX for 65,000 energy. "
+          f"At the {as_of} snapshot the range across the {n} active board providers was "
+          f"{trx_65k(cheapest['sun']):.3f} TRX ({sun_str(cheapest['sun'])} SUN) to {trx_65k(max_sun):.3f} TRX "
+          f"({sun_str(max_sun)} SUN), median {trx_65k(med_sun):.2f} TRX. Tronergy's own public price at the same "
+          f"time was {us_trx:.4f} TRX ({sun_str(us_sun)} SUN).")
+    q3 = (f"Energy rental prices follow demand and move hourly. Over the 168 hours to {hist_to}, Tronergy's public "
+          f"price-history ranged from {lo} TRX to {hi} TRX per 65,000 energy; the 7-day average for the 2-hour "
+          f"window {hmin:02d}:00-{(hmin + 2) % 24:02d}:00 UTC was {win_avg:.4f} TRX and at {hmax:02d}:00 UTC "
+          f"{havg[hmax]:.4f} TRX. Batch payouts can be scheduled into the cheap window.")
+
+    html = TEMPLATE
+    for k, v in {
+        "{{SNAP}}": as_of, "{{N}}": str(n), "{{TOTAL}}": str(total), "{{EXCL}}": str(total - n),
+        "{{DESC_MIN}}": f"{trx_65k(cheapest['sun']):.3f}", "{{MED}}": f"{trx_65k(med_sun):.2f}",
+        "{{US}}": f"{us_trx:.4f}", "{{POS}}": str(pos), "{{ROWS}}": str(n + 1),
+        "{{Q1}}": q1, "{{Q2}}": q2, "{{Q3}}": q3,
+        "{{READING}}": reading, "{{TABLE}}": table,
+        "{{HI}}": str(hi), "{{LO}}": str(lo), "{{HIST_TO}}": hist_to,
+        "{{WIN}}": f"{hmin:02d}:00-{(hmin + 2) % 24:02d}:00", "{{WINAVG}}": f"{win_avg:.4f}",
+        "{{HMAX}}": f"{hmax:02d}:00", "{{HMAXAVG}}": f"{havg[hmax]:.4f}",
+        "{{SPREAD_ALL}}": f"{spread_all:,.0f}", "{{SPREAD_MED}}": f"{spread_med:,.0f}",
+    }.items():
+        html = html.replace(k, v)
+    assert "{{" not in html, "unreplaced token"
+
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"wrote {OUT} ({len(html)} B) snapshot {as_of}: {n} active of {total}; cheapest "
+          f"{sun_str(cheapest['sun'])} SUN; Tronergy {us_sun} SUN rank {pos}/{n + 1}")
+
+
+TEMPLATE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRON Energy Price Comparison — 65,000 Energy for 1 Hour (Live Snapshot)</title>
+<meta name="description" content="Compare TRON energy rental prices for 65,000 energy (1 hour) across {{N}} active board providers. Snapshot {{SNAP}} plus the live Tronergy price. Cheapest at this hour {{DESC_MIN}} TRX; median {{MED}} TRX.">
+<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/compare.html">
+<meta property="og:title" content="TRON Energy Price Comparison — 65,000 Energy, 1 Hour">
+<meta property="og:description" content="{{N}} active providers compared at {{SNAP}}: cheapest {{DESC_MIN}} TRX, median {{MED}} TRX, Tronergy {{US}} TRX.">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+code{background:#f1f1ee;padding:1px 5px;border-radius:4px;font-size:14px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:560px){h1{font-size:28px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which TRON energy provider is cheapest for 65,000 energy for 1 hour?","acceptedAnswer":{"@type":"Answer","text":"{{Q1}}"}},
+{"@type":"Question","name":"How much does 65,000 TRON energy cost?","acceptedAnswer":{"@type":"Answer","text":"{{Q2}}"}},
+{"@type":"Question","name":"Why is TRON energy cheaper at some hours than others?","acceptedAnswer":{"@type":"Answer","text":"{{Q3}}"}},
+{"@type":"Question","name":"Is Tronergy listed on the TEnergy price board?","acceptedAnswer":{"@type":"Answer","text":"No. Tronergy is not listed on the TEnergy board or on other comparison boards as of {{SNAP}}. Its price in this table is read from its own public, keyless price API (apiv2.tronergy.io) and is disclosed as the publisher's own product."}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+<p class="muted">Affiliation disclosed: this page is published by Tronergy. Data for other providers comes from the public TEnergy market API; Tronergy's own price comes from its public price API. Snapshot taken {{SNAP}}. Regenerated from those two endpoints at every refresh; the table is a timestamped snapshot, not a quote.</p>
+<h1>TRON Energy Price Comparison — 65,000 Energy for 1 Hour</h1>
+<p>What 65,000 energy (one USDT-TRC20 transfer to an address that already holds USDT, 1-hour rental) costs at every provider that was active and taking orders at <strong>{{SNAP}}</strong>. {{N}} of the {{TOTAL}} providers tracked by the TEnergy board were live at that moment; the other {{EXCL}} were stale or not taking orders and are excluded.</p>
+
+<div class="box">
+<strong>Reading of the snapshot:</strong> {{READING}} <span class="muted">Tronergy's live price now: <span id="live">loading…</span></span>
+</div>
+
+<h2>Comparison table — 1-hour rental, 65,000 energy</h2>
+<p class="muted">Sorted by price, {{ROWS}} rows. # is row position in this table; Tronergy's row is inserted from its own API and is not on the board. SUN = sun per energy unit (1 SUN = 0.001 TRX per energy). 24h column is the provider's 1-day rental price for 65,000 energy, where it quoted one.</p>
+<table>
+<thead><tr><th>#</th><th>Provider</th><th>SUN</th><th>65k / 1h (TRX)</th><th>65k / 1d (TRX)</th><th>Access</th></tr></thead>
+<tbody>
+{{TABLE}}
+</tbody>
+</table>
+<p class="muted">Snapshot {{SNAP}}. Sources: <code>api.tenergy.me/v1/market</code> (all providers except Tronergy) and <code>apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code> (Tronergy). TEnergy's API includes its own routed/fee rules; prices shown are the board's quoted 1h prices. Verify with the two public endpoints before relying on any figure.</p>
+
+<h2>What the range means</h2>
+<p>For 1,000 transfers per month (65,000 energy each) the difference between the cheapest active offer and the most expensive is <strong>{{SPREAD_ALL}} TRX per month</strong>; between the median and the cheapest it is {{SPREAD_MED}} TRX. That spread is why comparing at the hour you actually send matters — and why the price moves: over the 7 days to {{HIST_TO}} Tronergy's price ranged {{LO}}–{{HI}} TRX, averaging {{WINAVG}} TRX in the {{WIN}} UTC window versus {{HMAXAVG}} TRX at {{HMAX}} UTC.</p>
+<p>See <a href="cheapest-time.html">when TRON energy is cheapest (hour-by-hour)</a> for the full schedule and <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> for larger batches.</p>
+
+<h2>How to verify this table yourself</h2>
+<p>Both inputs are public and need no API key:</p>
+<p><code>curl -s https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code><br>
+<code>curl -s https://api.tenergy.me/v1/market</code></p>
+<p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0).</p>
+
+<h2>Related</h2>
+<p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> · <a href="gasless-trc20-api.html">Send USDT without TRX (gasless API)</a> · <a href="price-api.html">Price API (free, no key)</a> · <a href="data.html">Hourly price dataset</a></p>
+<a class="cta" href="https://tronergy.io/price">See Tronergy's live price page →</a>
+
+<footer>
+  Published by Tronergy (affiliation disclosed). Comparison snapshot computed {{SNAP}} from the public TEnergy market API ({{TOTAL}} providers, {{N}} active) and Tronergy's public rate API. Prices are market-based and change hourly; this page is a timestamped snapshot, not a quote. Tronergy is not listed on the TEnergy board; its row is shown for comparison from its own API.
+  <br><a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
+</footer>
+</div>
+<script>
+(async()=>{
+  try{
+    const r=await fetch('https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000').then(r=>r.json());
+    document.getElementById('live').textContent=r.priceTrx+' TRX ('+r.sunPerEnergy+' SUN) at '+r.quotedAt;
+  }catch(e){ document.getElementById('live').textContent='see public API'; }
+})();
+</script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    main()
