@@ -1,0 +1,2 @@
+hour_utc,snapshot_as_of,board_total,board_active,cheapest_sun,cheapest_providers,median_sun,mean_sun,max_sun,tronergy_sun,tronergy_trx_65k,rank_if_listed,rows_compared,cheaper_providers,gap_to_cheapest_trx,tied_for_cheapest
+2026-12-20T14:00Z,2026-12-20T14:06:52.208Z,27,16,23,SoHu; TEnergy,35.65,41.5325,73,22.7462,1.4785,1,17,0,-0.0165,no

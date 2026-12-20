@@ -241,6 +241,48 @@ def main():
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(snap, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    # Time series: one row per UTC hour, appended (upserted) on every run so the
+    # snapshot becomes a growing archive instead of a single overwritten file.
+    hist_csv = os.path.join(data_dir, "compare-history.csv")
+    hist_json = os.path.join(data_dir, "compare-history.json")
+    fields = ["hour_utc", "snapshot_as_of", "board_total", "board_active", "cheapest_sun",
+              "cheapest_providers", "median_sun", "mean_sun", "max_sun", "tronergy_sun",
+              "tronergy_trx_65k", "rank_if_listed", "rows_compared", "cheaper_providers",
+              "gap_to_cheapest_trx", "tied_for_cheapest"]
+    row = {
+        "hour_utc": m["as_of"][:13] + ":00Z",
+        "snapshot_as_of": m["as_of"], "board_total": total, "board_active": n,
+        "cheapest_sun": sun_str(cheapest["sun"]), "cheapest_providers": "; ".join(cheapest_names),
+        "median_sun": sun_str(med_sun), "mean_sun": f"{mean_sun:.4f}", "max_sun": sun_str(max_sun),
+        "tronergy_sun": sun_str(us_sun), "tronergy_trx_65k": f"{us_trx:.4f}",
+        "rank_if_listed": pos, "rows_compared": n + 1, "cheaper_providers": above,
+        "gap_to_cheapest_trx": f"{gap:.4f}", "tied_for_cheapest": "yes" if tied else "no",
+    }
+    rows_out = []
+    if os.path.exists(hist_csv):
+        import csv
+        with open(hist_csv, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("hour_utc") and r["hour_utc"] != row["hour_utc"]:
+                    rows_out.append(r)
+    rows_out.append(row)
+    rows_out.sort(key=lambda r: r["hour_utc"])
+    import csv
+    with open(hist_csv, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        for r in rows_out:
+            w.writerow({k: r.get(k, "") for k in fields})
+    with open(hist_json, "w", encoding="utf-8") as f:
+        json.dump({"description": "Hourly archive of the 65k/1h TRON energy price comparison snapshot "
+                                 "(TEnergy board + Tronergy public rate). One row per UTC hour, "
+                                 "upserted on each refresh.",
+                   "licence": "CC BY 4.0 — credit \"Tronergy, tronergy.io\"",
+                   "generated_from": snap["generated_from"], "hours": len(rows_out),
+                   "rows": rows_out}, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"wrote {hist_csv} ({len(rows_out)} hours) and {hist_json}")
+
     print(f"wrote {JSON_OUT} ({os.path.getsize(JSON_OUT)} B)")
     print(f"wrote {OUT} ({len(html)} B) snapshot {as_of}: {n} active of {total}; cheapest "
           f"{sun_str(cheapest['sun'])} SUN; Tronergy {us_sun} SUN rank {pos}/{n + 1}")
@@ -309,7 +351,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p>Both inputs are public and need no API key:</p>
 <p><code>curl -s https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code><br>
 <code>curl -s https://api.tenergy.me/v1/market</code></p>
-<p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0). This exact table is also available as machine-readable JSON: <a href="data/compare-snapshot.json">data/compare-snapshot.json</a> (regenerated from the same two endpoints in the same run).</p>
+<p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0). This exact table is also available as machine-readable JSON: <a href="data/compare-snapshot.json">data/compare-snapshot.json</a> (regenerated from the same two endpoints in the same run). Every refresh also appends one row per UTC hour to the growing archive: <a href="data/compare-history.csv">data/compare-history.csv</a> / <a href="data/compare-history.json">.json</a> (cheapest, median, Tronergy rank and gap per hour; CC BY 4.0).</p>
 
 <h2>Related</h2>
 <p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> · <a href="gasless-trc20-api.html">Send USDT without TRX (gasless API)</a> · <a href="price-api.html">Price API (free, no key)</a> · <a href="data.html">Hourly price dataset</a></p>

@@ -14,7 +14,8 @@ HOST = "deuxego.github.io"
 PATHS = ["", "cheapest-time.html", "widget.html", "usdt-trc20-fees-at-volume.html",
          "gasless-trc20-api.html", "price-api.html", "python-sdk.html", "node-sdk.html",
          "mcp-server.html", "data.html", "llms.txt", "compare.html",
-         "data/compare-snapshot.json"]
+         "data/compare-snapshot.json", "data/compare-history.csv",
+         "data/compare-history.json"]
 
 def main():
     key = sys.argv[1] if len(sys.argv) > 1 else "5243851490243b5d49a58affeb4ebdab"

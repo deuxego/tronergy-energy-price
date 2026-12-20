@@ -61,6 +61,12 @@ cannot publish a half-rendered page. The same run also writes
 median, Tronergy rank, 168h history window) from the identical inputs, for
 directories and AI agents.
 
+Each run also upserts one row per UTC hour into `data/compare-history.csv` (and
+`.json`) — the growing archive of the comparison (board total/active, cheapest SUN
+and providers, median, mean, max, Tronergy SUN + TRX, rank if listed, gap to
+cheapest, tied flag). Re-running within the same hour replaces that hour's row;
+older hours are preserved, so the snapshot becomes a time series.
+
 ## Server-rendered price on the index page
 
 `index.html` carries a static snapshot of the live quote (65k / 131k TRX, saving vs
