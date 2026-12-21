@@ -13,7 +13,7 @@
     "guarantee_met_hours": 2,
     "guarantee_exposed_hours": 0,
     "guarantee_trx": 0.05,
-    "missing_hours": 12,
+    "missing_hours": 14,
     "missing_hour_utc": [
       "2026-12-20T15:00Z",
       "2026-12-20T17:00Z",
@@ -26,7 +26,9 @@
       "2026-12-21T00:00Z",
       "2026-12-21T01:00Z",
       "2026-12-21T02:00Z",
-      "2026-12-21T03:00Z"
+      "2026-12-21T03:00Z",
+      "2026-12-21T04:00Z",
+      "2026-12-21T05:00Z"
     ],
     "reconstructed_hours": 0
   },

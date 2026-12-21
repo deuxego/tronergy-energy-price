@@ -125,10 +125,15 @@ def us_prices_from_history(price_hist):
     return out
 
 
-def not_quote_reason(hour, our):
+def not_quote_reason(hour, our, window_start=None):
     """Why a gap hour cannot be used as a Tronergy quote, or None if it can."""
     hk = hour[:13]
     if hk not in our:
+        # A missing hour is either inside the returned window (the API has no
+        # point for it) or older than it (the 168 h retention rolled it off and
+        # it can never be recovered from this endpoint).
+        if window_start is not None and hour_key(hour) < window_start:
+            return f"older than the {PRICE_HISTORY_MAX_HOURS}h price-history window (rolled off)"
         return "no price recorded"
     basis = our[hk][2]
     if basis != "quote":
@@ -233,8 +238,16 @@ def build(site_dir, hours=168, price_hist_file=None, universe="live", log=print)
     # rolls out of that window; the board history keeps >=720 h and is not the limit.
     first = hour_key(gaps[0])
     deadline = first + timedelta(hours=PRICE_HISTORY_MAX_HOURS)
+    win_start = None
+    if isinstance(ph.get("window"), dict) and ph["window"].get("from"):
+        win_start = datetime.fromisoformat(ph["window"]["from"].replace("Z", "+00:00")).astimezone(timezone.utc)
     log(f"retention: earliest gap {gaps[0]} leaves the {PRICE_HISTORY_MAX_HOURS}h price-history window after "
         f"{deadline.strftime('%Y-%m-%d %H:%MZ')} - backfill before then or that hour is unrecoverable")
+    if win_start is not None:
+        gone = [g for g in gaps if hour_key(g) < win_start]
+        log(f"price-history window starts {win_start.strftime('%Y-%m-%d %H:%MZ')}; "
+            + (f"{len(gone)} gap hour(s) already older than it and unrecoverable: {', '.join(g[:16] for g in gone)}"
+               if gone else "all gap hours are inside it"))
 
     board = fetch(BOARD)
     providers = board.get("providers", [])
@@ -277,7 +290,7 @@ def build(site_dir, hours=168, price_hist_file=None, universe="live", log=print)
     if skipped:
         reasons = {}
         for g in skipped:
-            why = not_quote_reason(g, our) or "board history has no observation for that hour"
+            why = not_quote_reason(g, our, win_start) or "board history has no observation for that hour"
             reasons.setdefault(why, []).append(g[:16])
         for why, hrs in reasons.items():
             log(f"not reconstructable - {why}: {', '.join(hrs)}")
