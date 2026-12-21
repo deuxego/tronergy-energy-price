@@ -27,6 +27,7 @@
 - [Comparison snapshot JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-snapshot.json) — the latest 65k/1h market snapshot: all active board providers, cheapest, median, Tronergy rank (CC BY 4.0)
 - [Comparison history CSV](https://deuxego.github.io/tronergy-energy-price/data/compare-history.csv) — one row per UTC hour: board cheapest/median/max, Tronergy SUN, rank if listed, gap to cheapest (CC BY 4.0) · [JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-history.json)
 - [Market side of archive hours with no Tronergy quote (JSON)](https://deuxego.github.io/tronergy-energy-price/data/compare-history-gaps.json) — cheapest/cheapest provider/median per UTC hour from the TEnergy per-provider history; Tronergy columns intentionally empty (CC BY 4.0)
+- [Last-known price snapshot + uptime log (JSON)](https://deuxego.github.io/tronergy-energy-price/data/price.json) — the last successful /rate quote for 65k and 131k energy with its quotedAt, age_seconds and a stale flag (true if the probe failed or the quote is older than 1h); probe history in [uptime-log.json](https://deuxego.github.io/tronergy-energy-price/data/uptime-log.json). A fallback snapshot, not a price list — for the live quote use the rate endpoint above
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
 ## Docs

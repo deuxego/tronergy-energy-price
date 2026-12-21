@@ -105,6 +105,26 @@ It stamps the quote time, rewrites the "ranged from X to Y TRX" sentence from th
 same 72-hour history, and is idempotent (safe to re-run). Same script lives in the
 growth workspace as `tools/update_index_static.py`.
 
+## Last-known-price fallback + uptime log
+
+When the price API stopped answering (2026-12-20 18:13Z -> 2026-12-21 09:01Z, 502 on
+every path) there was no second source to point at. `data/price.json` is that second
+source for the *last* quote, not a price list:
+
+```sh
+SSL_CERT_FILE=/etc/ssl/cert.pem python3 tools/update_price_json.py
+```
+
+It probes `/rate` for 65k and 131k, records the result in `data/uptime-log.json`
+(one record per run: at, ok, http, latency ms, quotedAt) and rewrites
+`data/price.json` with `quote_at`, `age_seconds`, `stale` (true once the last good
+quote is older than `stale_after_seconds` = 3600, or whenever the probe fails),
+both quotes, and `hours_7d` (hours with a `basis=quote` point vs hours where no
+quote was produced). On a failed probe it keeps the last good quote and says
+`stale: true` — it never shows a price that was not returned by `/rate` or
+`price-history`. `uptime-log.json` keeps the last 2000 probes (an hourly+2h loop
+covers weeks). Run it on every loop, after `update_compare.py`.
+
 ## Local preview
 
 Static HTML, no build step:

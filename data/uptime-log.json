@@ -1,0 +1,20 @@
+{
+ "schema": "tronergy-uptime-log/1",
+ "note": "one record per probe run; ok = /rate answered HTTP 200 with ok:true",
+ "probes": [
+  {
+   "at": "2026-12-21T19:45:26Z",
+   "ok": true,
+   "http": 200,
+   "ms": 1320,
+   "quotedAt": "2026-12-21T19:45:25.677Z"
+  },
+  {
+   "at": "2026-12-21T19:46:23Z",
+   "ok": true,
+   "http": 200,
+   "ms": 719,
+   "quotedAt": "2026-12-21T19:45:57.725Z"
+  }
+ ]
+}
