@@ -26,6 +26,7 @@
 - [Same data as JSON](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
 - [Comparison snapshot JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-snapshot.json) — the latest 65k/1h market snapshot: all active board providers, cheapest, median, Tronergy rank (CC BY 4.0)
 - [Comparison history CSV](https://deuxego.github.io/tronergy-energy-price/data/compare-history.csv) — one row per UTC hour: board cheapest/median/max, Tronergy SUN, rank if listed, gap to cheapest (CC BY 4.0) · [JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-history.json)
+- [Market side of archive hours with no Tronergy quote (JSON)](https://deuxego.github.io/tronergy-energy-price/data/compare-history-gaps.json) — cheapest/cheapest provider/median per UTC hour from the TEnergy per-provider history; Tronergy columns intentionally empty (CC BY 4.0)
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
 ## Docs

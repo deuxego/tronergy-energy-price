@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-21T07:03:04Z",
+  "source": "api.tenergy.me/v1/market/history?hours=720 per provider; last 1h quote inside the hour; providers reporting within 120 s of the latest observation",
+  "universe": "providers active and taking orders on the board at generation time",
+  "board_providers_total": 27,
+  "board_active_now": 17,
+  "hours": {
+    "2026-12-20T15:00Z": {
+      "cheapest_sun": "23",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "41.8088",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T15:59:03.878Z"
+    },
+    "2026-12-20T17:00Z": {
+      "cheapest_sun": "25",
+      "cheapest_providers": "Netts; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "43.0944",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T17:59:03.908Z"
+    },
+    "2026-12-20T18:00Z": {
+      "cheapest_sun": "24",
+      "cheapest_providers": "Netts; SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "42.3306",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T18:59:03.910Z"
+    },
+    "2026-12-20T19:00Z": {
+      "cheapest_sun": "23.23",
+      "cheapest_providers": "TronBid",
+      "median_sun": "35.65",
+      "mean_sun": "41.8837",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T19:59:04.041Z"
+    },
+    "2026-12-20T20:00Z": {
+      "cheapest_sun": "21",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "41.1256",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T20:59:03.843Z"
+    },
+    "2026-12-20T21:00Z": {
+      "cheapest_sun": "21",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "41.1163",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T21:59:03.881Z"
+    },
+    "2026-12-20T22:00Z": {
+      "cheapest_sun": "18",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "39.6556",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T22:59:03.716Z"
+    },
+    "2026-12-20T23:00Z": {
+      "cheapest_sun": "18",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "39.6331",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-20T23:59:03.850Z"
+    },
+    "2026-12-21T00:00Z": {
+      "cheapest_sun": "15",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "38.4881",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-21T00:59:03.783Z"
+    },
+    "2026-12-21T01:00Z": {
+      "cheapest_sun": "14.31",
+      "cheapest_providers": "TronBid",
+      "median_sun": "35.65",
+      "mean_sun": "38.0312",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-21T01:59:03.878Z"
+    },
+    "2026-12-21T02:00Z": {
+      "cheapest_sun": "14",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "37.8731",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-21T02:59:03.875Z"
+    },
+    "2026-12-21T03:00Z": {
+      "cheapest_sun": "14",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "35.65",
+      "mean_sun": "37.8506",
+      "max_sun": "73",
+      "providers": 16,
+      "as_of": "2026-12-21T03:59:03.914Z"
+    },
+    "2026-12-21T04:00Z": {
+      "cheapest_sun": "13",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "36.46",
+      "mean_sun": "38.3147",
+      "max_sun": "73",
+      "providers": 17,
+      "as_of": "2026-12-21T04:59:03.871Z"
+    },
+    "2026-12-21T05:00Z": {
+      "cheapest_sun": "13",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "36.46",
+      "mean_sun": "38.2959",
+      "max_sun": "73",
+      "providers": 17,
+      "as_of": "2026-12-21T05:59:03.714Z"
+    },
+    "2026-12-21T06:00Z": {
+      "cheapest_sun": "15",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "36.46",
+      "mean_sun": "39.2794",
+      "max_sun": "73",
+      "providers": 17,
+      "as_of": "2026-12-21T06:59:03.922Z"
+    }
+  }
+}

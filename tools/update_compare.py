@@ -59,7 +59,7 @@ def ordinal(n):
 GUARANTEE_TRX = 0.05
 
 
-def archive_block(rows_out, now_utc=None):
+def archive_block(rows_out, now_utc=None, gap_market=None):
     """Render the hourly-archive table + summary from the archive rows.
 
     Pure function (no network): every figure comes from the CSV rows. Hours
@@ -121,6 +121,13 @@ def archive_block(rows_out, now_utc=None):
             cur += __import__("datetime").timedelta(hours=1)
 
     def _gap_row(k):
+        gm = (gap_market or {}).get(k)
+        if gm:
+            # Market side recorded (TEnergy per-provider history); no Tronergy quote exists for the hour.
+            return (f'<tr style="background:#fafaf8;color:#6b6b76"><td>{k[:10]} {k[11:16]} UTC \u2021</td>'
+                    f'<td>{gm["cheapest_sun"]}</td><td>{gm["cheapest_providers"]}</td>'
+                    f'<td>{gm["median_sun"]}</td><td>\u2014</td><td>\u2014</td>'
+                    f'<td>\u2014</td><td>\u2014</td><td>n/a</td></tr>')
         return (f'<tr style="background:#fafaf8;color:#6b6b76"><td>{k[:10]} {k[11:16]} UTC</td>'
                 f'<td>\u2014</td><td>no snapshot recorded</td><td>\u2014</td><td>\u2014</td>'
                 f'<td>\u2014</td><td>\u2014</td><td>\u2014</td><td>\u2014</td></tr>')
@@ -135,6 +142,7 @@ def archive_block(rows_out, now_utc=None):
         + "\n".join(html for _, html in items) + "\n</tbody></table>")
     mh = len(rows_out)
     recon = sum(1 for r in rows_out if str(r.get("reconstructed", "")).lower() == "yes")
+    market_filled = sum(1 for k in missing_hours if (gap_market or {}).get(k))
     hist_summary = (
         f"<strong>{mh} hourly snapshot{'s' if mh != 1 else ''} archived</strong> since "
         f"{rows_out[0]['hour_utc'][:16].replace('T', ' ')} UTC. In that record Tronergy's own row was "
@@ -145,8 +153,15 @@ def archive_block(rows_out, now_utc=None):
         + (f"<strong>{len(missing_hours)} hour{'s' if len(missing_hours) != 1 else ''} in this range "
            f"{'have' if len(missing_hours) != 1 else 'has'} no snapshot</strong> "
            f"({', '.join(k[11:16] for k in missing_hours)} UTC) \u2014 the price feed did not answer or no "
-           f"hourly snapshot was taken then; they are shown as \"no snapshot recorded\" and nothing was "
-           f"estimated or filled in. "
+           f"hourly snapshot was taken then; they are shown as \"no snapshot recorded\" "
+           + (f"or, where \u2021, with the market side only, " if market_filled else "")
+           + f"and nothing was estimated or filled in. "
+           + (f"\u2021 {market_filled} hour{'s' if market_filled != 1 else ''} show the market side only "
+              f"(cheapest, cheapest provider, median) because our own quote is missing for them: those three "
+              f"columns come from the TEnergy per-provider history for the hour, by the same rule as a live "
+              f"snapshot (each provider's last 1h quote in the hour, providers reporting within 120 s of the "
+              f"latest observation). The Tronergy columns are left empty \u2014 no price was carried over. "
+              if market_filled else "")
            if missing_hours else "")
         + (f"\u2020 {recon} row{'s' if recon != 1 else ''} marked \u2020 "
            f"{'were' if recon != 1 else 'was'} filled in afterwards from the two public history APIs "
@@ -159,8 +174,26 @@ def archive_block(rows_out, now_utc=None):
              "guarantee_met_hours": mh - exposed_hours,
              "guarantee_exposed_hours": exposed_hours, "guarantee_trx": GUARANTEE_TRX,
              "missing_hours": len(missing_hours), "missing_hour_utc": missing_hours,
+             "market_only_hours": market_filled,
+             "market_only_hour_utc": [k for k in missing_hours if (gap_market or {}).get(k)],
              "reconstructed_hours": recon}
     return hist_table, hist_summary, missing_hours, stats
+
+
+def load_gap_market(site_dir):
+    """Market-side figures for hours with no Tronergy snapshot (data/compare-history-gaps.json).
+
+    Written by tools/fill_gap_market.py from the TEnergy per-provider history. Optional:
+    without the file the gap rows render as before ("no snapshot recorded").
+    """
+    p = os.path.join(site_dir, "data", "compare-history-gaps.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            return (json.load(f).get("hours") or {})
+    except Exception:  # noqa: BLE001 - a broken side file must not break the page
+        return {}
 
 
 def main():
@@ -321,7 +354,8 @@ def main():
     rows_out.append(row)
     rows_out.sort(key=lambda r: r["hour_utc"])
 
-    hist_table, hist_summary, missing_hours, _stats = archive_block(rows_out)
+    hist_table, hist_summary, missing_hours, _stats = archive_block(
+        rows_out, gap_market=load_gap_market(os.path.dirname(os.path.abspath(OUT))))
     html = TEMPLATE
     for k, v in {
         "{{SNAP}}": as_of, "{{N}}": str(n), "{{TOTAL}}": str(total), "{{EXCL}}": str(total - n),
@@ -507,7 +541,7 @@ def refresh_archive_offline():
     rows_out.sort(key=lambda r: r["hour_utc"])
     if not rows_out:
         raise SystemExit("archive CSV is empty")
-    hist_table, hist_summary, missing, stats = archive_block(rows_out)
+    hist_table, hist_summary, missing, stats = archive_block(rows_out, gap_market=load_gap_market(site))
     html = open(OUT, encoding="utf-8").read()
     pat = re.compile(r"(<h2>Archived hourly snapshots</h2>\n<p>)(.*?)(</p>\n)(.*?)(\n<p class=\"muted\">One row per UTC hour)", re.S)
     if not pat.search(html):

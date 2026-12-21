@@ -67,6 +67,18 @@ and providers, median, mean, max, Tronergy SUN + TRX, rank if listed, gap to
 cheapest, tied flag). Re-running within the same hour replaces that hour's row;
 older hours are preserved, so the snapshot becomes a time series.
 
+When a whole hour has no snapshot (the price API did not answer), the archive
+shows it as a gap rather than skipping it. `tools/fill_gap_market.py` records
+the **market side only** of those hours into `data/compare-history-gaps.json`
+(cheapest SUN, cheapest provider(s), median, from the TEnergy per-provider
+history, same 120 s observation rule as a live snapshot); `--refresh-archive`
+then renders them with a `‡` marker and the Tronergy columns empty. No Tronergy
+price is ever estimated or carried into a gap hour.
+
+```sh
+python3 tools/fill_gap_market.py && python3 tools/update_compare.py --refresh-archive
+```
+
 ## Server-rendered price on the index page
 
 `index.html` carries a static snapshot of the live quote (65k / 131k TRX, saving vs
