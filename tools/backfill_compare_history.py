@@ -100,8 +100,18 @@ def missing_hours(rows, now=None):
     return out
 
 
+PRICE_HISTORY_MAX_HOURS = 168  # documented limit: 1..168 (docs.tronergy.io /docs/api/pricing#price-history)
+
+
 def us_prices_from_history(price_hist):
-    """{'YYYY-MM-DDTHH': (sun, trx)} from a price-history response."""
+    """{'YYYY-MM-DDTHH': (sun, trx, basis)} from a price-history response.
+
+    `basis` is part of the documented payload and decides whether a point is our
+    quote for that hour: 'quote' = the price we quoted, 'carried' = no new price
+    that hour (the previous price repeated), 'sale' = average sale price (only
+    used for hours before quotes were recorded). Only 'quote' can stand in for
+    the hourly snapshot - carried/sale are not a quote for that hour.
+    """
     out = {}
     for p in price_hist.get("points", []):
         try:
@@ -110,8 +120,20 @@ def us_prices_from_history(price_hist):
             continue
         sun = p.get("sunPerEnergy")
         sun = float(sun) if sun is not None else round(trx / 65000 * 1_000_000, 4)
-        out[hour_of(p["time"])] = (sun, trx)
+        basis = p.get("basis") or "quote"  # older fixtures without the field
+        out[hour_of(p["time"])] = (sun, trx, basis)
     return out
+
+
+def not_quote_reason(hour, our):
+    """Why a gap hour cannot be used as a Tronergy quote, or None if it can."""
+    hk = hour[:13]
+    if hk not in our:
+        return "no price recorded"
+    basis = our[hk][2]
+    if basis != "quote":
+        return f"basis={basis}"
+    return None
 
 
 def reconstruct_hour(hour, histories, our, n_providers):
@@ -123,7 +145,7 @@ def reconstruct_hour(hour, histories, our, n_providers):
     live rule (stale/off rows excluded). Returns None if nothing is recorded.
     """
     hk = hour[:13]
-    if hk not in our:
+    if hk not in our or our[hk][2] != "quote":
         return None
     obs = {}
     for slug, (name, pts) in histories.items():
@@ -153,7 +175,7 @@ def reconstruct_hour(hour, histories, our, n_providers):
     med_sun = suns[n // 2] if n % 2 else (suns[n // 2 - 1] + suns[n // 2]) / 2
     cheapest = suns[0]
     cheapest_names = [r["name"] for r in active if r["sun"] == cheapest]
-    us_sun, us_trx = our[hk]
+    us_sun, us_trx, _basis = our[hk]
     above = sum(1 for s in suns if s < us_sun)
     tied = above == 0 and abs(us_sun - cheapest) < 1e-9
     gap = us_trx - trx_65k(cheapest)
@@ -202,8 +224,17 @@ def build(site_dir, hours=168, price_hist_file=None, universe="live", log=print)
             log(f"Tronergy price-history unreachable ({e}) - nothing written; gaps stay marked")
             raise SystemExit(3)
     our = us_prices_from_history(ph)
-    log(f"price-history: {len(our)} hourly quotes, window {ph.get('window', {}).get('from', '?')} .. "
-        f"{ph.get('window', {}).get('to', '?')}")
+    mix = {}
+    for _h, (_sun, _trx, b) in our.items():
+        mix[b] = mix.get(b, 0) + 1
+    log(f"price-history: {len(our)} hourly points ({', '.join(f'{k}={v}' for k, v in sorted(mix.items()))}), "
+        f"window {ph.get('window', {}).get('from', '?')} .. {ph.get('window', {}).get('to', '?')}")
+    # price-history is capped at 168 h, so a gap hour is only recoverable until it
+    # rolls out of that window; the board history keeps >=720 h and is not the limit.
+    first = hour_key(gaps[0])
+    deadline = first + timedelta(hours=PRICE_HISTORY_MAX_HOURS)
+    log(f"retention: earliest gap {gaps[0]} leaves the {PRICE_HISTORY_MAX_HOURS}h price-history window after "
+        f"{deadline.strftime('%Y-%m-%d %H:%MZ')} - backfill before then or that hour is unrecoverable")
 
     board = fetch(BOARD)
     providers = board.get("providers", [])
@@ -241,9 +272,15 @@ def build(site_dir, hours=168, price_hist_file=None, universe="live", log=print)
         r = reconstruct_hour(g, histories, our, len(providers))
         if r:
             new_rows.append(r)
-    skipped = [g for g in gaps if g not in {r["hour_utc"] for r in new_rows}]
+    written = {r["hour_utc"] for r in new_rows}
+    skipped = [g for g in gaps if g not in written]
     if skipped:
-        log(f"not reconstructable (no recorded data): {', '.join(s[:16] for s in skipped)}")
+        reasons = {}
+        for g in skipped:
+            why = not_quote_reason(g, our) or "board history has no observation for that hour"
+            reasons.setdefault(why, []).append(g[:16])
+        for why, hrs in reasons.items():
+            log(f"not reconstructable - {why}: {', '.join(hrs)}")
     for r in new_rows:
         log(f"  {r['hour_utc']}  cheapest {r['cheapest_sun']} SUN ({r['cheapest_providers']})  "
             f"ours {r['tronergy_sun']} SUN / {r['tronergy_trx_65k']} TRX  rank {r['rank_if_listed']}/"
