@@ -82,7 +82,9 @@ def archive_block(rows_out, now_utc=None):
         held = gv <= GUARANTEE_TRX + 1e-9
         rank = r.get("rank_if_listed", "")
         rank_txt = "1st" if str(rank) == "1" else (ordinal(int(rank)) if str(rank).isdigit() else "\u2014")
-        return (f'<tr><td>{r["hour_utc"][:10]} {r["hour_utc"][11:16]} UTC</td>'
+        rec = str(r.get("reconstructed", "")).lower() == "yes"
+        return (f'<tr{" style=\"background:#f6f9f4\"" if rec else ""}>'
+                f'<td>{r["hour_utc"][:10]} {r["hour_utc"][11:16]} UTC{" \u2020" if rec else ""}</td>'
                 f'<td>{r["cheapest_sun"]}</td><td>{r["cheapest_providers"]}</td>'
                 f'<td>{r["median_sun"]}</td><td>{r["tronergy_sun"]}</td>'
                 f'<td>{r["tronergy_trx_65k"]}</td><td>{rank_txt} of {r.get("rows_compared", "")}</td>'
@@ -132,6 +134,7 @@ def archive_block(rows_out, now_utc=None):
         '<th>Gap to cheapest (TRX)</th><th>0.05-TRX guarantee</th></tr></thead><tbody>\n'
         + "\n".join(html for _, html in items) + "\n</tbody></table>")
     mh = len(rows_out)
+    recon = sum(1 for r in rows_out if str(r.get("reconstructed", "")).lower() == "yes")
     hist_summary = (
         f"<strong>{mh} hourly snapshot{'s' if mh != 1 else ''} archived</strong> since "
         f"{rows_out[0]['hour_utc'][:16].replace('T', ' ')} UTC. In that record Tronergy's own row was "
@@ -145,13 +148,18 @@ def archive_block(rows_out, now_utc=None):
            f"hourly snapshot was taken then; they are shown as \"no snapshot recorded\" and nothing was "
            f"estimated or filled in. "
            if missing_hours else "")
+        + (f"\u2020 {recon} row{'s' if recon != 1 else ''} marked \u2020 "
+           f"{'were' if recon != 1 else 'was'} filled in afterwards from the two public history APIs "
+           f"(Tronergy price-history and the TEnergy per-provider history) for the hour in question \u2014 "
+           f"recorded data, no estimate or interpolation. " if recon else "")
         + f"Gap = Tronergy 65k price minus the cheapest active board offer that hour; negative means Tronergy "
         f"was below it. Archive: <a href=\"data/compare-history.csv\">CSV</a> \u00b7 "
         f"<a href=\"data/compare-history.json\">JSON</a> (CC BY 4.0).")
     stats = {"hours": mh, "tronergy_cheapest_hours": cheapest_hours,
              "guarantee_met_hours": mh - exposed_hours,
              "guarantee_exposed_hours": exposed_hours, "guarantee_trx": GUARANTEE_TRX,
-             "missing_hours": len(missing_hours), "missing_hour_utc": missing_hours}
+             "missing_hours": len(missing_hours), "missing_hour_utc": missing_hours,
+             "reconstructed_hours": recon}
     return hist_table, hist_summary, missing_hours, stats
 
 
