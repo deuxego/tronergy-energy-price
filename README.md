@@ -75,6 +75,16 @@ history, same 120 s observation rule as a live snapshot); `--refresh-archive`
 then renders them with a `‡` marker and the Tronergy columns empty. No Tronergy
 price is ever estimated or carried into a gap hour.
 
+`tools/backfill_compare_history.py` can later rebuild hours that were missed for a
+*recording* reason rather than a *missing quote*: it accepts only `basis=quote`
+points from the price-history API (the payload also returns `carried`, which
+repeats the previous quote, and `sale`), and flags rebuilt rows `reconstructed=yes`
+(`†` on the page). Hours the feed marks `carried` never had a quote, so they stay
+empty for good — e.g. 2026-12-20 17:00Z–2026-12-21 07:00Z, when `apiv2.tronergy.io`
+answered 502 on every path; the tool recovered only 15:00Z and 08:00Z from that
+outage. The outage itself is recorded in `OUTAGE_NOTES` in
+`tools/update_compare.py` and is printed in the archive note.
+
 ```sh
 python3 tools/fill_gap_market.py && python3 tools/update_compare.py --refresh-archive
 ```

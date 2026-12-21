@@ -1,3 +1,6 @@
-hour_utc,snapshot_as_of,board_total,board_active,cheapest_sun,cheapest_providers,median_sun,mean_sun,max_sun,tronergy_sun,tronergy_trx_65k,rank_if_listed,rows_compared,cheaper_providers,gap_to_cheapest_trx,tied_for_cheapest
-2026-12-20T14:00Z,2026-12-20T14:06:52.208Z,27,16,23,SoHu; TEnergy,35.65,41.5325,73,22.7462,1.4785,1,17,0,-0.0165,no
-2026-12-20T16:00Z,2026-12-20T16:10:31.437Z,27,16,25,Netts; TEnergy,35.65,43.0331,73,23.8462,1.5500,1,17,0,-0.0750,no
+hour_utc,snapshot_as_of,board_total,board_active,cheapest_sun,cheapest_providers,median_sun,mean_sun,max_sun,tronergy_sun,tronergy_trx_65k,rank_if_listed,rows_compared,cheaper_providers,gap_to_cheapest_trx,tied_for_cheapest,reconstructed
+2026-12-20T14:00Z,2026-12-20T14:06:52.208Z,27,16,23,SoHu; TEnergy,35.65,41.5325,73,22.7462,1.4785,1,17,0,-0.0165,no,
+2026-12-20T15:00Z,2026-12-20T15:59:03.878Z,27,15,23,SoHu; TEnergy,36.46,42.5960,73,22.7462,1.4785,1,16,0,-0.0165,no,yes
+2026-12-20T16:00Z,2026-12-20T16:10:31.437Z,27,16,25,Netts; TEnergy,35.65,43.0331,73,23.8462,1.5500,1,17,0,-0.0750,no,
+2026-12-21T08:00Z,2026-12-21T08:59:03.921Z,27,15,20,SoHu; TEnergy,36.46,40.8893,73,21.8462,1.4200,4,16,3,0.1200,no,yes
+2026-12-21T09:00Z,2026-12-21T09:04:36.019Z,27,16,20,SoHu; TEnergy,38.23,41.7713,73,21.8462,1.4200,4,17,3,0.1200,no,

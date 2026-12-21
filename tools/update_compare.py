@@ -58,6 +58,16 @@ def ordinal(n):
 
 GUARANTEE_TRX = 0.05
 
+# Public-feed outages, recorded so the archive can say *why* an hour is empty.
+# Only hours inside an outage window are given the outage wording.
+OUTAGE_NOTES = [
+    {"start": "2026-12-20T17:00Z", "end": "2026-12-21T07:00Z",
+     "text": "apiv2.tronergy.io returned 502 on every path from 2026-12-20 18:13Z until "
+             "2026-12-21 09:01Z; our 168h price-history records 17:00-07:00 UTC as \"carried\" "
+             "(the 16:10Z quote repeated, no new quote produced), so no Tronergy quote exists for "
+             "those hours and none can be recovered later"},
+]
+
 
 def archive_block(rows_out, now_utc=None, gap_market=None):
     """Render the hourly-archive table + summary from the archive rows.
@@ -156,6 +166,8 @@ def archive_block(rows_out, now_utc=None, gap_market=None):
            f"hourly snapshot was taken then; they are shown as \"no snapshot recorded\" "
            + (f"or, where \u2021, with the market side only, " if market_filled else "")
            + f"and nothing was estimated or filled in. "
+           + "".join(f" {n['text']}. " for n in OUTAGE_NOTES
+                     if any(n["start"] <= k <= n["end"] for k in missing_hours))
            + (f"\u2021 {market_filled} hour{'s' if market_filled != 1 else ''} show the market side only "
               f"(cheapest, cheapest provider, median) because our own quote is missing for them: those three "
               f"columns come from the TEnergy per-provider history for the hour, by the same rule as a live "
@@ -335,7 +347,7 @@ def main():
     fields = ["hour_utc", "snapshot_as_of", "board_total", "board_active", "cheapest_sun",
               "cheapest_providers", "median_sun", "mean_sun", "max_sun", "tronergy_sun",
               "tronergy_trx_65k", "rank_if_listed", "rows_compared", "cheaper_providers",
-              "gap_to_cheapest_trx", "tied_for_cheapest"]
+              "gap_to_cheapest_trx", "tied_for_cheapest", "reconstructed"]
     row = {
         "hour_utc": m["as_of"][:13] + ":00Z",
         "snapshot_as_of": m["as_of"], "board_total": total, "board_active": n,
