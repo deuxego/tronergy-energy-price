@@ -6,14 +6,14 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 6,
+  "hours": 7,
   "summary": {
-    "hours": 6,
+    "hours": 7,
     "tronergy_cheapest_hours": 3,
     "guarantee_met_hours": 3,
-    "guarantee_exposed_hours": 3,
+    "guarantee_exposed_hours": 4,
     "guarantee_trx": 0.05,
-    "missing_hours": 16,
+    "missing_hours": 15,
     "missing_hour_utc": [
       "2026-12-20T17:00Z",
       "2026-12-20T18:00Z",
@@ -29,8 +29,7 @@
       "2026-12-21T04:00Z",
       "2026-12-21T05:00Z",
       "2026-12-21T06:00Z",
-      "2026-12-21T07:00Z",
-      "2026-12-21T10:00Z"
+      "2026-12-21T07:00Z"
     ],
     "market_only_hours": 15,
     "market_only_hour_utc": [
@@ -50,7 +49,7 @@
       "2026-12-21T06:00Z",
       "2026-12-21T07:00Z"
     ],
-    "reconstructed_hours": 2
+    "reconstructed_hours": 3
   },
   "rows": [
     {
@@ -149,14 +148,33 @@
       "reconstructed": ""
     },
     {
+      "hour_utc": "2026-12-21T10:00Z",
+      "snapshot_as_of": "2026-12-21T10:59:03.891Z",
+      "board_total": "27",
+      "board_active": "15",
+      "cheapest_sun": "23",
+      "cheapest_providers": "SoHu; TEnergy",
+      "median_sun": "36.46",
+      "mean_sun": "42.3620",
+      "max_sun": "73",
+      "tronergy_sun": "25.8462",
+      "tronergy_trx_65k": "1.6800",
+      "rank_if_listed": "5",
+      "rows_compared": "16",
+      "cheaper_providers": "4",
+      "gap_to_cheapest_trx": "0.1850",
+      "tied_for_cheapest": "no",
+      "reconstructed": "yes"
+    },
+    {
       "hour_utc": "2026-12-21T11:00Z",
-      "snapshot_as_of": "2026-12-21T11:10:57.917Z",
+      "snapshot_as_of": "2026-12-21T11:13:04.012Z",
       "board_total": 27,
       "board_active": 15,
       "cheapest_sun": "23",
       "cheapest_providers": "SoHu; TEnergy",
       "median_sun": "36.46",
-      "mean_sun": "42.3827",
+      "mean_sun": "42.3787",
       "max_sun": "73",
       "tronergy_sun": "25.8462",
       "tronergy_trx_65k": "1.6800",
