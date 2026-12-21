@@ -6,11 +6,11 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 15,
+  "hours": 17,
   "summary": {
-    "hours": 15,
-    "tronergy_cheapest_hours": 5,
-    "guarantee_met_hours": 9,
+    "hours": 17,
+    "tronergy_cheapest_hours": 7,
+    "guarantee_met_hours": 11,
     "guarantee_exposed_hours": 6,
     "guarantee_trx": 0.05,
     "missing_hours": 15,
@@ -49,7 +49,7 @@
       "2026-12-21T06:00Z",
       "2026-12-21T07:00Z"
     ],
-    "reconstructed_hours": 7
+    "reconstructed_hours": 8
   },
   "rows": [
     {
@@ -321,8 +321,8 @@
     {
       "hour_utc": "2026-12-21T19:00Z",
       "snapshot_as_of": "2026-12-21T19:33:23.687Z",
-      "board_total": 27,
-      "board_active": 15,
+      "board_total": "27",
+      "board_active": "15",
       "cheapest_sun": "31",
       "cheapest_providers": "TEnergy; TronGasAi",
       "median_sun": "39.23",
@@ -330,6 +330,44 @@
       "max_sun": "83.37",
       "tronergy_sun": "30.7462",
       "tronergy_trx_65k": "1.9985",
+      "rank_if_listed": "1",
+      "rows_compared": "16",
+      "cheaper_providers": "0",
+      "gap_to_cheapest_trx": "-0.0165",
+      "tied_for_cheapest": "no",
+      "reconstructed": ""
+    },
+    {
+      "hour_utc": "2026-12-21T20:00Z",
+      "snapshot_as_of": "2026-12-21T20:59:03.839Z",
+      "board_total": "27",
+      "board_active": "15",
+      "cheapest_sun": "29",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "37.23",
+      "mean_sun": "45.6047",
+      "max_sun": "80.64",
+      "tronergy_sun": "28.7462",
+      "tronergy_trx_65k": "1.8685",
+      "rank_if_listed": "1",
+      "rows_compared": "16",
+      "cheaper_providers": "0",
+      "gap_to_cheapest_trx": "-0.0165",
+      "tied_for_cheapest": "no",
+      "reconstructed": "yes"
+    },
+    {
+      "hour_utc": "2026-12-21T21:00Z",
+      "snapshot_as_of": "2026-12-21T21:54:14.068Z",
+      "board_total": 27,
+      "board_active": 15,
+      "cheapest_sun": "29",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "37.23",
+      "mean_sun": "45.5047",
+      "max_sun": "79.14",
+      "tronergy_sun": "28.7462",
+      "tronergy_trx_65k": "1.8685",
       "rank_if_listed": 1,
       "rows_compared": 16,
       "cheaper_providers": 0,
