@@ -54,6 +54,12 @@ def main():
     r131 = fetch(f"{BASE}/rate?energy=131000")
     h168 = fetch(f"{BASE}/price-history?hours=168&energy=65000")
     pts = [p for p in h168["points"] if p.get("priceTrx") is not None]
+    # price-history marks a point "carried" when no new quote was produced that hour
+    # (e.g. the feed was down): a repeated value is not an observation, so the hourly
+    # averages and the 7-day range use real quotes only.
+    qpts = [p for p in pts if (p.get("basis") or "quote") == "quote"]
+    if len(qpts) >= 72:
+        pts = qpts
     if len(pts) < 72:
         sys.exit(f"history too short ({len(pts)} points) - refusing to stamp partial data")
 

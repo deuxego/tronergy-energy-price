@@ -5,7 +5,7 @@
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
   "publisher": "Tronergy (tronergy.io) — affiliation disclosed",
-  "as_of": "2026-12-21T09:04:36.019Z",
+  "as_of": "2026-12-21T09:07:53.299Z",
   "energy": 65000,
   "term": "1h",
   "board_providers_total": 27,
@@ -26,8 +26,8 @@
   },
   "median_sun": 38.23,
   "median_trx_65k": 2.48495,
-  "mean_sun": 41.7713,
-  "mean_trx_65k": 2.715131,
+  "mean_sun": 41.7762,
+  "mean_trx_65k": 2.715456,
   "max": {
     "sun": 73.0,
     "trx_65k": 4.745
@@ -36,7 +36,7 @@
     "listed_on_tenergy_board": false,
     "sun": 21.8462,
     "trx_65k": 1.42,
-    "quoted_at": "2026-12-21T09:04:38.334Z",
+    "quoted_at": "2026-12-21T09:07:49.008Z",
     "rank_if_listed": 4,
     "rows_compared": 17,
     "cheaper_providers": 3,
@@ -48,9 +48,9 @@
     "min_trx": 1.03,
     "max_trx": 2.042701,
     "cheapest_2h_utc": "04:00-06:00",
-    "cheapest_2h_avg_trx": 1.1127,
+    "cheapest_2h_avg_trx": 1.0398,
     "dearest_hour_utc": "17:00",
-    "dearest_hour_avg_trx": 1.8631
+    "dearest_hour_avg_trx": 1.9153
   },
   "rows": [
     {
@@ -166,16 +166,16 @@
       "provider": "TronPulse",
       "sun": 55.0,
       "trx_65k": 3.575,
-      "trx_65k_1d": null,
+      "trx_65k_1d": 5.85,
       "access": "api,web",
       "is_publisher": false
     },
     {
       "rank": 14,
       "provider": "JustLend DAO",
-      "sun": 64.99,
-      "trx_65k": 4.22435,
-      "trx_65k_1d": 6.68,
+      "sun": 65.07,
+      "trx_65k": 4.22955,
+      "trx_65k_1d": 6.69,
       "access": "pool,web",
       "is_publisher": false
     },

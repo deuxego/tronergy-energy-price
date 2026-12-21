@@ -259,7 +259,10 @@ def main():
     gap = us_trx - trx_65k(cheapest["sun"])
 
     # 168h own-price history, hour-of-day averages
-    pts = hist["points"]
+    # "carried" points repeat the previous quote (no new quote that hour, e.g. during an
+    # outage) and are not observations - hour-of-day averages and the range use quotes only.
+    pts = [p for p in hist["points"] if (p.get("basis") or "quote") == "quote"] \
+        or hist["points"]
     byh = {}
     for p in pts:
         byh.setdefault(int(p["time"][11:13]), []).append(float(p["priceTrx"]))
