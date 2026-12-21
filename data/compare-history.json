@@ -6,11 +6,11 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 11,
+  "hours": 13,
   "summary": {
-    "hours": 11,
+    "hours": 13,
     "tronergy_cheapest_hours": 3,
-    "guarantee_met_hours": 5,
+    "guarantee_met_hours": 7,
     "guarantee_exposed_hours": 6,
     "guarantee_trx": 0.05,
     "missing_hours": 15,
@@ -49,7 +49,7 @@
       "2026-12-21T06:00Z",
       "2026-12-21T07:00Z"
     ],
-    "reconstructed_hours": 5
+    "reconstructed_hours": 6
   },
   "rows": [
     {
@@ -245,8 +245,8 @@
     {
       "hour_utc": "2026-12-21T15:00Z",
       "snapshot_as_of": "2026-12-21T15:20:22.096Z",
-      "board_total": 27,
-      "board_active": 15,
+      "board_total": "27",
+      "board_active": "15",
       "cheapest_sun": "29",
       "cheapest_providers": "TEnergy; TronGasAi",
       "median_sun": "37.23",
@@ -254,10 +254,48 @@
       "max_sun": "278.79",
       "tronergy_sun": "29.7462",
       "tronergy_trx_65k": "1.9335",
+      "rank_if_listed": "3",
+      "rows_compared": "16",
+      "cheaper_providers": "2",
+      "gap_to_cheapest_trx": "0.0485",
+      "tied_for_cheapest": "no",
+      "reconstructed": ""
+    },
+    {
+      "hour_utc": "2026-12-21T16:00Z",
+      "snapshot_as_of": "2026-12-21T16:59:03.498Z",
+      "board_total": "27",
+      "board_active": "15",
+      "cheapest_sun": "32",
+      "cheapest_providers": "Netts; TEnergy",
+      "median_sun": "40",
+      "mean_sun": "47.2787",
+      "max_sun": "83.75",
+      "tronergy_sun": "32.3462",
+      "tronergy_trx_65k": "2.1025",
+      "rank_if_listed": "3",
+      "rows_compared": "16",
+      "cheaper_providers": "2",
+      "gap_to_cheapest_trx": "0.0225",
+      "tied_for_cheapest": "no",
+      "reconstructed": "yes"
+    },
+    {
+      "hour_utc": "2026-12-21T17:00Z",
+      "snapshot_as_of": "2026-12-21T17:25:23.899Z",
+      "board_total": 27,
+      "board_active": 15,
+      "cheapest_sun": "32",
+      "cheapest_providers": "Netts; TEnergy",
+      "median_sun": "40",
+      "mean_sun": "47.3220",
+      "max_sun": "84.4",
+      "tronergy_sun": "32.3462",
+      "tronergy_trx_65k": "2.1025",
       "rank_if_listed": 3,
       "rows_compared": 16,
       "cheaper_providers": 2,
-      "gap_to_cheapest_trx": "0.0485",
+      "gap_to_cheapest_trx": "0.0225",
       "tied_for_cheapest": "no"
     }
   ]
