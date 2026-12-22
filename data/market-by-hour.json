@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T07:05:14Z",
+  "generated_at": "2026-12-22T13:04:10Z",
   "source": "TEnergy public board history (api.tenergy.me/v1/market/history), 1h quotes, per-minute",
   "hours_requested": 168,
   "hours_used": 169,
   "providers_seen": 26,
-  "from": "2026-12-15T07:00Z",
-  "to": "2026-12-22T07:00Z",
+  "from": "2026-12-15T13:00Z",
+  "to": "2026-12-22T13:00Z",
   "rule": "per UTC hour: each provider's last 1h quote in the hour; only providers within 120 s of the latest observation count; >=3 providers required",
   "by_hour_of_day": [
     {
@@ -87,80 +87,80 @@
     },
     {
       "hour_utc": "07",
-      "days": 8,
+      "days": 7,
       "avg_cheapest_sun": 17.0,
       "avg_cheapest_trx": 1.105,
       "min_cheapest_sun": 15.0,
       "max_cheapest_sun": 19.0,
-      "avg_median_sun": 38.89,
-      "avg_providers": 23.9,
-      "most_often_cheapest": "TEnergy (8/8), SoHu (5/8), TronGasAi (5/8)"
+      "avg_median_sun": 38.74,
+      "avg_providers": 23.7,
+      "most_often_cheapest": "TEnergy (7/7), SoHu (5/7), TronGasAi (4/7)"
     },
     {
       "hour_utc": "08",
       "days": 7,
-      "avg_cheapest_sun": 19.0,
-      "avg_cheapest_trx": 1.235,
+      "avg_cheapest_sun": 19.29,
+      "avg_cheapest_trx": 1.254,
       "min_cheapest_sun": 17.0,
       "max_cheapest_sun": 21.0,
       "avg_median_sun": 38.88,
-      "avg_providers": 24.1,
+      "avg_providers": 23.9,
       "most_often_cheapest": "TEnergy (7/7), SoHu (5/7), TronGasAi (3/7)"
     },
     {
       "hour_utc": "09",
       "days": 7,
-      "avg_cheapest_sun": 19.0,
-      "avg_cheapest_trx": 1.235,
+      "avg_cheapest_sun": 19.29,
+      "avg_cheapest_trx": 1.254,
       "min_cheapest_sun": 17.0,
       "max_cheapest_sun": 21.0,
       "avg_median_sun": 38.88,
-      "avg_providers": 24.1,
+      "avg_providers": 23.9,
       "most_often_cheapest": "TEnergy (7/7), SoHu (5/7), TronGasAi (3/7)"
     },
     {
       "hour_utc": "10",
       "days": 7,
-      "avg_cheapest_sun": 22.0,
-      "avg_cheapest_trx": 1.43,
+      "avg_cheapest_sun": 22.03,
+      "avg_cheapest_trx": 1.432,
       "min_cheapest_sun": 19.0,
       "max_cheapest_sun": 24.0,
       "avg_median_sun": 38.74,
-      "avg_providers": 24,
-      "most_often_cheapest": "TEnergy (7/7), SoHu (6/7), TronGasAi (2/7)"
+      "avg_providers": 23.7,
+      "most_often_cheapest": "TEnergy (6/7), SoHu (5/7), Netts (1/7)"
     },
     {
       "hour_utc": "11",
       "days": 7,
-      "avg_cheapest_sun": 22.14,
-      "avg_cheapest_trx": 1.439,
+      "avg_cheapest_sun": 22.18,
+      "avg_cheapest_trx": 1.441,
       "min_cheapest_sun": 19.0,
       "max_cheapest_sun": 24.0,
       "avg_median_sun": 38.74,
-      "avg_providers": 24,
-      "most_often_cheapest": "TEnergy (6/7), SoHu (4/7), Netts (2/7)"
+      "avg_providers": 23.7,
+      "most_often_cheapest": "TEnergy (5/7), SoHu (4/7), Netts (2/7)"
     },
     {
       "hour_utc": "12",
       "days": 7,
-      "avg_cheapest_sun": 24.57,
-      "avg_cheapest_trx": 1.597,
+      "avg_cheapest_sun": 24.86,
+      "avg_cheapest_trx": 1.616,
       "min_cheapest_sun": 21.0,
       "max_cheapest_sun": 27.0,
       "avg_median_sun": 38.74,
-      "avg_providers": 24,
-      "most_often_cheapest": "TEnergy (7/7), SoHu (5/7), TronGasAi (4/7)"
+      "avg_providers": 23.7,
+      "most_often_cheapest": "TEnergy (7/7), SoHu (6/7), TronGasAi (4/7)"
     },
     {
       "hour_utc": "13",
-      "days": 7,
-      "avg_cheapest_sun": 24.57,
-      "avg_cheapest_trx": 1.597,
+      "days": 8,
+      "avg_cheapest_sun": 24.88,
+      "avg_cheapest_trx": 1.617,
       "min_cheapest_sun": 21.0,
       "max_cheapest_sun": 27.0,
-      "avg_median_sun": 38.74,
+      "avg_median_sun": 39.02,
       "avg_providers": 24,
-      "most_often_cheapest": "TEnergy (7/7), SoHu (5/7), TronGasAi (4/7)"
+      "most_often_cheapest": "TEnergy (8/8), SoHu (6/8), TronGasAi (5/8)"
     },
     {
       "hour_utc": "14",
@@ -274,72 +274,6 @@
     }
   ],
   "hours": [
-    {
-      "hour_utc": "2026-12-15T07:00Z",
-      "providers": 25,
-      "cheapest_sun": 17.0,
-      "cheapest_trx": 1.105,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 50.2712,
-      "max_sun": 269.94,
-      "spread_sun": 252.94
-    },
-    {
-      "hour_utc": "2026-12-15T08:00Z",
-      "providers": 25,
-      "cheapest_sun": 19.0,
-      "cheapest_trx": 1.235,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 50.8172,
-      "max_sun": 269.59,
-      "spread_sun": 250.59
-    },
-    {
-      "hour_utc": "2026-12-15T09:00Z",
-      "providers": 25,
-      "cheapest_sun": 19.0,
-      "cheapest_trx": 1.235,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 50.9384,
-      "max_sun": 272.62,
-      "spread_sun": 253.62
-    },
-    {
-      "hour_utc": "2026-12-15T10:00Z",
-      "providers": 25,
-      "cheapest_sun": 23.0,
-      "cheapest_trx": 1.495,
-      "cheapest_providers": "SoHu; TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 51.9436,
-      "max_sun": 274.67,
-      "spread_sun": 251.67
-    },
-    {
-      "hour_utc": "2026-12-15T11:00Z",
-      "providers": 25,
-      "cheapest_sun": 23.0,
-      "cheapest_trx": 1.495,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 52.1756,
-      "max_sun": 276.47,
-      "spread_sun": 253.47
-    },
-    {
-      "hour_utc": "2026-12-15T12:00Z",
-      "providers": 25,
-      "cheapest_sun": 25.0,
-      "cheapest_trx": 1.625,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 52.986,
-      "max_sun": 277.81,
-      "spread_sun": 252.81
-    },
     {
       "hour_utc": "2026-12-15T13:00Z",
       "providers": 25,
@@ -2129,9 +2063,75 @@
       "cheapest_trx": 1.235,
       "cheapest_providers": "TEnergy; TronGasAi",
       "median_sun": 40.0,
-      "mean_sun": 42.9691,
-      "max_sun": 73.0,
-      "spread_sun": 54.0
+      "mean_sun": 51.8791,
+      "max_sun": 269.28,
+      "spread_sun": 250.28
+    },
+    {
+      "hour_utc": "2026-12-22T08:00Z",
+      "providers": 23,
+      "cheapest_sun": 21.0,
+      "cheapest_trx": 1.365,
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": 40.0,
+      "mean_sun": 52.3835,
+      "max_sun": 268.87,
+      "spread_sun": 247.87
+    },
+    {
+      "hour_utc": "2026-12-22T09:00Z",
+      "providers": 23,
+      "cheapest_sun": 21.0,
+      "cheapest_trx": 1.365,
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": 40.0,
+      "mean_sun": 52.3957,
+      "max_sun": 269.15,
+      "spread_sun": 248.15
+    },
+    {
+      "hour_utc": "2026-12-22T10:00Z",
+      "providers": 23,
+      "cheapest_sun": 23.23,
+      "cheapest_trx": 1.5099,
+      "cheapest_providers": "TronBid",
+      "median_sun": 40.0,
+      "mean_sun": 52.9578,
+      "max_sun": 272.0,
+      "spread_sun": 248.77
+    },
+    {
+      "hour_utc": "2026-12-22T11:00Z",
+      "providers": 23,
+      "cheapest_sun": 23.23,
+      "cheapest_trx": 1.5099,
+      "cheapest_providers": "TronBid",
+      "median_sun": 40.0,
+      "mean_sun": 53.0752,
+      "max_sun": 274.7,
+      "spread_sun": 251.47
+    },
+    {
+      "hour_utc": "2026-12-22T12:00Z",
+      "providers": 23,
+      "cheapest_sun": 27.0,
+      "cheapest_trx": 1.755,
+      "cheapest_providers": "SoHu; TEnergy; TronGasAi",
+      "median_sun": 40.0,
+      "mean_sun": 54.2083,
+      "max_sun": 276.76,
+      "spread_sun": 249.76
+    },
+    {
+      "hour_utc": "2026-12-22T13:00Z",
+      "providers": 24,
+      "cheapest_sun": 27.0,
+      "cheapest_trx": 1.755,
+      "cheapest_providers": "SoHu; TEnergy; TronGasAi",
+      "median_sun": 41.0,
+      "mean_sun": 54.7617,
+      "max_sun": 277.0,
+      "spread_sun": 250.0
     }
   ]
 }
