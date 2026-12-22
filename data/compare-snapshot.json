@@ -5,15 +5,15 @@
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
   "publisher": "Tronergy (tronergy.io) — affiliation disclosed",
-  "as_of": "2026-12-21T21:54:14.068Z",
+  "as_of": "2026-12-22T00:18:21.846Z",
   "energy": 65000,
   "term": "1h",
   "board_providers_total": 27,
   "board_providers_active": 15,
   "board_excluded_stale_or_off": 12,
   "cheapest": {
-    "sun": 29.0,
-    "trx_65k": 1.885,
+    "sun": 21.0,
+    "trx_65k": 1.365,
     "providers": [
       "TEnergy",
       "TronGasAi"
@@ -21,30 +21,30 @@
   },
   "second_cheapest": {
     "name": "Netts",
-    "sun": 30.0,
-    "trx_65k": 1.95
+    "sun": 22.0,
+    "trx_65k": 1.43
   },
-  "median_sun": 37.23,
-  "median_trx_65k": 2.41995,
-  "mean_sun": 45.5047,
-  "mean_trx_65k": 2.957803,
+  "median_sun": 36.46,
+  "median_trx_65k": 2.3699,
+  "mean_sun": 42.6027,
+  "mean_trx_65k": 2.769173,
   "max": {
-    "sun": 79.14,
-    "trx_65k": 5.1441
+    "sun": 77.61,
+    "trx_65k": 5.04465
   },
   "tronergy": {
     "listed_on_tenergy_board": false,
-    "sun": 28.7462,
-    "trx_65k": 1.8685,
-    "quoted_at": "2026-12-21T21:53:50.184Z",
-    "rank_if_listed": 1,
+    "sun": 23.7462,
+    "trx_65k": 1.5435,
+    "quoted_at": "2026-12-22T00:18:11.258Z",
+    "rank_if_listed": 4,
     "rows_compared": 16,
-    "cheaper_providers": 0,
-    "gap_to_cheapest_trx": -0.0165,
+    "cheaper_providers": 3,
+    "gap_to_cheapest_trx": 0.1785,
     "tied_for_cheapest": false
   },
   "history_168h": {
-    "window_to": "2026-12-21T22:00:00.000Z",
+    "window_to": "2026-12-22T01:00:00.000Z",
     "min_trx": 1.03,
     "max_trx": 2.1025,
     "cheapest_2h_utc": "04:00-06:00",
@@ -55,45 +55,45 @@
   "rows": [
     {
       "rank": 1,
-      "provider": "Tronergy",
-      "sun": 28.7462,
-      "trx_65k": 1.8685,
-      "trx_65k_1d": null,
-      "access": "api",
-      "is_publisher": true
-    },
-    {
-      "rank": 2,
       "provider": "TEnergy",
-      "sun": 29.0,
-      "trx_65k": 1.885,
+      "sun": 21.0,
+      "trx_65k": 1.365,
       "trx_65k_1d": 2.93,
       "access": "api,web",
       "is_publisher": false
     },
     {
-      "rank": 3,
+      "rank": 2,
       "provider": "TronGasAi",
-      "sun": 29.0,
-      "trx_65k": 1.885,
+      "sun": 21.0,
+      "trx_65k": 1.365,
+      "trx_65k_1d": null,
+      "access": "api,web",
+      "is_publisher": false
+    },
+    {
+      "rank": 3,
+      "provider": "Netts",
+      "sun": 22.0,
+      "trx_65k": 1.43,
       "trx_65k_1d": null,
       "access": "api,web",
       "is_publisher": false
     },
     {
       "rank": 4,
-      "provider": "Netts",
-      "sun": 30.0,
-      "trx_65k": 1.95,
+      "provider": "Tronergy",
+      "sun": 23.7462,
+      "trx_65k": 1.5435,
       "trx_65k_1d": null,
-      "access": "api,web",
-      "is_publisher": false
+      "access": "api",
+      "is_publisher": true
     },
     {
       "rank": 5,
       "provider": "trxx.io",
-      "sun": 30.9,
-      "trx_65k": 2.0085,
+      "sun": 24.9,
+      "trx_65k": 1.6185,
       "trx_65k_1d": 5.2,
       "access": "api,web",
       "is_publisher": false
@@ -101,14 +101,23 @@
     {
       "rank": 6,
       "provider": "SoHu",
-      "sun": 31.0,
-      "trx_65k": 2.015,
+      "sun": 25.0,
+      "trx_65k": 1.625,
       "trx_65k_1d": 6.37,
       "access": "api,bot",
       "is_publisher": false
     },
     {
       "rank": 7,
+      "provider": "TronBid",
+      "sun": 31.23,
+      "trx_65k": 2.02995,
+      "trx_65k_1d": null,
+      "access": "api,web",
+      "is_publisher": false
+    },
+    {
+      "rank": 8,
       "provider": "TR.Energy",
       "sun": 34.84,
       "trx_65k": 2.2646,
@@ -117,21 +126,12 @@
       "is_publisher": false
     },
     {
-      "rank": 8,
+      "rank": 9,
       "provider": "Tron Energy Market",
       "sun": 36.46,
       "trx_65k": 2.3699,
       "trx_65k_1d": 3.25,
       "access": "market,api,web",
-      "is_publisher": false
-    },
-    {
-      "rank": 9,
-      "provider": "TronBid",
-      "sun": 37.23,
-      "trx_65k": 2.41995,
-      "trx_65k_1d": null,
-      "access": "api,web",
       "is_publisher": false
     },
     {
@@ -191,9 +191,9 @@
     {
       "rank": 16,
       "provider": "JustLend DAO",
-      "sun": 79.14,
-      "trx_65k": 5.1441,
-      "trx_65k_1d": 8.71,
+      "sun": 77.61,
+      "trx_65k": 5.04465,
+      "trx_65k_1d": 8.49,
       "access": "pool,web",
       "is_publisher": false
     }
