@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T15:14:29Z",
+  "generated_at": "2026-12-22T17:28:09Z",
   "source": "TEnergy public board history (api.tenergy.me/v1/market/history), 1h quotes, per-minute",
   "hours_requested": 168,
   "hours_used": 169,
   "providers_seen": 26,
-  "from": "2026-12-15T15:00Z",
-  "to": "2026-12-22T15:00Z",
+  "from": "2026-12-15T17:00Z",
+  "to": "2026-12-22T17:00Z",
   "rule": "per UTC hour: each provider's last 1h quote in the hour; only providers within 120 s of the latest observation count; >=3 providers required",
   "by_hour_of_day": [
     {
@@ -175,36 +175,36 @@
     },
     {
       "hour_utc": "15",
-      "days": 8,
+      "days": 7,
       "avg_cheapest_sun": 27.0,
       "avg_cheapest_trx": 1.755,
       "min_cheapest_sun": 23.0,
       "max_cheapest_sun": 29.0,
       "avg_median_sun": 39.02,
       "avg_providers": 24,
-      "most_often_cheapest": "TEnergy (8/8), TronGasAi (6/8), SoHu (3/8)"
+      "most_often_cheapest": "TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)"
     },
     {
       "hour_utc": "16",
       "days": 7,
-      "avg_cheapest_sun": 29.8,
-      "avg_cheapest_trx": 1.937,
+      "avg_cheapest_sun": 29.93,
+      "avg_cheapest_trx": 1.945,
       "min_cheapest_sun": 25.0,
       "max_cheapest_sun": 31.91,
-      "avg_median_sun": 39.81,
-      "avg_providers": 24,
-      "most_often_cheapest": "TronEnergy.io (4/7), TEnergy (3/7), Netts (2/7)"
+      "avg_median_sun": 39.87,
+      "avg_providers": 23.9,
+      "most_often_cheapest": "TronEnergy.io (5/7), Netts (2/7), TEnergy (2/7)"
     },
     {
       "hour_utc": "17",
-      "days": 7,
-      "avg_cheapest_sun": 29.8,
-      "avg_cheapest_trx": 1.937,
+      "days": 8,
+      "avg_cheapest_sun": 30.06,
+      "avg_cheapest_trx": 1.954,
       "min_cheapest_sun": 25.0,
       "max_cheapest_sun": 31.91,
-      "avg_median_sun": 39.81,
+      "avg_median_sun": 40.04,
       "avg_providers": 24,
-      "most_often_cheapest": "TronEnergy.io (4/7), TEnergy (3/7), Netts (2/7)"
+      "most_often_cheapest": "TronEnergy.io (5/8), TEnergy (3/8), Netts (2/8)"
     },
     {
       "hour_utc": "18",
@@ -274,28 +274,6 @@
     }
   ],
   "hours": [
-    {
-      "hour_utc": "2026-12-15T15:00Z",
-      "providers": 25,
-      "cheapest_sun": 27.0,
-      "cheapest_trx": 1.755,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 40.0,
-      "mean_sun": 54.1168,
-      "max_sun": 288.0,
-      "spread_sun": 261.0
-    },
-    {
-      "hour_utc": "2026-12-15T16:00Z",
-      "providers": 25,
-      "cheapest_sun": 31.0,
-      "cheapest_trx": 2.015,
-      "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 41.23,
-      "mean_sun": 55.2216,
-      "max_sun": 290.62,
-      "spread_sun": 259.62
-    },
     {
       "hour_utc": "2026-12-15T17:00Z",
       "providers": 25,
@@ -2124,14 +2102,36 @@
     },
     {
       "hour_utc": "2026-12-22T15:00Z",
-      "providers": 24,
+      "providers": 25,
       "cheapest_sun": 29.0,
       "cheapest_trx": 1.885,
       "cheapest_providers": "TEnergy; TronGasAi",
-      "median_sun": 41.0,
-      "mean_sun": 55.2387,
-      "max_sun": 282.7,
-      "spread_sun": 253.7
+      "median_sun": 42.0,
+      "mean_sun": 55.7868,
+      "max_sun": 284.39,
+      "spread_sun": 255.39
+    },
+    {
+      "hour_utc": "2026-12-22T16:00Z",
+      "providers": 24,
+      "cheapest_sun": 31.91,
+      "cheapest_trx": 2.0741,
+      "cheapest_providers": "TronEnergy.io",
+      "median_sun": 41.615,
+      "mean_sun": 56.4158,
+      "max_sun": 285.57,
+      "spread_sun": 253.66
+    },
+    {
+      "hour_utc": "2026-12-22T17:00Z",
+      "providers": 24,
+      "cheapest_sun": 31.91,
+      "cheapest_trx": 2.0741,
+      "cheapest_providers": "TronEnergy.io",
+      "median_sun": 41.615,
+      "mean_sun": 56.4183,
+      "max_sun": 285.63,
+      "spread_sun": 253.72
     }
   ]
 }
