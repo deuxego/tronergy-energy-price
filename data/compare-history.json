@@ -6,11 +6,11 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 39,
+  "hours": 40,
   "summary": {
-    "hours": 39,
-    "tronergy_cheapest_hours": 13,
-    "guarantee_met_hours": 20,
+    "hours": 40,
+    "tronergy_cheapest_hours": 14,
+    "guarantee_met_hours": 21,
     "guarantee_exposed_hours": 19,
     "guarantee_trx": 0.05,
     "missing_hours": 15,
@@ -49,7 +49,7 @@
       "2026-12-21T06:00Z",
       "2026-12-21T07:00Z"
     ],
-    "reconstructed_hours": 19
+    "reconstructed_hours": 20
   },
   "rows": [
     {
@@ -777,8 +777,8 @@
     {
       "hour_utc": "2026-12-22T19:00Z",
       "snapshot_as_of": "2026-12-22T19:33:21.804Z",
-      "board_total": 26,
-      "board_active": 16,
+      "board_total": "26",
+      "board_active": "16",
       "cheapest_sun": "31",
       "cheapest_providers": "TEnergy; TronGasAi",
       "median_sun": "39.615",
@@ -786,11 +786,32 @@
       "max_sun": "85.56",
       "tronergy_sun": "30.7462",
       "tronergy_trx_65k": "1.9985",
-      "rank_if_listed": 1,
-      "rows_compared": 17,
-      "cheaper_providers": 0,
+      "rank_if_listed": "1",
+      "rows_compared": "17",
+      "cheaper_providers": "0",
       "gap_to_cheapest_trx": "-0.0165",
-      "tied_for_cheapest": "no"
+      "tied_for_cheapest": "no",
+      "reconstructed": ""
+    },
+    {
+      "hour_utc": "2026-12-22T20:00Z",
+      "snapshot_as_of": "2026-12-22T20:59:03.923Z",
+      "board_total": "26",
+      "board_active": "16",
+      "cheapest_sun": "29",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "38.615",
+      "mean_sun": "46.2944",
+      "max_sun": "82.28",
+      "tronergy_sun": "28.7462",
+      "tronergy_trx_65k": "1.8685",
+      "rank_if_listed": "1",
+      "rows_compared": "17",
+      "cheaper_providers": "0",
+      "gap_to_cheapest_trx": "-0.0165",
+      "tied_for_cheapest": "no",
+      "reconstructed": "yes"
     }
-  ]
+  ],
+  "reconstructed_hours": 20
 }
