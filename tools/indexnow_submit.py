@@ -16,7 +16,7 @@ PATHS = ["", "cheapest-time.html", "widget.html", "usdt-trc20-fees-at-volume.htm
          "mcp-server.html", "data.html", "llms.txt", "compare.html",
          "data/compare-snapshot.json", "data/compare-history.csv",
          "data/compare-history.json", "market-by-hour.html",
-         "data/market-by-hour.json"]
+         "data/market-by-hour.json", "uptime.html"]
 
 def main():
     key = sys.argv[1] if len(sys.argv) > 1 else "5243851490243b5d49a58affeb4ebdab"

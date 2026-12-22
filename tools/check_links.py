@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 BASE = "https://deuxego.github.io/tronergy-energy-price/"
 PAGES = ["", "cheapest-time.html", "widget.html", "usdt-trc20-fees-at-volume.html",
          "gasless-trc20-api.html", "price-api.html", "python-sdk.html", "node-sdk.html",
-         "mcp-server.html", "data.html", "compare.html", "market-by-hour.html"]
+         "mcp-server.html", "data.html", "compare.html", "market-by-hour.html", "uptime.html"]
 
 ENDPOINTS = [
     "https://tronergy.io/",
