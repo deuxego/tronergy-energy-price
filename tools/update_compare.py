@@ -521,7 +521,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p>Tronergy's hourly history: <code>https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. A 7-day hourly dataset is also published at <a href="data.html">data.html</a> (CSV/JSON, CC BY 4.0). This exact table is also available as machine-readable JSON: <a href="data/compare-snapshot.json">data/compare-snapshot.json</a> (regenerated from the same two endpoints in the same run). Every refresh also appends one row per UTC hour to the growing archive: <a href="data/compare-history.csv">data/compare-history.csv</a> / <a href="data/compare-history.json">.json</a> (cheapest, median, Tronergy rank and gap per hour; CC BY 4.0).</p>
 
 <h2>Related</h2>
-<p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> · <a href="gasless-trc20-api.html">Send USDT without TRX (gasless API)</a> · <a href="price-api.html">Price API (free, no key)</a> · <a href="data.html">Hourly price dataset</a></p>
+<p><a href="./">TRON energy price today — live price + savings calculator</a> · <a href="cheapest-time.html">When is TRON energy cheapest?</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at volume</a> · <a href="gasless-trc20-api.html">Send USDT without TRX (gasless API)</a> · <a href="price-api.html">Price API (free, no key)</a> · <a href="data.html">Hourly price dataset</a> · <a href="market-by-hour.html">Market-wide price by hour (7 days)</a></p>
 <a class="cta" href="https://tronergy.io/price">See Tronergy's live price page →</a>
 
 <footer>
