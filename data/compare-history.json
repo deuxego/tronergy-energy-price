@@ -6,12 +6,12 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 33,
+  "hours": 35,
   "summary": {
-    "hours": 33,
+    "hours": 35,
     "tronergy_cheapest_hours": 9,
-    "guarantee_met_hours": 15,
-    "guarantee_exposed_hours": 18,
+    "guarantee_met_hours": 16,
+    "guarantee_exposed_hours": 19,
     "guarantee_trx": 0.05,
     "missing_hours": 15,
     "missing_hour_utc": [
@@ -49,7 +49,7 @@
       "2026-12-21T06:00Z",
       "2026-12-21T07:00Z"
     ],
-    "reconstructed_hours": 16
+    "reconstructed_hours": 17
   },
   "rows": [
     {
@@ -678,7 +678,43 @@
       "gap_to_cheapest_trx": "0.0550",
       "tied_for_cheapest": "no",
       "reconstructed": ""
+    },
+    {
+      "hour_utc": "2026-12-22T14:00Z",
+      "snapshot_as_of": "2026-12-22T14:59:05.116Z",
+      "board_total": "27",
+      "board_active": "16",
+      "cheapest_sun": "29",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "38.615",
+      "mean_sun": "58.9006",
+      "max_sun": "281.98",
+      "tronergy_sun": "29.7462",
+      "tronergy_trx_65k": "1.9335",
+      "rank_if_listed": "3",
+      "rows_compared": "17",
+      "cheaper_providers": "2",
+      "gap_to_cheapest_trx": "0.0485",
+      "tied_for_cheapest": "no",
+      "reconstructed": "yes"
+    },
+    {
+      "hour_utc": "2026-12-22T15:00Z",
+      "snapshot_as_of": "2026-12-22T15:13:06.950Z",
+      "board_total": 27,
+      "board_active": 16,
+      "cheapest_sun": "29",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "38.615",
+      "mean_sun": "58.9419",
+      "max_sun": "282.64",
+      "tronergy_sun": "30.7462",
+      "tronergy_trx_65k": "1.9985",
+      "rank_if_listed": 3,
+      "rows_compared": 17,
+      "cheaper_providers": 2,
+      "gap_to_cheapest_trx": "0.1135",
+      "tied_for_cheapest": "no"
     }
-  ],
-  "reconstructed_hours": 16
+  ]
 }
