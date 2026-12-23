@@ -33,9 +33,9 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <body>
 <div class="wrap">
 <h1>TRON energy price history — free dataset for writers and analysts</h1>
-<p class="muted">Hourly averages of 65,000 energy (one USDT-TRC20 transfer) by UTC hour of day. Snapshot 2026-12-23 16:31 UTC · window 2026-12-16 → 2026-12-23 · 153 hourly points.</p>
+<p class="muted">Hourly averages of 65,000 energy (one USDT-TRC20 transfer) by UTC hour of day. Snapshot 2026-12-23 18:34 UTC · window 2026-12-16 → 2026-12-23 · 153 hourly points.</p>
 
-<p>TRON energy is priced by the market and moves in a daily pattern of roughly 2×. Over the 7 days to <strong>2026-12-23</strong> the price of 65,000 energy averaged <strong>1.0603 TRX at 05:00 UTC</strong> (low 1.03) and <strong>1.9631 TRX at 17:00 UTC</strong> (high 2.1025) — versus the 6.5 TRX the network burns for the same transfer without energy.</p>
+<p>TRON energy is priced by the market and moves in a daily pattern of roughly 2×. Over the 7 days to <strong>2026-12-23</strong> the price of 65,000 energy averaged <strong>1.0603 TRX at 05:00 UTC</strong> (low 1.03) and <strong>1.9893 TRX at 17:00 UTC</strong> (high 2.1025) — versus the 6.5 TRX the network burns for the same transfer without energy.</p>
 
 <p><a class="btn" href="data/tron-energy-price-hourly.csv" download>Download CSV</a><a class="btn" href="data/tron-energy-price-hourly.json" download>Download JSON</a></p>
 <p class="muted">CC BY 4.0 — cite as “Tronergy (tronergy.io)” and link tronergy.io. Free to use in articles, charts, comparison tables and tools; no attribution-free scraping restrictions beyond the licence.</p>
@@ -63,8 +63,8 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <tr><td>14:00–14:59</td><td>1.8121</td><td>1.4785</td><td>1.9937</td><td>7</td></tr>
 <tr><td>15:00–15:59</td><td>1.8041</td><td>1.4785</td><td>1.9985</td><td>7</td></tr>
 <tr><td>16:00–16:59</td><td>1.9253</td><td>1.5396</td><td>2.1025</td><td>7</td></tr>
-<tr><td>17:00–17:59</td><td>1.9631</td><td>1.5503</td><td>2.1025</td><td>6</td></tr>
-<tr><td>18:00–18:59</td><td>1.9233</td><td>1.5087</td><td>2.0355</td><td>6</td></tr>
+<tr><td>17:00–17:59</td><td>1.9893</td><td>1.5503</td><td>2.1025</td><td>6</td></tr>
+<tr><td>18:00–18:59</td><td>1.9172</td><td>1.5087</td><td>2.0003</td><td>6</td></tr>
 <tr><td>19:00–19:59</td><td>1.9193</td><td>1.4853</td><td>2.0352</td><td>6</td></tr>
 <tr><td>20:00–20:59</td><td>1.8105</td><td>1.3553</td><td>1.9341</td><td>6</td></tr>
 <tr><td>21:00–21:59</td><td>1.8105</td><td>1.3553</td><td>1.9341</td><td>6</td></tr>
@@ -82,7 +82,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <tr><td>06:00–08:00</td><td>1.19</td><td>+0.13</td></tr>
 <tr><td>08:00–12:00</td><td>1.44</td><td>+0.38</td></tr>
 <tr><td>12:00–16:00</td><td>1.76</td><td>+0.70</td></tr>
-<tr><td>16:00–20:00</td><td>1.93</td><td>+0.87</td></tr>
+<tr><td>16:00–20:00</td><td>1.94</td><td>+0.88</td></tr>
 <tr><td>20:00–24:00</td><td>1.72</td><td>+0.66</td></tr>
 </tbody></table>
 <p class="muted">Cheapest block: 04:00–06:00 UTC. At that average, a transfer costs 84% less than the 6.5 TRX burned without energy; see the <a href="cheapest-time.html">hour-by-hour schedule</a> · <a href="compare.html">TRON energy price comparison (live board)</a> · <a href="market-by-hour.html">market-wide price by hour (7 days)</a> · <a href="uptime.html">API uptime record (what happens when a quote is missing)</a> for the live table and monthly savings.</p>
@@ -111,7 +111,7 @@ for h in sorted(by):
 <p class="muted">Want the current quote instead of history? <code>GET …/public/rate?energy=65000</code> — see the <a href="price-api.html">API reference</a>. Working code for Python and Node: <a href="python-sdk.html">python-sdk</a>, <a href="node-sdk.html">node-sdk</a>.</p>
 
 <h2>How this was computed</h2>
-<p>The public price-history endpoint returns one quote per hour for the requested window (here 153 hourly quote points, 2026-12-16 07:00 UTC → 2026-12-23 07:00 UTC). Points are grouped by UTC hour of day (00–23); each row is the mean of the up-to-7 observations for that hour, with min and max. Only points with basis=quote are counted (15 carried points in this window repeat the previous quote and are excluded — a carried hour is not an observation). Otherwise no smoothing, weighting or exclusion of outliers: each row is the mean of the quote points the API returned for that UTC hour. Snapshot taken 2026-12-23 16:31 UTC by <code>tools/update_hourly_dataset.py</code>; refresh it from the API to get the current window.</p>
+<p>The public price-history endpoint returns one quote per hour for the requested window (here 153 hourly quote points, 2026-12-16 07:00 UTC → 2026-12-23 07:00 UTC). Points are grouped by UTC hour of day (00–23); each row is the mean of the up-to-7 observations for that hour, with min and max. Only points with basis=quote are counted (15 carried points in this window repeat the previous quote and are excluded — a carried hour is not an observation). Otherwise no smoothing, weighting or exclusion of outliers: each row is the mean of the quote points the API returned for that UTC hour. Snapshot taken 2026-12-23 18:34 UTC by <code>tools/update_hourly_dataset.py</code>; refresh it from the API to get the current window.</p>
 
 <footer>
 <p>Data: Tronergy public pricing API (apiv2.tronergy.io). Tronergy rents TRON energy and relays gasless USDT-TRC20 transfers — <a href="https://tronergy.io">tronergy.io</a>. Energy price only; bandwidth and new-address activation are charged separately when needed.</p>

@@ -57,6 +57,13 @@ def main():
     wavg = {w: win(*w) for w in wins}
     c2 = wavg[(4, 6)]
     d3 = dear3[0]
+    # The 3-hour peak block is whichever block the max() above picked: label it, never hardcode it.
+    peak = f"{dear3_lo:02d}:00\u2013{(dear3_lo + 3) % 24:02d}:00"
+    # The cheap-window label 04:00-06:00 is baked into ~10 sentences of the page; the peak block is
+    # computed above but the cheap one is not, so shout if the data ever moves off 04:00-06:00.
+    if two[1] != 4:
+        print(f"WARNING: cheapest 2h block is {two[1]:02d}:00-{(two[1] + 2) % 24:02d}:00 ({two[0]:.4f} TRX), "
+              f"page still says 04:00-06:00 - reword before publishing")
     spread = d3 - c2
 
     def money(n):
@@ -73,9 +80,9 @@ def main():
          f"versus 6.5 TRX burned by the network for the same USDT-TRC20 transfer to an address that already holds USDT."),
         ("Does the TRON energy price change during the day?",
          f"Yes. Over the 168 hours to {stamp} the price ranged from {lo} TRX to {hi:.4f} TRX per 65,000 energy — about "
-         f"{hi / lo:.1f}x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around 17:00–20:00 UTC."),
+         f"{hi / lo:.1f}x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around {peak} UTC."),
         ("Which UTC hours are the most expensive for TRON energy?",
-         f"17:00–20:00 UTC averaged {d3:.3f} TRX per 65,000 energy over the past 7 days (high {hi:.4f} TRX). "
+         f"{peak} UTC averaged {d3:.3f} TRX per 65,000 energy over the past 7 days (high {hi:.4f} TRX). "
          f"{dear_hr:02d}:00 UTC averaged {hrs[dear_hr]:.3f} TRX."),
         ("Can batch transfers be scheduled into the cheap window?",
          "Yes — payouts, sweeps and payroll run as batch API calls (up to 100 per request), so they can be timed to 04:00–06:00 UTC. "
@@ -89,10 +96,10 @@ def main():
     orig = html
 
     html = re.sub(r'<meta name="description" content="[^"]*">',
-                  f'<meta name="description" content="TRON energy is cheapest at 04:00–06:00 UTC ({c2:.2f} TRX / 65k, 7-day avg) and dearest around 17:00–20:00 UTC ({d3:.2f} TRX) — about {d3 / c2:.1f}x inside one day. Live hourly averages from a public price API, plus a schedule calculator for payouts and batch transfers.">',
+                  f'<meta name="description" content="TRON energy is cheapest at 04:00–06:00 UTC ({c2:.2f} TRX / 65k, 7-day avg) and dearest around {peak} UTC ({d3:.2f} TRX) — about {d3 / c2:.1f}x inside one day. Live hourly averages from a public price API, plus a schedule calculator for payouts and batch transfers.">',
                   html, count=1)
     html = re.sub(r'<meta property="og:description" content="[^"]*">',
-                  f'<meta property="og:description" content="7-day hourly averages from a public TRON energy price API: cheapest 04:00–06:00 UTC (avg {c2:.2f} TRX / 65k), dearest 17:00–20:00 UTC (avg {d3:.2f} TRX).">',
+                  f'<meta property="og:description" content="7-day hourly averages from a public TRON energy price API: cheapest 04:00–06:00 UTC (avg {c2:.2f} TRX / 65k), dearest {peak} UTC (avg {d3:.2f} TRX).">',
                   html, count=1)
     html = re.sub(r'<script type="application/ld\+json">\n\{.*?"@type":\s*"FAQPage".*?\n</script>',
                   lambda m: '<script type="application/ld+json">\n' + ld + '\n</script>', html, count=1, flags=re.S)
@@ -132,7 +139,7 @@ def main():
         print("no change (already current)")
     else:
         open(OUT, "w", encoding="utf-8").write(html)
-        print(f"wrote {OUT}: {stamp}, {len(pts)} quotes, range {lo}-{hi:.4f}, cheapest 04-06 {c2:.3f}, dearest 3h {dear3_lo:02d}Z {d3:.3f}")
+        print(f"wrote {OUT}: {stamp}, {len(pts)} quotes, range {lo}-{hi:.4f}, cheapest 04-06 {c2:.3f}, dearest 3h {peak} {d3:.3f}")
 
 
 if __name__ == "__main__":
