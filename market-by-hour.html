@@ -26,13 +26,13 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 @media(max-width:620px){h1{font-size:26px}table{font-size:12px}th,td{padding:6px 6px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"TRON energy price by UTC hour — market-wide 1h quotes (65,000 energy)","description":"Per-hour cheapest and median 65,000-energy 1-hour quote across all providers reporting on the public TEnergy board, 169 hourly observations, 2026-12-15T23:00Z to 2026-12-22T23:00Z.","temporalCoverage":"2026-12-15T23:00Z/2026-12-22T23:00Z","dateModified":"2026-12-22T23:51:35Z","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/market-by-hour.json"}}
+{"@context":"https://schema.org","@type":"Dataset","name":"TRON energy price by UTC hour — market-wide 1h quotes (65,000 energy)","description":"Per-hour cheapest and median 65,000-energy 1-hour quote across all providers reporting on the public TEnergy board, 169 hourly observations, 2026-12-16T02:00Z to 2026-12-23T02:00Z.","temporalCoverage":"2026-12-16T02:00Z/2026-12-23T02:00Z","dateModified":"2026-12-23T02:00:07Z","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/market-by-hour.json"}}
 </script>
 </head>
 <body>
 <div class="wrap">
 <h1>TRON energy price by hour: the whole market, 7 days</h1>
-<p class="muted">1-hour quotes for 65,000 energy (one USDT-TRC20 transfer to a holder that already has USDT), sampled every minute from the public TEnergy market board across every provider reporting. 169 hourly observations from 2026-12-15T23:00Z to 2026-12-22T23:00Z; 26 providers seen. Generated 2026-12-22T23:51:35Z.</p>
+<p class="muted">1-hour quotes for 65,000 energy (one USDT-TRC20 transfer to a holder that already has USDT), sampled every minute from the public TEnergy market board across every provider reporting. 169 hourly observations from 2026-12-16T02:00Z to 2026-12-23T02:00Z; 26 providers seen. Generated 2026-12-23T02:00:07Z.</p>
 
 <div class="box">
 <p><strong>Cheapest window: 04:00–05:00 UTC — 14.43 SUN average = 0.938 TRX per 65k</strong> (lowest single hour 13 SUN).</p>
@@ -45,9 +45,9 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <table>
 <thead><tr><th>UTC hour</th><th>Days</th><th>Avg cheapest, SUN</th><th>= TRX / 65k</th><th>Lowest</th><th>Highest</th><th></th><th>Avg median, SUN</th><th>Most often cheapest</th></tr></thead>
 <tbody>
-<tr><td><strong>00:00</strong></td><td>7</td><td>19.00</td><td>1.235</td><td>15</td><td>21</td><td><span class="bar" style="width:63%"></span></td><td>38.48</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (2/7)</td></tr>
-<tr><td><strong>01:00</strong></td><td>7</td><td>18.90</td><td>1.229</td><td>14.31</td><td>21</td><td><span class="bar" style="width:63%"></span></td><td>38.48</td><td class="muted">TEnergy (6/7), TronGasAi (5/7), SoHu (1/7)</td></tr>
-<tr><td><strong>02:00</strong></td><td>7</td><td>17.29</td><td>1.124</td><td>14</td><td>19</td><td><span class="bar" style="width:58%"></span></td><td>38.48</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
+<tr><td><strong>00:00</strong></td><td>7</td><td>19.29</td><td>1.254</td><td>15</td><td>21</td><td><span class="bar" style="width:64%"></span></td><td>38.88</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (2/7)</td></tr>
+<tr><td><strong>01:00</strong></td><td>7</td><td>19.19</td><td>1.247</td><td>14.31</td><td>21</td><td><span class="bar" style="width:64%"></span></td><td>38.88</td><td class="muted">TEnergy (6/7), TronGasAi (5/7), SoHu (1/7)</td></tr>
+<tr><td><strong>02:00</strong></td><td>8</td><td>19.12</td><td>1.242</td><td>14</td><td>31.92</td><td><span class="bar" style="width:64%"></span></td><td>39.23</td><td class="muted">TEnergy (7/8), TronGasAi (5/8), SoHu (3/8)</td></tr>
 <tr><td><strong>03:00</strong></td><td>7</td><td>17.29</td><td>1.124</td><td>14</td><td>19</td><td><span class="bar" style="width:58%"></span></td><td>38.48</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
 <tr><td><strong>04:00</strong></td><td>7</td><td>14.43</td><td>0.938</td><td>13</td><td>15</td><td><span class="bar" style="width:48%"></span></td><td>38.74</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
 <tr><td><strong>05:00</strong></td><td>7</td><td>14.43</td><td>0.938</td><td>13</td><td>15</td><td><span class="bar" style="width:48%"></span></td><td>38.74</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
@@ -68,7 +68,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <tr><td><strong>20:00</strong></td><td>7</td><td>26.71</td><td>1.736</td><td>21</td><td>29</td><td><span class="bar" style="width:89%"></span></td><td>38.88</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
 <tr><td><strong>21:00</strong></td><td>7</td><td>26.71</td><td>1.736</td><td>21</td><td>29</td><td><span class="bar" style="width:89%"></span></td><td>38.88</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (3/7)</td></tr>
 <tr><td><strong>22:00</strong></td><td>7</td><td>23.00</td><td>1.495</td><td>18</td><td>25</td><td><span class="bar" style="width:77%"></span></td><td>38.88</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (2/7)</td></tr>
-<tr><td><strong>23:00</strong></td><td>8</td><td>23.00</td><td>1.495</td><td>18</td><td>25</td><td><span class="bar" style="width:77%"></span></td><td>38.80</td><td class="muted">TEnergy (8/8), TronGasAi (6/8), SoHu (2/8)</td></tr>
+<tr><td><strong>23:00</strong></td><td>7</td><td>23.00</td><td>1.495</td><td>18</td><td>25</td><td><span class="bar" style="width:77%"></span></td><td>38.88</td><td class="muted">TEnergy (7/7), TronGasAi (5/7), SoHu (2/7)</td></tr>
 </tbody>
 </table>
 <p class="muted">Prices are 1-hour rentals, 65,000 energy. SUN = 1/1,000,000 TRX, so 65,000 energy at 15 SUN costs 0.975 TRX.</p>
@@ -82,7 +82,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p class="muted">Tronergy is not listed on the TEnergy board, so Tronergy's own price is not in this table — see <a href="compare.html">compare.html</a> for the side-by-side with Tronergy's live API quote. Raw data: <a href="data/market-by-hour.json">data/market-by-hour.json</a>. Source: api.tenergy.me/v1/market/history. Rebuilt by our scheduled job.</p>
 
 <footer>
-  Published by Tronergy (<a href="https://tronergy.io">tronergy.io</a>, affiliation disclosed). Market data from the public TEnergy board API, fetched 2026-12-22T23:51:35Z; prices change hourly and this is a timestamped snapshot, not a quote. Tronergy is not listed on that board.
+  Published by Tronergy (<a href="https://tronergy.io">tronergy.io</a>, affiliation disclosed). Market data from the public TEnergy board API, fetched 2026-12-23T02:00:07Z; prices change hourly and this is a timestamped snapshot, not a quote. Tronergy is not listed on that board.
 </footer>
 </div>
 </body>
