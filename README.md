@@ -89,6 +89,22 @@ outage. The outage itself is recorded in `OUTAGE_NOTES` in
 python3 tools/fill_gap_market.py && python3 tools/update_compare.py --refresh-archive
 ```
 
+### One row's quote must be that hour's quote — `tools/audit_archive.py`
+
+A live snapshot taken in the last seconds of an hour can pick up the **next**
+hour's quote: the repricer fires a few seconds before `HH:00`. That happened on
+2026-12-23 at 01:59:52Z (row labelled 01:00Z held the 02:00Z quote, 19.7462 SUN
+instead of 21.91) and made the archive disagree with the public price-history
+for that hour. `tools/audit_archive.py` compares every archive row's
+`tronergy_sun` with the `basis=quote` point for the same hour (tolerance
+0.01 SUN) and exits non-zero on a mismatch. Fix = drop the row and re-run
+`tools/backfill_compare_history.py`, which rebuilds it from the hourly history
+(`reconstructed=yes`). Run it after a backfill:
+
+```sh
+python3 tools/audit_archive.py   # 47 rows, 47 checked, 0 mismatched
+```
+
 ## Server-rendered price on the index page
 
 `index.html` carries a static snapshot of the live quote (65k / 131k TRX, saving vs
