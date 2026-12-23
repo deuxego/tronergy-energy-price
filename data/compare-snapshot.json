@@ -5,15 +5,15 @@
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
   "publisher": "Tronergy (tronergy.io) — affiliation disclosed",
-  "as_of": "2026-12-23T07:00:16.552Z",
+  "as_of": "2026-12-23T08:12:41.474Z",
   "energy": 65000,
   "term": "1h",
   "board_providers_total": 26,
   "board_providers_active": 16,
   "board_excluded_stale_or_off": 10,
   "cheapest": {
-    "sun": 19.0,
-    "trx_65k": 1.235,
+    "sun": 21.0,
+    "trx_65k": 1.365,
     "providers": [
       "TEnergy",
       "TronGasAi"
@@ -21,30 +21,30 @@
   },
   "second_cheapest": {
     "name": "Netts",
-    "sun": 20.0,
-    "trx_65k": 1.3
+    "sun": 22.0,
+    "trx_65k": 1.43
   },
   "median_sun": 38.23,
   "median_trx_65k": 2.48495,
-  "mean_sun": 54.1544,
-  "mean_trx_65k": 3.520034,
+  "mean_sun": 42.4288,
+  "mean_trx_65k": 2.757869,
   "max": {
-    "sun": 270.12,
-    "trx_65k": 17.5578
+    "sun": 73.0,
+    "trx_65k": 4.745
   },
   "tronergy": {
     "listed_on_tenergy_board": false,
-    "sun": 19.7462,
-    "trx_65k": 1.2835,
-    "quoted_at": "2026-12-23T07:00:08.729Z",
+    "sun": 21.8462,
+    "trx_65k": 1.42,
+    "quoted_at": "2026-12-23T08:12:17.613Z",
     "rank_if_listed": 3,
     "rows_compared": 17,
     "cheaper_providers": 2,
-    "gap_to_cheapest_trx": 0.0485,
+    "gap_to_cheapest_trx": 0.055,
     "tied_for_cheapest": false
   },
   "history_168h": {
-    "window_to": "2026-12-23T08:00:00.000Z",
+    "window_to": "2026-12-23T09:00:00.000Z",
     "min_trx": 1.03,
     "max_trx": 2.1025,
     "cheapest_2h_utc": "04:00-06:00",
@@ -56,8 +56,8 @@
     {
       "rank": 1,
       "provider": "TEnergy",
-      "sun": 19.0,
-      "trx_65k": 1.235,
+      "sun": 21.0,
+      "trx_65k": 1.365,
       "trx_65k_1d": 2.93,
       "access": "api,web",
       "is_publisher": false
@@ -65,8 +65,8 @@
     {
       "rank": 2,
       "provider": "TronGasAi",
-      "sun": 19.0,
-      "trx_65k": 1.235,
+      "sun": 21.0,
+      "trx_65k": 1.365,
       "trx_65k_1d": null,
       "access": "api,web",
       "is_publisher": false
@@ -74,8 +74,8 @@
     {
       "rank": 3,
       "provider": "Tronergy",
-      "sun": 19.7462,
-      "trx_65k": 1.2835,
+      "sun": 21.8462,
+      "trx_65k": 1.42,
       "trx_65k_1d": null,
       "access": "api",
       "is_publisher": true
@@ -83,8 +83,8 @@
     {
       "rank": 4,
       "provider": "Netts",
-      "sun": 20.0,
-      "trx_65k": 1.3,
+      "sun": 22.0,
+      "trx_65k": 1.43,
       "trx_65k_1d": null,
       "access": "api,web",
       "is_publisher": false
@@ -92,8 +92,8 @@
     {
       "rank": 5,
       "provider": "SoHu",
-      "sun": 20.0,
-      "trx_65k": 1.3,
+      "sun": 22.0,
+      "trx_65k": 1.43,
       "trx_65k_1d": 6.37,
       "access": "api,bot",
       "is_publisher": false
@@ -101,8 +101,8 @@
     {
       "rank": 6,
       "provider": "trxx.io",
-      "sun": 20.9,
-      "trx_65k": 1.3585,
+      "sun": 22.9,
+      "trx_65k": 1.4885,
       "trx_65k_1d": 5.2,
       "access": "api,web",
       "is_publisher": false
@@ -110,8 +110,8 @@
     {
       "rank": 7,
       "provider": "TronBid",
-      "sun": 26.15,
-      "trx_65k": 1.69975,
+      "sun": 28.15,
+      "trx_65k": 1.82975,
       "trx_65k_1d": null,
       "access": "api,web",
       "is_publisher": false
@@ -181,6 +181,15 @@
     },
     {
       "rank": 15,
+      "provider": "JustLend DAO",
+      "sun": 70.51,
+      "trx_65k": 4.58315,
+      "trx_65k_1d": 7.47,
+      "access": "pool,web",
+      "is_publisher": false
+    },
+    {
+      "rank": 16,
       "provider": "Feee.io",
       "sun": 73.0,
       "trx_65k": 4.745,
@@ -189,21 +198,12 @@
       "is_publisher": false
     },
     {
-      "rank": 16,
+      "rank": 17,
       "provider": "Tronify",
       "sun": 73.0,
       "trx_65k": 4.745,
       "trx_65k_1d": 6.5,
       "access": "api,bot,web",
-      "is_publisher": false
-    },
-    {
-      "rank": 17,
-      "provider": "JustLend DAO",
-      "sun": 270.12,
-      "trx_65k": 17.5578,
-      "trx_65k_1d": 20.53,
-      "access": "pool,web",
       "is_publisher": false
     }
   ],

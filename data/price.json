@@ -1,36 +1,36 @@
 {
  "schema": "tronergy-price-fallback/1",
- "generated": "2026-12-23T07:00:29Z",
+ "generated": "2026-12-23T08:12:45Z",
  "source": "https://apiv2.tronergy.io/api/relayer_tron/public/rate",
  "probe": {
   "live": true,
   "http": 200,
-  "latency_ms": 149
+  "latency_ms": 147
  },
- "quote_at": "2026-12-23T07:00:08.729Z",
+ "quote_at": "2026-12-23T08:12:17.613Z",
  "stale": false,
  "age_seconds": 0,
  "stale_after_seconds": 3600,
  "quotes": [
   {
    "energy": 65000,
-   "priceTrx": 1.2835,
-   "sunPerEnergy": 19.7462,
-   "quotedAt": "2026-12-23T07:00:08.729Z"
+   "priceTrx": 1.42,
+   "sunPerEnergy": 21.8462,
+   "quotedAt": "2026-12-23T08:12:17.613Z"
   },
   {
    "energy": 131000,
-   "priceTrx": 2.5969,
-   "sunPerEnergy": 19.8237,
-   "quotedAt": "2026-12-23T07:00:08.832Z"
+   "priceTrx": 2.872,
+   "sunPerEnergy": 21.9237,
+   "quotedAt": "2026-12-23T08:12:17.141Z"
   }
  ],
  "hours_7d": {
-  "window_from": "2026-12-16T08:00:00.000Z",
-  "window_to": "2026-12-23T08:00:00.000Z",
+  "window_from": "2026-12-16T09:00:00.000Z",
+  "window_to": "2026-12-23T09:00:00.000Z",
   "points": 168,
-  "hours_with_quote": 152,
-  "hours_without_quote": 16
+  "hours_with_quote": 153,
+  "hours_without_quote": 15
  },
  "note": "Last successful public quote for 65k / 131k energy, rewritten every loop by tools/update_price_json.py. It is a snapshot, not a price list: if stale is true or age_seconds exceeds stale_after_seconds the quote is old and must be re-checked at the live endpoint. Missing hours in price-history are hours in which no quote was produced (basis=carried), never an estimate."
 }
