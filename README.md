@@ -35,7 +35,7 @@ GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&en
 ```
 
 `rate` returns `priceTrx`, `sunPerEnergy`, `billedEnergy`, `quotedAt`.
-Prices are market-based and move hourly: over the 7 days to 2026-12-23 20:00 UTC the
+Prices are market-based and move hourly: over the 7 days to 2026-12-23 22:00 UTC the
 65,000-energy price ranged **1.03 – 2.1025 TRX**, with the low in the 05:00–06:00 UTC
 hour (7-day average 1.060 TRX) and the high at 17:00 UTC (7-day average 1.989 TRX).
 (153 hourly quotes, `basis=quote`; repeated “carried” points excluded.)
