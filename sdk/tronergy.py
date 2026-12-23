@@ -157,6 +157,9 @@ class Tronergy:
         for p in hist.get("points", []):
             if p.get("priceTrx") is None:
                 continue
+            # a `carried` point repeats the previous quote; it is not an observation
+            if (p.get("basis") or "quote") != "quote":
+                continue
             buckets.setdefault(int(str(p["time"])[11:13]), []).append(float(p["priceTrx"]))
         hourly = [{"utc_hour": h, "avg_trx": round(sum(v) / len(v), 6), "points": len(v)}
                   for h, v in sorted(buckets.items())]

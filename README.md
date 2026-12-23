@@ -105,6 +105,32 @@ for that hour. `tools/audit_archive.py` compares every archive row's
 python3 tools/audit_archive.py   # 47 rows, 47 checked, 0 mismatched
 ```
 
+### Hour-of-day averages: `basis=quote` everywhere, including the browser — 2026-12-23
+
+The price-history payload returns one point per hour with a `basis` field: `quote`
+(a real quote for that hour), `carried` (the previous quote repeated because no new
+one was produced — the 15 outage hours 2026-12-20 17:00Z–21 07:00Z are `carried`),
+or `sale`. On 21 Dec the Python generators (`tools/update_index_static.py`,
+`tools/update_compare.py`) were changed to average `basis=quote` points only. The
+**client-side** averages were missed: the hour-of-day tables on `index.html`,
+`cheapest-time.html` and `widget.html` (inline JS) and `get_cheapest_hours` /
+`get_price_history` in `mcp/tronergy-mcp.mjs`, `sdk/tronergy.py` and
+`sdk/tronergy.mjs` all counted every point. With the 15 carried points in the
+168 h window that reported the cheap window at **1.13 TRX** (04:00–06:00 UTC)
+instead of **1.06 TRX**, and the dearest hour at 1.90 instead of 1.96 — a 6.6%
+error on the headline number, in the tools we tell developers to use.
+`tools/update_hourly_dataset.py` (the CSV/JSON dataset and `data.html`) had the
+same gap and also refreshes the dataset, which had been frozen at 2026-12-20.
+
+All of them now skip `basis != "quote"` (missing `basis` counts as `quote`, so old
+fixtures/tests still work). Verified against the live payload 2026-12-23 06:09Z —
+inline JS, Python SDK, Node SDK and the MCP server all return the same figures as
+the page generators: cheapest hour **05:00 UTC 1.0603 TRX**, cheapest 2-hour window
+**04:00–06:00 UTC 1.0604**, dearest hour **17:00 UTC 1.9631 TRX** (6 quote samples
+per hour instead of 7). `data.html`'s "Reproduce it in 10 lines" snippet carries the filter too, and the JSON dataset records
+`"basis": "quote only"` + `"points_excluded_carried": 15`.
+`sdk/tests/test_client.py` (12 tests) and `test_client.mjs` pass.
+
 ## Server-rendered price on the index page
 
 `index.html` carries a static snapshot of the live quote (65k / 131k TRX, saving vs

@@ -58,12 +58,12 @@ const trx=n=>Number(n).toFixed(2);
     $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;
     $('p131').textContent=`${trx(b)} TRX`;
     $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
-    const pts=(h.points||[]).filter(p=>p.priceTrx!=null).map(p=>p.priceTrx);
+    const pts=(h.points||[]).filter(p=>p.priceTrx!=null&&(p.basis||'quote')==='quote').map(p=>p.priceTrx);
     if(pts.length) $('low24').textContent=`${trx(Math.min(...pts))} TRX`;
     $('stamp').textContent=new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';
     try{
       const hh=await fetch(`${API}/price-history?hours=168&energy=65000`).then(r=>r.json());
-      const by={};(hh.points||[]).forEach(p=>{if(p.priceTrx==null)return;const hr=Number(p.time.slice(11,13));(by[hr]=by[hr]||[]).push(Number(p.priceTrx));});
+      const by={};(hh.points||[]).forEach(p=>{if(p.priceTrx==null)return;if((p.basis||'quote')!=='quote')return;const hr=Number(p.time.slice(11,13));(by[hr]=by[hr]||[]).push(Number(p.priceTrx));});
       const st=Object.keys(by).map(Number).sort((a,b)=>a-b).map(hr=>{const v=by[hr];return{hr,avg:v.reduce((a,b)=>a+b,0)/v.length};});
       if(st.length>=24){let best=null;st.forEach((x,i)=>{const y=st[(i+1)%st.length],a=(x.avg+y.avg)/2;if(!best||a<best.a)best={hr:x.hr,a};});
         $('win').textContent='Cheapest window (7d avg): '+String(best.hr).padStart(2,'0')+':00–'+String((best.hr+2)%24).padStart(2,'0')+':00 UTC, '+best.a.toFixed(2)+' TRX';}

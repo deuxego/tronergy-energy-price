@@ -26,15 +26,15 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 @media(max-width:560px){h1{font-size:28px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"Tronergy TRON energy price — hourly averages (65,000 energy)","description":"Average, minimum and maximum price of 65,000 TRON energy (one USDT-TRC20 transfer to a holder) per UTC hour of day, aggregated from Tronergy's public hourly price-history API over a 168-hour window.","url":"https://deuxego.github.io/tronergy-energy-price/data.html","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"isBasedOn":"https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000","temporalCoverage":"2026-12-13/2026-12-20","dateModified":"2026-12-20","variableMeasured":["price of 65,000 TRON energy, TRX per transfer, by UTC hour of day"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json"}]}
+{"@context":"https://schema.org","@type":"Dataset","name":"Tronergy TRON energy price — hourly averages (65,000 energy)","description":"Average, minimum and maximum price of 65,000 TRON energy (one USDT-TRC20 transfer to a holder) per UTC hour of day, aggregated from Tronergy's public hourly price-history API over a 168-hour window.","url":"https://deuxego.github.io/tronergy-energy-price/data.html","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"isBasedOn":"https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000","temporalCoverage":"2026-12-16/2026-12-23","dateModified":"2026-12-23","variableMeasured":["price of 65,000 TRON energy, TRX per transfer, by UTC hour of day"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json"}]}
 </script>
 </head>
 <body>
 <div class="wrap">
 <h1>TRON energy price history — free dataset for writers and analysts</h1>
-<p class="muted">Hourly averages of 65,000 energy (one USDT-TRC20 transfer) by UTC hour of day. Snapshot 2026-12-20 01:34 UTC · window 2026-12-13 → 2026-12-20 · 168 hourly points.</p>
+<p class="muted">Hourly averages of 65,000 energy (one USDT-TRC20 transfer) by UTC hour of day. Snapshot 2026-12-23 06:09 UTC · window 2026-12-16 → 2026-12-23 · 153 hourly points.</p>
 
-<p>TRON energy is priced by the market and moves in a daily pattern of roughly 2×. Over the 7 days to <strong>2026-12-20</strong> the price of 65,000 energy averaged <strong>1.0390 TRX at 05:00 UTC</strong> (low 1.03) and <strong>1.8539 TRX at 17:00 UTC</strong> (high 2.0407) — versus the 6.5 TRX the network burns for the same transfer without energy.</p>
+<p>TRON energy is priced by the market and moves in a daily pattern of roughly 2×. Over the 7 days to <strong>2026-12-23</strong> the price of 65,000 energy averaged <strong>1.0603 TRX at 05:00 UTC</strong> (low 1.03) and <strong>1.9631 TRX at 17:00 UTC</strong> (high 2.1025) — versus the 6.5 TRX the network burns for the same transfer without energy.</p>
 
 <p><a class="btn" href="data/tron-energy-price-hourly.csv" download>Download CSV</a><a class="btn" href="data/tron-energy-price-hourly.json" download>Download JSON</a></p>
 <p class="muted">CC BY 4.0 — cite as “Tronergy (tronergy.io)” and link tronergy.io. Free to use in articles, charts, comparison tables and tools; no attribution-free scraping restrictions beyond the licence.</p>
@@ -45,30 +45,30 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <table>
 <thead><tr><th>UTC hour</th><th>Avg TRX</th><th>Min</th><th>Max</th><th>Samples</th></tr></thead>
 <tbody>
-<tr><td>00:00–00:59</td><td>1.3339</td><td>1.2900</td><td>1.4135</td><td>7</td></tr>
-<tr><td>01:00–01:59</td><td>1.2820</td><td>1.1600</td><td>1.3642</td><td>7</td></tr>
-<tr><td>02:00–02:59</td><td>1.2704</td><td>1.1656</td><td>1.3095</td><td>7</td></tr>
-<tr><td>03:00–03:59</td><td>1.2703</td><td>1.1655</td><td>1.3094</td><td>7</td></tr>
-<tr><td>04:00–04:59</td><td>1.0391</td><td>1.0300</td><td>1.0890</td><td>7</td></tr>
-<tr style="font-weight:700"><td>05:00–05:59</td><td>1.0390</td><td>1.0300</td><td>1.0882</td><td>7</td></tr>
-<tr><td>06:00–06:59</td><td>1.1821</td><td>1.0885</td><td>1.2443</td><td>7</td></tr>
-<tr><td>07:00–07:59</td><td>1.1824</td><td>1.0885</td><td>1.2465</td><td>7</td></tr>
-<tr><td>08:00–08:59</td><td>1.3311</td><td>1.1600</td><td>1.4200</td><td>7</td></tr>
+<tr><td>00:00–00:59</td><td>1.4059</td><td>1.2900</td><td>1.5435</td><td>6</td></tr>
+<tr><td>01:00–01:59</td><td>1.3421</td><td>1.1600</td><td>1.5240</td><td>6</td></tr>
+<tr><td>02:00–02:59</td><td>1.2672</td><td>1.1600</td><td>1.3095</td><td>6</td></tr>
+<tr><td>03:00–03:59</td><td>1.2672</td><td>1.1600</td><td>1.3094</td><td>6</td></tr>
+<tr><td>04:00–04:59</td><td>1.0604</td><td>1.0300</td><td>1.1535</td><td>6</td></tr>
+<tr style="font-weight:700"><td>05:00–05:59</td><td>1.0603</td><td>1.0300</td><td>1.1535</td><td>6</td></tr>
+<tr><td>06:00–06:59</td><td>1.1881</td><td>1.0885</td><td>1.2835</td><td>6</td></tr>
+<tr><td>07:00–07:59</td><td>1.1766</td><td>1.0885</td><td>1.2465</td><td>6</td></tr>
+<tr><td>08:00–08:59</td><td>1.3310</td><td>1.1600</td><td>1.4200</td><td>7</td></tr>
 <tr><td>09:00–09:59</td><td>1.3315</td><td>1.1600</td><td>1.4200</td><td>7</td></tr>
-<tr><td>10:00–10:59</td><td>1.5217</td><td>1.2900</td><td>1.6800</td><td>7</td></tr>
-<tr><td>11:00–11:59</td><td>1.5142</td><td>1.1719</td><td>1.6800</td><td>7</td></tr>
-<tr><td>12:00–12:59</td><td>1.6873</td><td>1.3811</td><td>1.8530</td><td>7</td></tr>
-<tr><td>13:00–13:59</td><td>1.7079</td><td>1.4200</td><td>1.8530</td><td>7</td></tr>
-<tr><td>14:00–14:59</td><td>1.7756</td><td>1.4785</td><td>1.9937</td><td>7</td></tr>
-<tr><td>15:00–15:59</td><td>1.7621</td><td>1.4785</td><td>1.9366</td><td>7</td></tr>
-<tr><td>16:00–16:59</td><td>1.8161</td><td>1.2593</td><td>2.0427</td><td>7</td></tr>
-<tr><td>17:00–17:59</td><td>1.8539</td><td>1.4850</td><td>2.0407</td><td>7</td></tr>
-<tr><td>18:00–18:59</td><td>1.8514</td><td>1.5087</td><td>2.0355</td><td>7</td></tr>
-<tr><td>19:00–19:59</td><td>1.8480</td><td>1.4853</td><td>2.0352</td><td>7</td></tr>
-<tr><td>20:00–20:59</td><td>1.7599</td><td>1.3553</td><td>1.9341</td><td>7</td></tr>
-<tr><td>21:00–21:59</td><td>1.7599</td><td>1.3553</td><td>1.9341</td><td>7</td></tr>
-<tr><td>22:00–22:59</td><td>1.5538</td><td>1.1603</td><td>1.7600</td><td>7</td></tr>
-<tr><td>23:00–23:59</td><td>1.5575</td><td>1.1601</td><td>1.7581</td><td>7</td></tr>
+<tr><td>10:00–10:59</td><td>1.5124</td><td>1.2900</td><td>1.6800</td><td>7</td></tr>
+<tr><td>11:00–11:59</td><td>1.5218</td><td>1.2900</td><td>1.6800</td><td>7</td></tr>
+<tr><td>12:00–12:59</td><td>1.7114</td><td>1.4434</td><td>1.8530</td><td>7</td></tr>
+<tr><td>13:00–13:59</td><td>1.7163</td><td>1.4785</td><td>1.8530</td><td>7</td></tr>
+<tr><td>14:00–14:59</td><td>1.7902</td><td>1.4785</td><td>1.9937</td><td>7</td></tr>
+<tr><td>15:00–15:59</td><td>1.7953</td><td>1.4785</td><td>1.9985</td><td>7</td></tr>
+<tr><td>16:00–16:59</td><td>1.9016</td><td>1.5396</td><td>2.1025</td><td>7</td></tr>
+<tr><td>17:00–17:59</td><td>1.9631</td><td>1.5503</td><td>2.1025</td><td>6</td></tr>
+<tr><td>18:00–18:59</td><td>1.9233</td><td>1.5087</td><td>2.0355</td><td>6</td></tr>
+<tr><td>19:00–19:59</td><td>1.9193</td><td>1.4853</td><td>2.0352</td><td>6</td></tr>
+<tr><td>20:00–20:59</td><td>1.8105</td><td>1.3553</td><td>1.9341</td><td>6</td></tr>
+<tr><td>21:00–21:59</td><td>1.8105</td><td>1.3553</td><td>1.9341</td><td>6</td></tr>
+<tr><td>22:00–22:59</td><td>1.6260</td><td>1.1603</td><td>1.8035</td><td>6</td></tr>
+<tr><td>23:00–23:59</td><td>1.6454</td><td>1.1601</td><td>1.8035</td><td>6</td></tr>
 </tbody></table>
 </div>
 
@@ -76,13 +76,13 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <table>
 <thead><tr><th>UTC window</th><th>Avg TRX / 65k</th><th>vs cheapest block</th></tr></thead>
 <tbody>
-<tr><td>00:00–04:00</td><td>1.29</td><td>+0.25</td></tr>
-<tr style="font-weight:700"><td>04:00–06:00</td><td>1.04</td><td>0.00</td></tr>
-<tr><td>06:00–08:00</td><td>1.18</td><td>+0.14</td></tr>
-<tr><td>08:00–12:00</td><td>1.42</td><td>+0.39</td></tr>
-<tr><td>12:00–16:00</td><td>1.73</td><td>+0.69</td></tr>
-<tr><td>16:00–20:00</td><td>1.84</td><td>+0.80</td></tr>
-<tr><td>20:00–24:00</td><td>1.66</td><td>+0.62</td></tr>
+<tr><td>00:00–04:00</td><td>1.32</td><td>+0.26</td></tr>
+<tr style="font-weight:700"><td>04:00–06:00</td><td>1.06</td><td>0.00</td></tr>
+<tr><td>06:00–08:00</td><td>1.18</td><td>+0.12</td></tr>
+<tr><td>08:00–12:00</td><td>1.42</td><td>+0.36</td></tr>
+<tr><td>12:00–16:00</td><td>1.75</td><td>+0.69</td></tr>
+<tr><td>16:00–20:00</td><td>1.93</td><td>+0.87</td></tr>
+<tr><td>20:00–24:00</td><td>1.72</td><td>+0.66</td></tr>
 </tbody></table>
 <p class="muted">Cheapest block: 04:00–06:00 UTC. At that average, a transfer costs 84% less than the 6.5 TRX burned without energy; see the <a href="cheapest-time.html">hour-by-hour schedule</a> · <a href="compare.html">TRON energy price comparison (live board)</a> · <a href="market-by-hour.html">market-wide price by hour (7 days)</a> · <a href="uptime.html">API uptime record (what happens when a quote is missing)</a> for the live table and monthly savings.</p>
 
@@ -101,6 +101,8 @@ u = "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&a
 pts = json.load(urllib.request.urlopen(u))["points"]
 by = defaultdict(list)
 for p in pts:
+    if p.get("basis", "quote") != "quote":  # carried quote, not an observation
+        continue
     by[p["time"][11:13]].append(p["priceTrx"])
 for h in sorted(by):
     v = by[h]
@@ -108,7 +110,7 @@ for h in sorted(by):
 <p class="muted">Want the current quote instead of history? <code>GET …/public/rate?energy=65000</code> — see the <a href="price-api.html">API reference</a>. Working code for Python and Node: <a href="python-sdk.html">python-sdk</a>, <a href="node-sdk.html">node-sdk</a>.</p>
 
 <h2>How this was computed</h2>
-<p>The public price-history endpoint returns one quote per hour for the requested window (here 168 hours, 2026-12-13 02:00 UTC → 2026-12-20 02:00 UTC). Points are grouped by UTC hour of day (00–23); each row is the mean of the up-to-7 observations for that hour, with min and max. No smoothing, weighting or exclusion of outliers — rows are exactly what the API returned. Snapshot taken 2026-12-20 01:34 UTC by <code>tools/update_hourly_dataset.py</code>; refresh it from the API to get the current window.</p>
+<p>The public price-history endpoint returns one quote per hour for the requested window (here 153 hourly quote points, 2026-12-16 07:00 UTC → 2026-12-23 07:00 UTC). Points are grouped by UTC hour of day (00–23); each row is the mean of the up-to-7 observations for that hour, with min and max. Only points with basis=quote are counted (15 carried points in this window repeat the previous quote and are excluded — a carried hour is not an observation). Otherwise no smoothing, weighting or exclusion of outliers: each row is the mean of the quote points the API returned for that UTC hour. Snapshot taken 2026-12-23 06:09 UTC by <code>tools/update_hourly_dataset.py</code>; refresh it from the API to get the current window.</p>
 
 <footer>
 <p>Data: Tronergy public pricing API (apiv2.tronergy.io). Tronergy rents TRON energy and relays gasless USDT-TRC20 transfers — <a href="https://tronergy.io">tronergy.io</a>. Energy price only; bandwidth and new-address activation are charged separately when needed.</p>

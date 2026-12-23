@@ -58,7 +58,10 @@ async function toolPriceHistory(args) {
   const energy = pickEnergy(args?.energy);
   const hours = Math.min(168, Math.max(1, Math.round(Number(args?.hours) || 24)));
   const h = await history(hours, energy);
-  const pts = (h.points || []).map((p) => ({ time: p.time, priceTrx: p.priceTrx, sunPerEnergy: p.sunPerEnergy }));
+  // basis=quote only: a `carried` point repeats the previous quote and is not an
+  // observation for that hour, so including it skews averages toward the old price.
+  const pts = (h.points || []).filter((p) => (p.basis || "quote") === "quote" && p.priceTrx != null)
+    .map((p) => ({ time: p.time, priceTrx: p.priceTrx, sunPerEnergy: p.sunPerEnergy }));
   if (!pts.length) throw new Error("no history points returned");
   const prices = pts.map((p) => Number(p.priceTrx));
   const min = Math.min(...prices), max = Math.max(...prices);
@@ -85,6 +88,7 @@ async function toolCheapestHours(args) {
   const h = await history(hours, energy);
   const byHour = new Map();
   for (const p of h.points || []) {
+    if (p.priceTrx == null || (p.basis || "quote") !== "quote") continue;
     const hr = new Date(p.time).getUTCHours();
     if (!byHour.has(hr)) byHour.set(hr, []);
     byHour.get(hr).push(Number(p.priceTrx));

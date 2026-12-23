@@ -101,7 +101,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
   try{
     const h=await fetch('https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000').then(r=>r.json());
     const by={};
-    (h.points||[]).forEach(p=>{ if(p.priceTrx==null) return; const hr=Number(p.time.slice(11,13)); (by[hr]=by[hr]||[]).push(Number(p.priceTrx)); });
+    (h.points||[]).forEach(p=>{ if(p.priceTrx==null) return; if((p.basis||'quote')!=='quote') return; const hr=Number(p.time.slice(11,13)); (by[hr]=by[hr]||[]).push(Number(p.priceTrx)); });
     const hours=Object.keys(by).map(Number).sort((a,b)=>a-b);
     if(hours.length<24) throw new Error('not enough data');
     const st=hours.map(hr=>{const v=by[hr]; return {hr,avg:v.reduce((a,b)=>a+b,0)/v.length,min:Math.min(...v),max:Math.max(...v),n:v.length};});

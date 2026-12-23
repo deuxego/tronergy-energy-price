@@ -173,6 +173,7 @@ export class Tronergy {
     const buckets = new Map();
     for (const p of hist.points || []) {
       if (p.priceTrx === null || p.priceTrx === undefined) continue;
+      if ((p.basis || "quote") !== "quote") continue; // carried quote, not an observation
       const h = Number(String(p.time).slice(11, 13));
       if (!buckets.has(h)) buckets.set(h, []);
       buckets.get(h).push(Number(p.priceTrx));
