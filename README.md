@@ -105,6 +105,21 @@ for that hour. `tools/audit_archive.py` compares every archive row's
 python3 tools/audit_archive.py   # 47 rows, 47 checked, 0 mismatched
 ```
 
+**Second case, same class — a mid-hour re-quote (2026-12-23 10:00Z).** The repricer
+also fires *inside* an hour: the 10:00Z quote was 24.9309 SUN (1.6205 TRX), then a
+second quote of 24.9137 SUN landed at 10:16:12Z and the 10:16Z snapshot archived
+it under the 10:00Z row (audit: `archive=24.9137 price-history=24.9309`, verdict
+unchanged: rank 1, held, −0.0045 vs −0.0056). Row rebuilt from the history
+(`reconstructed=yes`). Root cause fixed in `tools/update_compare.py`: the row and
+the published snapshot now take the **hour's own quote** from price-history when
+its bucket for the current hour is `basis=quote` and differs from the live
+`/rate` value by more than 0.005 SUN — the live value only fills the gap when the
+bucket has no quote yet. The substitution applies to the whole snapshot (table,
+rank, archive row); `compare-snapshot.json`'s `tronergy.quoted_at` still records
+the live rate's own timestamp, and the script prints `hour quote: …` when it
+substitutes. Tested against a stub rate of 24.9137 in the 12:00Z hour → row
+written with 27.8462 (the hour's quote).
+
 ### Hour-of-day averages: `basis=quote` everywhere, including the browser — 2026-12-23
 
 The price-history payload returns one point per hour with a `basis` field: `quote`

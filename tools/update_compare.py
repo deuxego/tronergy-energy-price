@@ -227,6 +227,23 @@ def main():
     us_sun = float(rate["sunPerEnergy"])
     us_trx = float(rate["priceTrx"])
 
+    # The hour's own quote is the authority, not the live value at snapshot time.
+    # The repricer can fire mid-hour (it did at 2026-12-23 10:16Z, twelve minutes
+    # after the 10:00Z quote), so a snapshot taken afterwards records a quote that is
+    # not the hour's published one - audit_archive.py flags that as a mismatch
+    # (10:00Z held 24.9137 SUN while price-history for 10:00Z is 24.9309).
+    # price-history is one point per hour; when its bucket for this hour is a real
+    # quote (basis=quote) we archive and publish that value instead.
+    hour_key = m["as_of"][:13] + ":00Z"
+    cur_pt = next((pt for pt in hist["points"]
+                   if (pt.get("time") or "")[:13] + ":00Z" == hour_key), None)
+    if cur_pt and (cur_pt.get("basis") or "quote") == "quote" \
+            and abs(float(cur_pt["sunPerEnergy"]) - us_sun) > 0.005:
+        print(f"hour quote: price-history {hour_key} gives {cur_pt['sunPerEnergy']} SUN "
+              f"({cur_pt['priceTrx']} TRX); live /rate was {us_sun} SUN ({us_trx} TRX) - using the hour quote")
+        us_sun = float(cur_pt["sunPerEnergy"])
+        us_trx = float(cur_pt["priceTrx"])
+
     rows = []
     for p in active:
         sun = float(p["price_sun_1h"])
