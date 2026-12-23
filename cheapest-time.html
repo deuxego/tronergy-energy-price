@@ -25,7 +25,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 @media(max-width:560px){h1{font-size:28px}}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is TRON energy cheapest?", "acceptedAnswer": {"@type": "Answer", "text": "Over the 7 days to 2026-12-23 12:00 UTC, the lowest average price for 65,000 energy was 05:00 UTC at 1.060 TRX (low 1.03), and the two-hour window 04:00–06:00 UTC averaged 1.060 TRX. The dearest hour was 17:00 UTC at 1.963 TRX (high 2.1025). Source: public price-history API, 153 hourly quotes."}}, {"@type": "Question", "name": "How much does TRON energy cost at the cheapest hour?", "acceptedAnswer": {"@type": "Answer", "text": "At 05:00 UTC the 7-day average was 1.060 TRX per 65,000 energy and the low was 1.03 TRX — versus 6.5 TRX burned by the network for the same USDT-TRC20 transfer to an address that already holds USDT."}}, {"@type": "Question", "name": "Does the TRON energy price change during the day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Over the 168 hours to 2026-12-23 12:00 UTC the price ranged from 1.03 TRX to 2.1025 TRX per 65,000 energy — about 2.0x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around 17:00–20:00 UTC."}}, {"@type": "Question", "name": "Which UTC hours are the most expensive for TRON energy?", "acceptedAnswer": {"@type": "Answer", "text": "17:00–20:00 UTC averaged 1.935 TRX per 65,000 energy over the past 7 days (high 2.1025 TRX). 17:00 UTC averaged 1.963 TRX."}}, {"@type": "Question", "name": "Can batch transfers be scheduled into the cheap window?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — payouts, sweeps and payroll run as batch API calls (up to 100 per request), so they can be timed to 04:00–06:00 UTC. The hourly history is public and needs no API key: GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is TRON energy cheapest?", "acceptedAnswer": {"@type": "Answer", "text": "Over the 7 days to 2026-12-23 14:00 UTC, the lowest average price for 65,000 energy was 05:00 UTC at 1.060 TRX (low 1.03), and the two-hour window 04:00–06:00 UTC averaged 1.060 TRX. The dearest hour was 17:00 UTC at 1.963 TRX (high 2.1025). Source: public price-history API, 153 hourly quotes."}}, {"@type": "Question", "name": "How much does TRON energy cost at the cheapest hour?", "acceptedAnswer": {"@type": "Answer", "text": "At 05:00 UTC the 7-day average was 1.060 TRX per 65,000 energy and the low was 1.03 TRX — versus 6.5 TRX burned by the network for the same USDT-TRC20 transfer to an address that already holds USDT."}}, {"@type": "Question", "name": "Does the TRON energy price change during the day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Over the 168 hours to 2026-12-23 14:00 UTC the price ranged from 1.03 TRX to 2.1025 TRX per 65,000 energy — about 2.0x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around 17:00–20:00 UTC."}}, {"@type": "Question", "name": "Which UTC hours are the most expensive for TRON energy?", "acceptedAnswer": {"@type": "Answer", "text": "17:00–20:00 UTC averaged 1.935 TRX per 65,000 energy over the past 7 days (high 2.1025 TRX). 17:00 UTC averaged 1.963 TRX."}}, {"@type": "Question", "name": "Can batch transfers be scheduled into the cheap window?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — payouts, sweeps and payroll run as batch API calls (up to 100 per request), so they can be timed to 04:00–06:00 UTC. The hourly history is public and needs no API key: GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"}}]}
 </script>
 </head>
 <body>
@@ -33,12 +33,12 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h1>When is TRON energy cheapest?</h1>
 <p class="muted">Hour-by-hour price schedule, 7-day rolling averages of 65,000 energy (one USDT-TRC20 transfer to a holder). Recomputed in your browser from the public price-history API.</p>
 
-<p>TRON energy is priced by the market, not by the network, and it moves in a daily pattern. Over the 168 hours to <strong>2026-12-23 12:00 UTC</strong> the price for 65,000 energy ran from <strong>1.03 TRX to 2.1025 TRX</strong> — about <strong>2.0× inside a single day</strong>.</p>
+<p>TRON energy is priced by the market, not by the network, and it moves in a daily pattern. Over the 168 hours to <strong>2026-12-23 14:00 UTC</strong> the price for 65,000 energy ran from <strong>1.03 TRX to 2.1025 TRX</strong> — about <strong>2.0× inside a single day</strong>.</p>
 
 <p>Short answer: <strong>04:00–06:00 UTC is the cheapest window</strong> (7-day average 1.060 TRX, low 1.03), and <strong>17:00–20:00 UTC is the most expensive</strong> (7-day average 1.935 TRX, high 2.1025). The spread between the two is 0.87 TRX per transfer — on 1,000 transfers a month that is 875 TRX.</p>
 
 <h2>7-day average by UTC hour</h2>
-<p class="muted">Snapshot at 2026-12-23 12:00 UTC (153 hourly quotes; repeated “carried” points excluded). The live table further down refreshes from the API on every page load.</p>
+<p class="muted">Snapshot at 2026-12-23 14:00 UTC (153 hourly quotes; repeated “carried” points excluded). The live table further down refreshes from the API on every page load.</p>
 <table>
 <thead><tr><th>UTC window</th><th>Avg TRX / 65k</th><th>vs cheapest</th></tr></thead>
 <tbody>
@@ -46,7 +46,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <tr><td><strong>04:00–06:00</strong></td><td><strong>1.06</strong></td><td><strong>cheapest</strong></td></tr>
 <tr><td>06:00–08:00</td><td>1.19</td><td>+0.13</td></tr>
 <tr><td>08:00–12:00</td><td>1.44</td><td>+0.38</td></tr>
-<tr><td>12:00–16:00</td><td>1.75</td><td>+0.69</td></tr>
+<tr><td>12:00–16:00</td><td>1.76</td><td>+0.70</td></tr>
 <tr><td>16:00–20:00</td><td>1.93</td><td>+0.87</td></tr>
 <tr><td>20:00–24:00</td><td>1.72</td><td>+0.66</td></tr>
 </tbody></table>
@@ -83,7 +83,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <a class="cta" href="https://tronergy.io/price">See Tronergy's live price page →</a>
 
 <footer>
-  Published by Tronergy (affiliation disclosed). Data: Tronergy public API, no key, read at page load. Snapshot figures computed 2026-12-23 12:00 UTC from 153 hourly quotes (1.03–2.1025 TRX).<br>
+  Published by Tronergy (affiliation disclosed). Data: Tronergy public API, no key, read at page load. Snapshot figures computed 2026-12-23 14:00 UTC from 153 hourly quotes (1.03–2.1025 TRX).<br>
   Market-wide, all board providers: <a href="market-by-hour.html">TRON energy price by hour</a>.<br>
   When our API misses an hour: <a href="uptime.html">uptime record</a>.<br>
   <a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
