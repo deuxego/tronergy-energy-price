@@ -182,6 +182,7 @@ def render_html(out):
 <title>TRON energy price by hour — 7 days of the whole market (65k, 1h)</title>
 <meta name="description" content="Hour-by-hour TRON energy prices across every provider on the public TEnergy board, {out['hours_used']} hourly observations, 15–22 Dec 2026: cheapest 04:00–05:00 UTC at {lo['avg_cheapest_sun']:.2f} SUN ({lo['avg_cheapest_trx']:.3f} TRX per 65k), dearest 16:00–17:00 UTC at {hi['avg_cheapest_sun']:.2f} SUN ({hi['avg_cheapest_trx']:.3f} TRX) — {ratio:.2f}x inside one day.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/market-by-hour.html">
+<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="TRON energy price by hour: 7 days of the whole market">
 <meta property="og:description" content="Board-wide 1h quotes for 65,000 energy, {out['hours_used']} hours: cheapest 04:00–05:00 UTC, dearest 16:00–17:00 UTC. Median provider stays ~{med_lo:.0f}–{med_hi:.0f} SUN all day.">
 <meta property="og:type" content="article">

@@ -208,3 +208,21 @@ it refuses to write if fewer than 120 quote points are present. It is idempotent
 ("no change" when the window has not moved). Verified 2026-12-23 07:03Z: FAQ
 JSON-LD parses (5 questions), cheapest 04:00–06:00 1.060 TRX, dearest 3h block
 17:00–20:00 1.935 TRX, 152 quote points.
+
+### Sitemap discovery without the origin root — `tools/add_sitemap_link.py`, 2026-12-23
+
+The site is a GitHub Pages **project** site, so the only `robots.txt` we can publish
+sits at `/tronergy-energy-price/robots.txt` and is never read; `deuxego.github.io/robots.txt`
+is a 404 (see APPROVALS §L). Nothing linked to `sitemap.xml` from any page either.
+
+`tools/add_sitemap_link.py` adds
+`<link rel="sitemap" type="application/xml" href=".../sitemap.xml">` to the `<head>`
+of every page that has a canonical (12 of 13 — `widget.html` is an embeddable card
+with no canonical and is left alone). It also patches the template inside
+`update_compare.py`, `build_uptime_page.py` and `build_market_by_hour.py`, so the
+hourly rebuilds do not drop the line. Idempotent: a second run prints
+`0 updated, 17 already had it, 1 skipped (no canonical)` and exits 0. Re-run it after adding a new page.
+
+This is the discovery path Bing and Yandex document. Google ignores `rel=sitemap`;
+for Google the `Sitemap:` directive still needs the origin-root `robots.txt`
+(APPROVALS §L) or a Search Console submission (F6).

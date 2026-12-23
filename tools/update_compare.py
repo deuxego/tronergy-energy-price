@@ -475,6 +475,7 @@ TEMPLATE = r"""<!doctype html>
 <title>TRON Energy Price Comparison — 65,000 Energy for 1 Hour (Live Snapshot)</title>
 <meta name="description" content="Compare TRON energy rental prices for 65,000 energy (1 hour) across {{N}} active board providers. Snapshot {{SNAP}} plus the live Tronergy price. Cheapest at this hour {{DESC_MIN}} TRX; median {{MED}} TRX.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/compare.html">
+<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="TRON Energy Price Comparison — 65,000 Energy, 1 Hour">
 <meta property="og:description" content="{{N}} active providers compared at {{SNAP}}: cheapest {{DESC_MIN}} TRX, median {{MED}} TRX, Tronergy {{US}} TRX.">
 <meta property="og:type" content="article">
