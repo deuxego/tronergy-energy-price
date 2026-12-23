@@ -35,7 +35,7 @@ GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&en
 ```
 
 `rate` returns `priceTrx`, `sunPerEnergy`, `billedEnergy`, `quotedAt`.
-Prices are market-based and move hourly: over the 7 days to 2026-12-23 18:00 UTC the
+Prices are market-based and move hourly: over the 7 days to 2026-12-23 20:00 UTC the
 65,000-energy price ranged **1.03 – 2.1025 TRX**, with the low in the 05:00–06:00 UTC
 hour (7-day average 1.060 TRX) and the high at 17:00 UTC (7-day average 1.989 TRX).
 (153 hourly quotes, `basis=quote`; repeated “carried” points excluded.)
@@ -252,3 +252,32 @@ high at 16:00 UTC" and "dearest 17:00–19:00 UTC". Both are recomputed from
 generators) and rewritten in place; the script also adds a `What is here` row for
 any sitemap page missing from the table (added `market-by-hour.html`, `uptime.html`).
 Idempotent. Run after `update_cheapest_static.py`.
+
+### The same 19 Dec numbers were still in five other places — `tools/update_static_claims.py`
+
+`update_cheapest_static.py` and `update_readme_static.py` cover cheapest-time.html
+and the README, but the 168-hour window also froze inside hand-written sentences that
+no tool owned (all written 2026-12-19, so all four days behind by 23 Dec):
+
+| page | stale | now |
+|---|---|---|
+| `index.html` | "cheapest 04:00–05:00 UTC and dearest 17:00–19:00 UTC" | cheapest 04:00–06:00, dearest 16:00–19:00 |
+| `data.html` meta | "Cheapest 04:00–06:00 UTC (1.039 TRX), dearest 17:00 UTC (1.8539 TRX)" | 1.060 / 1.9893 |
+| `data.html` og | "dearest 17:00–19:00 UTC" | 16:00–19:00 |
+| `gasless-trc20-api.html` JSON-LD + body | "168 hours to 2026-12-19 14:00 UTC … 1.03 to 2.0427 … 7-day average 1.039 at 04:00–05:00 and 1.866 at 18:00–19:00" | to 2026-12-23 20:00 UTC, 1.03–2.1025, 1.060 at 05:00 and 1.989 at 17:00 |
+| `usdt-trc20-fees-at-volume.html` | "168 hours to 2026-12-19 10:00 UTC … 2.0427 (17:00–19:00)" | to 2026-12-23 20:00 UTC, 2.1025 (16:00–19:00) |
+| `llms.txt` | "dearest 17:00–19:00 UTC"; market-by-hour "29.80 SUN / 1.937 TRX" | 16:00–19:00; 29.90 / 1.944 |
+
+`tools/update_static_claims.py` recomputes every one of those from
+`price-history?hours=168&energy=65000` (`basis=quote` only) and rewrites them in
+place with anchored regexes, so a phrasing change shows up as `MISS` instead of
+silently skipping. The board-wide figures come from `data/market-by-hour.json` using
+the same first-of-the-extreme tie-break as the page (16:00–17:00, not 17:00–18:00 —
+the two hours are tied at 29.90 SUN). Idempotent: a second run prints
+`0 file(s) changed`. `--check` exits 1 if anything is stale, so it can run in the
+loop. Run after `build_market_by_hour.py` and `update_cheapest_static.py`.
+
+Left as dated snapshots on purpose: `mcp-server.html`, `python-sdk.html` and
+`node-sdk.html` each say "actual output while this page was built (2026-12-19T…)"
+and carry the 19 Dec averages; they are labelled records of a past run, not claims
+about today.
