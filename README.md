@@ -177,3 +177,19 @@ python3 -m http.server 8000
 
 Prices in the pages are fetched in the browser from the public API; the static
 numbers are snapshots with their timestamps printed next to them.
+
+### `cheapest-time.html`: the static 7-day snapshot is now generated — 2026-12-23
+
+The live table on that page was always current (browser JS), but the crawler-visible
+statics — the FAQ JSON-LD answers, the meta/OG descriptions, the intro paragraph,
+the "7-day average by UTC hour" table, the monthly savings table and the footer
+snapshot line — were hand-written on 2026-12-19 and had drifted 4 days behind the
+rolling window (they still said 1.039 / 1.866 TRX and 1.03–2.0427 while the live
+payload read 1.060 / 1.935 and 1.03–2.1025). `tools/update_cheapest_static.py`
+recomputes every one of those figures from
+`price-history?hours=168&energy=65000` using `basis=quote` only (same rule as the
+generators above), stamps the last quote hour, and rewrites the page in place;
+it refuses to write if fewer than 120 quote points are present. It is idempotent
+("no change" when the window has not moved). Verified 2026-12-23 07:03Z: FAQ
+JSON-LD parses (5 questions), cheapest 04:00–06:00 1.060 TRX, dearest 3h block
+17:00–20:00 1.935 TRX, 152 quote points.
