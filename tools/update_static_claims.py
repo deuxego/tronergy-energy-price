@@ -10,10 +10,10 @@ below is computed from the API response -- nothing is invented.
 
 Idempotent: a second run reports "0 claims changed".
 
-Run: SSL_CERT_FILE=/etc/ssl/cert.pem python3 tools/update_static_claims.py
+Run: python3 tools/update_static_claims.py
      ... --check   (report only, exit 1 if anything is stale)
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, ssl, sys, urllib.request
 
 _here = os.path.dirname(os.path.abspath(__file__))
 if os.path.isdir(os.path.join(_here, "..", "content", "site")):
@@ -26,7 +26,9 @@ UA = "Mozilla/5.0 (compatible; tronergy-growth-bot/1.0)"
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    ca = "/etc/ssl/cert.pem"
+    tls = ssl.create_default_context(cafile=ca if os.path.exists(ca) else None)
+    with urllib.request.urlopen(req, timeout=30, context=tls) as r:
         return json.loads(r.read().decode())
 
 

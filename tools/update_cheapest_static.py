@@ -7,7 +7,7 @@ savings table and footer snapshot were hand-written on 2026-12-19 and drifted as
 the 168h window rolled. The live JS table below them was current; the crawler-visible
 statics were 4 days old. This tool regenerates every static figure from the payload.
 
-Run: python3 tools/update_cheapest_static.py   (SSL_CERT_FILE=/etc/ssl/cert.pem)
+Run: python3 tools/update_cheapest_static.py
 Nothing is invented: every number is computed from the API response.
 """
 import json, os, re, ssl, sys, urllib.request
@@ -24,7 +24,9 @@ UA = "Mozilla/5.0 (compatible; tronergy-growth-bot/1.0)"
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    ca = "/etc/ssl/cert.pem"
+    tls = ssl.create_default_context(cafile=ca if os.path.exists(ca) else None)
+    with urllib.request.urlopen(req, timeout=30, context=tls) as r:
         return json.loads(r.read().decode())
 
 

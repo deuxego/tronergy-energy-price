@@ -84,7 +84,7 @@ def interval(values):
     return [values[int(len(values) * 0.025)], values[int(len(values) * 0.975)]]
 
 
-def summarize(rows, count, window):
+def summarize(rows, count, window, energy_price_sun=100):
     by_block = collections.defaultdict(list)
     for row in rows:
         by_block[row["block"]].append(row)
@@ -107,15 +107,18 @@ def summarize(rows, count, window):
     top, paid = sorted(payers.values(), reverse=True), sum(payers.values())
     sizes = [[r["total"] for r in rows if r["sel"] == TRANSFER and r["res"] == "SUCCESS" and (r["total"] > NEW_HOLDER_ENERGY) == new]
              for new in (False, True)]
+    holder, new_holder = (int(statistics.median(size)) for size in sizes)
     summary = {
         "source": "TRON public node, direct calls to the USDT contract", "licence": "CC BY 4.0, credit Tronergy (https://tronergy.io)",
         "from_utc": blocks[0]["time_utc"], "to_utc": blocks[-1]["time_utc"],
         "first_block": blocks[0]["block"], "last_block": blocks[-1]["block"],
         "blocks_read": count, "blocks_with_usdt_calls": len(blocks), "blocks_in_window": window,
         "totals": total,
-        "median_energy_to_holder": int(statistics.median(sizes[0])),
-        "median_energy_to_address_without_usdt": int(statistics.median(sizes[1])),
-        "share_of_energy_burned": sum(r["energy_fee"] for r in rows) / 100 / total["energy_used"],
+        "median_energy_to_holder": holder,
+        "median_energy_to_address_without_usdt": new_holder,
+        "successful_between_the_two_medians": sum(holder * 1.05 < r["total"] < new_holder * 0.95 for r in rows
+                                                  if r["sel"] == TRANSFER and r["res"] == "SUCCESS"),
+        "share_of_energy_burned": sum(r["energy_fee"] for r in rows) / energy_price_sun / total["energy_used"],
         "burned_all_share_95": interval(share),
         "window_burn_trx": total["trx_burned_for_energy"] * scale, "window_burn_trx_95": interval(burn),
         "top_10_payers_share": sum(top[:10]) / paid, "top_100_payers_share": sum(top[:100]) / paid,
@@ -154,6 +157,16 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def saved(folder, name, build):
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        value = build()
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(value, indent=2) + "\n")
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
 def command_sample(args):
     head = request(NODE + "/wallet/getnowblock", {})["block_header"]["raw_data"]["number"] - 20
     step = args.window // args.count
@@ -169,13 +182,10 @@ def command_sample(args):
 def command_summarize(args):
     with open(args.rows, encoding="utf-8") as handle:
         rows = json.load(handle)
-    summary, blocks, hours = summarize(rows, args.count, args.window)
     os.makedirs(args.out, exist_ok=True)
-    for name, build in (("tronergy-price.json", lambda: tronergy_price(summary)), ("network.json", network_prices)):
-        path = os.path.join(args.out, name)
-        if not os.path.exists(path):
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(json.dumps(build(), indent=2) + "\n")
+    energy_price = saved(args.out, "network.json", network_prices)["energy_price_sun"]
+    summary, blocks, hours = summarize(rows, args.count, args.window, energy_price)
+    saved(args.out, "tronergy-price.json", lambda: tronergy_price(summary))
     with open(os.path.join(args.out, "summary.json"), "w", encoding="utf-8") as handle:
         handle.write(json.dumps(summary, indent=2) + "\n")
     write_csv(os.path.join(args.out, "by-block.csv"), blocks)

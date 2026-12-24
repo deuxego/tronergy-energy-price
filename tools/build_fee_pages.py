@@ -140,8 +140,11 @@ def study(month):
     hourly = "".join(f'<tr><td>{h["hour_utc"]}</td><td class="num">{h["successful"]:,.0f}</td><td class="num">{rate(h)}</td>'
                      f'<td class="num">{pct(h["to_address_without_usdt"] / h["successful"])}</td><td class="num">{h["trx_burned_for_energy"]:,.0f}</td></tr>'
                      for h in month["hours"])
+    lead = "Most USDT transfers on TRON burn no TRX for energy. " if t["burned_none"] / good > 0.5 else ""
+    between = s["successful_between_the_two_medians"]
+    gap = f", and {between:,} successful transfers were in between" if between else ", with nothing in between"
     body = f"""<h1>Who pays TRON's USDT fee? One week, {t['calls']:,} calls</h1>
-<p>Most USDT transfers on TRON burn no TRX for energy. We read {s['blocks_read']:,} blocks from {period} and counted every direct call to the USDT contract.</p>
+<p>{lead}We read {s['blocks_read']:,} blocks from {period} and counted every direct call to the USDT contract.</p>
 <div class="facts">
 <div class="fact"><b>{pct(t['burned_none'] / good)}</b><span>of successful transfers burned no TRX for energy</span></div>
 <div class="fact"><b>{pct(t['burned_all'] / good)}</b><span>burned TRX for all of their energy</span></div>
@@ -151,7 +154,7 @@ def study(month):
 <li>The {pct(t['burned_none'] / good)} used staked, delegated or rented energy. This counts transfers. Counted by energy, {pct(1 - s['share_of_energy_burned'])} was not paid with burned TRX.</li>
 <li>{pct(t['to_address_without_usdt'] / good)} of successful transfers went to an address with no USDT. They need about twice the energy: {s['median_energy_to_address_without_usdt']:,} instead of {s['median_energy_to_holder']:,}.</li>
 <li>{pct(t['out_of_energy'] / t['transfers'], 2)} of all transfers we read failed with OUT_OF_ENERGY.</li>
-<li>The burn is spread widely. In our sample, the 100 accounts that burned the most made up {pct(s['top_100_payers_share'])} of it.</li>
+<li>In our sample, the 100 accounts that burned the most made up {pct(s['top_100_payers_share'])} of it.</li>
 </ul>
 
 <h2>How successful transfers paid for energy</h2>
@@ -166,7 +169,7 @@ def study(month):
 <h2>Method</h2>
 <p>We took one random block from every {s['blocks_in_window'] // s['blocks_read']}, between blocks {s['first_block']:,} and {s['last_block']:,}, and read all receipts. We counted transactions that call the USDT contract directly. {t['transfers']:,} of the {t['calls']:,} calls were transfers, and {good:,} of those succeeded.</p>
 <p>The weekly burn is an estimate from the sample. Its 95% range is {million(low)} to {million(high)} million TRX. The 95% range for transfers that burned TRX for all of their energy is {pct(s['burned_all_share_95'][0])} to {pct(s['burned_all_share_95'][1])}.</p>
-<p>A transfer counts as sent to an address without USDT when it used more than 100,000 energy. In this sample, successful transfers used either about {round(s['median_energy_to_holder'], -3) // 1000},000 or about {round(s['median_energy_to_address_without_usdt'], -3) // 1000},000 energy, with nothing in between.</p>
+<p>A transfer counts as sent to an address without USDT when it used more than 100,000 energy. In this sample, the two typical amounts were about {round(s['median_energy_to_holder'], -3) // 1000},000 and about {round(s['median_energy_to_address_without_usdt'], -3) // 1000},000 energy{gap}.</p>
 
 <h2>Limits</h2>
 <ul>

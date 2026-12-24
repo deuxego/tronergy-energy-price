@@ -29,6 +29,16 @@ class Totals(unittest.TestCase):
         self.assertAlmostEqual(half["window_burn_trx"], 32.1425)
         self.assertEqual(len(blocks), 2)
 
+    def test_share_by_energy_uses_the_network_price_of_the_month(self):
+        rows = [call(fee=64285 * 210, block=1), call(own=130285, total=130285, block=2)]
+        summary, _, _ = fee_study.summarize(rows, 2, 200, 210)
+        self.assertAlmostEqual(summary["share_of_energy_burned"], 64285 / (64285 + 130285))
+
+    def test_transfers_between_the_two_typical_amounts_are_counted(self):
+        rows = [call(fee=6428500)] * 3 + [call(total=130285)] * 3
+        self.assertEqual(fee_study.summarize(rows, 1, 100)[0]["successful_between_the_two_medians"], 0)
+        self.assertEqual(fee_study.summarize(rows + [call(total=90000)], 1, 100)[0]["successful_between_the_two_medians"], 1)
+
     def test_more_blocks_than_were_read_is_an_error(self):
         with self.assertRaises(ValueError):
             fee_study.summarize([call(block=1), call(block=2)], 1, 100)

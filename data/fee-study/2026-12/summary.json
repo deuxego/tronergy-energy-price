@@ -23,6 +23,7 @@
   },
   "median_energy_to_holder": 64285,
   "median_energy_to_address_without_usdt": 130285,
+  "successful_between_the_two_medians": 0,
   "share_of_energy_burned": 0.08783258296881738,
   "burned_all_share_95": [
     0.07572138864557273,

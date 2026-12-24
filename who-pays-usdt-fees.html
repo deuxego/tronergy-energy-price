@@ -56,7 +56,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <li>The 91.1% used staked, delegated or rented energy. This counts transfers. Counted by energy, 91.2% was not paid with burned TRX.</li>
 <li>21.4% of successful transfers went to an address with no USDT. They need about twice the energy: 130,285 instead of 64,285.</li>
 <li>0.58% of all transfers we read failed with OUT_OF_ENERGY.</li>
-<li>The burn is spread widely. In our sample, the 100 accounts that burned the most made up 17.5% of it.</li>
+<li>In our sample, the 100 accounts that burned the most made up 17.5% of it.</li>
 </ul>
 
 <h2>How successful transfers paid for energy</h2>
@@ -71,7 +71,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h2>Method</h2>
 <p>We took one random block from every 96, between blocks 88,931,699 and 89,133,173, and read all receipts. We counted transactions that call the USDT contract directly. 158,520 of the 159,210 calls were transfers, and 157,471 of those succeeded.</p>
 <p>The weekly burn is an estimate from the sample. Its 95% range is 10.1 to 10.8 million TRX. The 95% range for transfers that burned TRX for all of their energy is 7.6% to 8.0%.</p>
-<p>A transfer counts as sent to an address without USDT when it used more than 100,000 energy. In this sample, successful transfers used either about 64,000 or about 130,000 energy, with nothing in between.</p>
+<p>A transfer counts as sent to an address without USDT when it used more than 100,000 energy. In this sample, the two typical amounts were about 64,000 and about 130,000 energy, with nothing in between.</p>
 
 <h2>Limits</h2>
 <ul>

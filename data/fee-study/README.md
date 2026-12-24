@@ -25,6 +25,8 @@ python3 tools/fee_study.py summarize local/rows.json data/fee-study/2027-01
 python3 tools/build_fee_pages.py
 ```
 
+Then read `who-pays-usdt-fees.html` once and check that every sentence still fits the new numbers.
+
 `local/rows.json` holds wallet addresses. Git ignores that folder. Do not publish the file.
 
 Method and limits: https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html

@@ -146,7 +146,7 @@ async function toolEstimateCost(args) {
     savedPct: Math.round((1 - rent / burn) * 1000) / 10,
     perTransferSun: Math.round((rent * 1e6 / energy) * 100) / 100,
     chunks: chunks.length > 1 ? chunks : undefined,
-    note: "rent = Tronergy public rate for the total energy (quoted in one request up to 6,500,000 energy; note the per-energy price steps up at 1,000,000 energy); burn = TRON network cost at 100 SUN/energy. Excludes bandwidth and activation fees.",
+    note: "rent = Tronergy public rate for the total energy (up to 6,500,000 energy per request); burn = TRON network cost at 100 SUN/energy. Excludes bandwidth and activation fees.",
     source: "Tronergy public rate API (no key)",
   };
 }
