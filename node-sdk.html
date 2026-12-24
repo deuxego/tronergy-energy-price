@@ -12,7 +12,7 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is there an official Tronergy Node.js SDK?","acceptedAnswer":{"@type":"Answer","text":"Tronergy publishes a single-file ESM client, tronergy.mjs, with a matching tronergy.d.ts for TypeScript. It needs only Node 18 or newer (native fetch) and has no dependencies. It wraps the public price endpoints (no key) and the keyed relay endpoints: estimate, execute, operations, batches, balance and the status stream. You can vendor it into your project as one file."}},
+{"@type":"Question","name":"Is there an official Tronergy Node.js SDK?","acceptedAnswer":{"@type":"Answer","text":"Tronergy publishes a single-file ESM client, tronergy.mjs, with a matching tronergy.d.mts for TypeScript. It needs only Node 18 or newer (native fetch) and has no dependencies. It wraps the public price endpoints (no key) and the keyed relay endpoints: estimate, execute, operations, batches, balance and the status stream. You can vendor it into your project as one file."}},
 {"@type":"Question","name":"Do I need an API key to read the TRON energy price from Node.js?","acceptedAnswer":{"@type":"Answer","text":"No. price(), priceHistory() and cheapestHours() call the public /api/relayer_tron/public/rate and /price-history endpoints, which need no key. Relay calls such as delegateEnergy() and sponsoredBroadcast() require an API key passed to new Tronergy('omk_...'); keys are created on tronergy.io."}},
 {"@type":"Question","name":"Which environment does the Node.js client use?","acceptedAnswer":{"@type":"Answer","text":"Live, which is the only environment. Requests run on TRON mainnet and relays are paid from your prepaid TRX balance, so start with a small amount."}},
 {"@type":"Question","name":"Can the Node.js SDK relay a USDT transfer without TRX in the sender's wallet?","acceptedAnswer":{"@type":"Answer","text":"Yes. sponsoredBroadcast(signedTx) submits a transaction the user already signed; Tronergy supplies the energy and bandwidth and broadcasts it, so the sending wallet needs no TRX. The client generates the idempotencyKey for you, retries only safe requests, and can poll with wait() or async-iterate stream() until the operation reaches a final status."}}
@@ -37,6 +37,7 @@ pre code{background:none;padding:0;color:inherit}
 a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
 footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:560px){.price{grid-template-columns:1fr}h1{font-size:28px}}
+pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px){table{display:block;overflow-x:auto}}table+p{margin-top:12px}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h1>Tronergy Node.js SDK</h1>
 <p class="muted" id="stamp">Loading live quote…</p>
 
-<p>A client for the <a href="https://docs.tronergy.io">Tronergy API</a> in <strong>one ES module</strong> — Node 18+, native <code>fetch</code>, no dependencies, no build step, with TypeScript declarations (<code>tronergy.d.ts</code>) next to it. It covers both halves of the product: the public price API (no key) and the keyed relay API — rent energy to any address, or relay a user-signed USDT-TRC20 transaction so the sender needs zero TRX.</p>
+<p>A client for the <a href="https://docs.tronergy.io">Tronergy API</a> in <strong>one ES module</strong> — Node 18+, native <code>fetch</code>, no dependencies, no build step, with TypeScript declarations (<code>tronergy.d.mts</code>) next to it. It covers both halves of the product: the public price API (no key) and the keyed relay API — rent energy to any address, or relay a user-signed USDT-TRC20 transaction so the sender needs zero TRX.</p>
 
 <div class="price">
   <div class="pc"><div class="l">65,000 energy (USDT transfer)</div><div class="v" id="p65">—</div><div class="s" id="s65"></div></div>
@@ -53,7 +54,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 <h2>Get it</h2>
 <pre><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.mjs
-curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.d.ts   # TypeScript, optional
+curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.d.mts   # TypeScript, optional
 # or vendor both under your project: vendor/tronergy.mjs — one file, no package.json change</code></pre>
 <p class="muted">Source and tests: <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk">github.com/deuxego/tronergy-energy-price/sdk</a>. Not on npm yet — ask and it ships.</p>
 
@@ -122,7 +123,7 @@ for await (const event of tg.stream(op.operationId)) {   // SSE, one object per 
 <p class="muted">Environment is always <code>live</code> (TRON mainnet), which is the default. Relays move real funds, so start with a small amount. Keys look like <code>omk_1a2b3c4d.&lt;secret&gt;</code> — keep them server-side. The Python client is the API mirror: <a href="python-sdk.html">Tronergy Python SDK →</a></p>
 
 <h2>How it was tested</h2>
-<p class="muted"><code>node --test sdk/tests/test_client.mjs</code> — 14 tests, all passing on Node 26. Price methods were run against the live API (output above). Keyed methods were exercised end-to-end against a local mock server that mirrors the documented request and response shapes, checking method, path, <code>x-api-key</code>, <code>content-type</code> and body fields (<code>idempotencyKey</code>, <code>quoteId</code>, <code>environment</code>, <code>batchIdempotencyKey</code>), idempotency replay (200), the 429 retry, error mapping (<code>SIMULATION_REVERTED</code> → 422), polling to a final status and SSE parsing. <code>tsc --strict --noEmit</code> passes against <code>tronergy.d.ts</code>. The live relay endpoints were not called, since that needs an account key.</p>
+<p class="muted"><code>node --test sdk/tests/test_client.mjs</code> — 14 tests, all passing on Node 26. Price methods were run against the live API (output above). Keyed methods were exercised end-to-end against a local mock server that mirrors the documented request and response shapes, checking method, path, <code>x-api-key</code>, <code>content-type</code> and body fields (<code>idempotencyKey</code>, <code>quoteId</code>, <code>environment</code>, <code>batchIdempotencyKey</code>), idempotency replay (200), the 429 retry, error mapping (<code>SIMULATION_REVERTED</code> → 422), polling to a final status and SSE parsing. <code>tsc --strict --noEmit</code> passes against <code>tronergy.d.mts</code>. The live relay endpoints were not called, since that needs an account key.</p>
 
 <h2>Related</h2>
 <p><a href="price-api.html">The price API this client wraps (free, no key) →</a><br>

@@ -65,7 +65,7 @@ The live relay endpoints need an account key and are not called by the tests.
 # Tronergy Node.js SDK (tronergy.mjs)
 
 Single-file ESM client for the same API — Node 18+ (native `fetch`), no dependencies, no build step.
-TypeScript declarations ship next to it in `tronergy.d.ts`.
+TypeScript declarations ship next to it in `tronergy.d.mts`; keep both files in the same folder.
 
     curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.mjs
 
