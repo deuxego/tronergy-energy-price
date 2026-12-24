@@ -48,7 +48,7 @@ def values():
     d3 = max(((sum(hrs[(k + i) % 24] for i in range(3)) / 3, k) for k in hrs))
     last = max(p["time"] for p in pts)
     # the 72-hour sentence on index.html is a DIFFERENT window from the 168h
-    # claims above: the 1.03 TRX floor drops out of a 72h window before it drops
+    # claims above: the 1.03 TRX low drops out of a 72h window before it drops
     # out of 168h, so it has to be recomputed from the 72h slice on its own.
     h72 = fetch(HIST.replace("hours=168", "hours=72"))
     p72 = [p for p in h72["points"] if (p.get("basis") or "quote") == "quote"]
