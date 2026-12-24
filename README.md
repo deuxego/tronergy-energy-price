@@ -3,7 +3,7 @@
 Check what a USDT TRC-20 transfer costs on TRON right now. No API key.
 
 - **[Read the live price](https://deuxego.github.io/tronergy-energy-price/)**
-- **[Install an SDK](sdk/README.md)** for Python or Node.js
+- **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n. A [one-file SDK](sdk/README.md) without dependencies is here too
 - **[Send USDT without TRX](https://docs.tronergy.io/docs/guides/send-usdt)**
 
 This repository contains the average, minimum and maximum price for each UTC hour over the last 7 days, as CSV and JSON: [`data/tron-energy-price-hourly.csv`](data/tron-energy-price-hourly.csv) and [`data/tron-energy-price-hourly.json`](data/tron-energy-price-hourly.json). It is published by Tronergy, which sells TRON energy, and shows Tronergy's own prices.
