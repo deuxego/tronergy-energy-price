@@ -39,6 +39,7 @@ Add it to your client, e.g. Claude Desktop `claude_desktop_config.json`:
 
 - Read-only. Ordering endpoints (`delegate_energy`, `sponsored_broadcast`) require an `x-api-key`
   and are intentionally not exposed here.
+- Wrong input is refused with a clear message, never replaced by a default. `energy` is a whole number from 32,000 to 6,500,000.
 - The public `/rate` endpoint quotes up to 6,500,000 energy per request. `estimate_transfer_cost` asks for
   larger totals in parts.
 - Docs page: https://deuxego.github.io/tronergy-energy-price/mcp-server.html

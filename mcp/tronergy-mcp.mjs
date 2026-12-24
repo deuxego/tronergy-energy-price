@@ -7,7 +7,7 @@
 const API = "https://apiv2.tronergy.io/api/relayer_tron/public";
 const BURN_SUN_PER_ENERGY = 100; // TRON burns 100 SUN per energy unit
 const ENERGY_EXISTING = 65000;   // USDT-TRC20 transfer to an address that already holds USDT
-const ENERGY_NEW = 131000;       // USDT-TRC20 transfer to an address that has never held USDT
+const ENERGY_NEW = 131000;       // USDT-TRC20 transfer to an address that holds no USDT
 const PROTOCOL_VERSION = "2024-11-05";
 
 async function getJson(url) {
@@ -18,10 +18,25 @@ async function getJson(url) {
   return body;
 }
 
-function pickEnergy(v) {
-  const n = Number(v);
-  if (!Number.isFinite(n) || n <= 0) return ENERGY_EXISTING;
-  return Math.round(n);
+const MIN_ENERGY = 32000; // the smallest order; the API bills less than this as 32,000
+const MAX_ENERGY = 6500000; // the most the public rate endpoint quotes at once
+const MAX_TRANSFERS = 10000;
+
+// Refuses a wrong value instead of guessing, so that nobody gets a price for something they did not ask for.
+function wholeNumber(args, name, fallback, min, max) {
+  const value = args?.[name];
+  if (value === undefined) return fallback;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be a whole number from ${min} to ${max}`);
+  }
+  return value;
+}
+
+function refuseUnknown(args, tool) {
+  if (args === null || typeof args !== "object" || Array.isArray(args)) throw new Error("arguments must be an object");
+  const known = Object.keys(tool.inputSchema.properties);
+  const unknown = Object.keys(args).filter((key) => !known.includes(key));
+  if (unknown.length) throw new Error(`unknown argument: ${unknown.join(", ")}. Allowed: ${known.join(", ")}`);
 }
 
 function burnTrx(energy) {
@@ -33,12 +48,11 @@ async function rate(energy) {
 }
 
 async function history(hours, energy) {
-  const h = Math.min(168, Math.max(1, Math.round(Number(hours) || 24)));
-  return getJson(`${API}/price-history?hours=${h}&energy=${energy}`);
+  return getJson(`${API}/price-history?hours=${hours}&energy=${energy}`);
 }
 
 async function toolGetPrice(args) {
-  const energy = pickEnergy(args?.energy);
+  const energy = wholeNumber(args, "energy", ENERGY_EXISTING, MIN_ENERGY, MAX_ENERGY);
   const r = await rate(energy);
   const burn = burnTrx(energy);
   const price = Number(r.priceTrx);
@@ -55,8 +69,8 @@ async function toolGetPrice(args) {
 }
 
 async function toolPriceHistory(args) {
-  const energy = pickEnergy(args?.energy);
-  const hours = Math.min(168, Math.max(1, Math.round(Number(args?.hours) || 24)));
+  const energy = wholeNumber(args, "energy", ENERGY_EXISTING, MIN_ENERGY, MAX_ENERGY);
+  const hours = wholeNumber(args, "hours", 24, 1, 168);
   const h = await history(hours, energy);
   // basis=quote only: a `carried` point repeats the previous quote and is not an
   // observation for that hour, so including it skews averages toward the old price.
@@ -83,8 +97,8 @@ async function toolPriceHistory(args) {
 }
 
 async function toolCheapestHours(args) {
-  const energy = pickEnergy(args?.energy);
-  const hours = Math.min(168, Math.max(24, Math.round(Number(args?.hours) || 168)));
+  const energy = wholeNumber(args, "energy", ENERGY_EXISTING, MIN_ENERGY, MAX_ENERGY);
+  const hours = wholeNumber(args, "hours", 168, 24, 168);
   const h = await history(hours, energy);
   const byHour = new Map();
   for (const p of h.points || []) {
@@ -122,16 +136,18 @@ async function toolCheapestHours(args) {
 }
 
 async function toolEstimateCost(args) {
-  const transfers = Math.max(1, Math.round(Number(args?.transfers) || 1));
-  const newAddresses = Math.max(0, Math.min(transfers, Math.round(Number(args?.newAddresses) || 0)));
+  const transfers = wholeNumber(args, "transfers", 1, 1, MAX_TRANSFERS);
+  const newAddresses = wholeNumber(args, "newAddresses", 0, 0, transfers);
   const existing = transfers - newAddresses;
   const energy = existing * ENERGY_EXISTING + newAddresses * ENERGY_NEW;
-  // The public rate endpoint quotes up to 6,500,000 energy; larger totals are priced in chunks.
-  const MAX_CHUNK = 6500000;
+  // The public rate endpoint quotes up to 6,500,000 energy; larger totals are priced in parts.
   let rent = 0;
   const chunks = [];
-  for (let left = energy; left > 0; left -= MAX_CHUNK) {
-    const e = Math.min(left, MAX_CHUNK);
+  // Equal parts, so that no small rest is left that the endpoint refuses or bills as a minimum order.
+  const parts = Math.ceil(energy / (MAX_ENERGY - 100000));
+  const part = Math.floor(energy / parts / 1000) * 1000;
+  for (let index = 0; index < parts; index++) {
+    const e = index === parts - 1 ? energy - part * (parts - 1) : part;
     const r = await rate(e);
     rent += Number(r.priceTrx);
     chunks.push({ energy: e, priceTrx: Number(r.priceTrx), sunPerEnergy: r.sunPerEnergy });
@@ -158,8 +174,9 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        energy: { type: "number", description: "Energy units. 65000 for a USDT transfer to an existing holder, 131000 for a new holder." },
+        energy: { type: "integer", minimum: MIN_ENERGY, maximum: MAX_ENERGY, description: "Energy units. 65000 for a USDT transfer to an existing holder, 131000 for a new holder." },
       },
+      additionalProperties: false,
     },
   },
   {
@@ -168,9 +185,10 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        hours: { type: "number", description: "How many hourly points to summarise (1-168, default 24)." },
-        energy: { type: "number", description: "Energy units (default 65000)." },
+        hours: { type: "integer", minimum: 1, maximum: 168, description: "How many hourly points to summarise (1-168, default 24)." },
+        energy: { type: "integer", minimum: MIN_ENERGY, maximum: MAX_ENERGY, description: "Energy units (default 65000)." },
       },
+      additionalProperties: false,
     },
   },
   {
@@ -179,9 +197,10 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        hours: { type: "number", description: "History window in hours (24-168, default 168)." },
-        energy: { type: "number", description: "Energy units (default 65000)." },
+        hours: { type: "integer", minimum: 24, maximum: 168, description: "History window in hours (24-168, default 168)." },
+        energy: { type: "integer", minimum: MIN_ENERGY, maximum: MAX_ENERGY, description: "Energy units (default 65000)." },
       },
+      additionalProperties: false,
     },
   },
   {
@@ -190,9 +209,10 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        transfers: { type: "number", description: "Number of USDT-TRC20 transfers." },
-        newAddresses: { type: "number", description: "How many of those go to addresses that never held USDT (131,000 energy each instead of 65,000)." },
+        transfers: { type: "integer", minimum: 1, maximum: MAX_TRANSFERS, description: "Number of USDT-TRC20 transfers (default 1)." },
+        newAddresses: { type: "integer", minimum: 0, maximum: MAX_TRANSFERS, description: "How many of those go to addresses that hold no USDT (131,000 energy each instead of 65,000)." },
       },
+      additionalProperties: false,
     },
   },
 ];
@@ -218,7 +238,7 @@ async function handle(msg) {
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: "tronergy-price", version: "1.0.0" },
+          serverInfo: { name: "tronergy-price", version: "1.2.0" },
         },
       });
       return;
@@ -233,7 +253,9 @@ async function handle(msg) {
         return;
       }
       try {
-        const out = await fn(params?.arguments || {});
+        const args = params?.arguments ?? {};
+        refuseUnknown(args, TOOLS.find((tool) => tool.name === name));
+        const out = await fn(args);
         send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }], isError: false } });
       } catch (e) {
         send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: `Error: ${e.message}` }], isError: true } });
