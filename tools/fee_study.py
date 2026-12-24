@@ -21,8 +21,8 @@ TRANSFER = "a9059cbb"
 NEW_HOLDER_ENERGY = 100_000
 PRICE_HISTORY = "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
 COUNT_FIELDS = ["calls", "transfers", "successful", "out_of_energy", "other_failed", "to_address_without_usdt",
-                "burned_all", "burned_part", "burned_none"]
-FIELDS = COUNT_FIELDS + ["energy_used", "trx_burned_for_energy"]
+                "burned_all", "burned_part", "burned_none", "paid_bandwidth", "paid_bandwidth_only"]
+FIELDS = COUNT_FIELDS + ["energy_used", "trx_burned_for_energy", "trx_burned_for_bandwidth"]
 CA = "/etc/ssl/cert.pem"
 TLS = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
 
@@ -55,7 +55,8 @@ def read_block(number):
             raise ValueError(f"block {number}: receipt missing for {tx['txID']}")
         receipt = receipts[tx["txID"]].get("receipt", {})
         rows.append({"owner": value["owner_address"], "sel": value.get("data", "")[:8],
-                     "energy_fee": receipt.get("energy_fee", 0), "own": receipt.get("energy_usage", 0),
+                     "energy_fee": receipt.get("energy_fee", 0), "net_fee": receipt.get("net_fee", 0),
+                     "fee": receipts[tx["txID"]].get("fee"), "own": receipt.get("energy_usage", 0),
                      "total": receipt.get("energy_usage_total", 0), "res": receipt.get("result"),
                      "txid": tx["txID"], "block": number, "ts": block["block_header"]["raw_data"]["timestamp"]})
     return rows
@@ -72,8 +73,11 @@ def totals(rows):
         "burned_all": sum(r["own"] == 0 for r in burned),
         "burned_part": sum(r["own"] > 0 for r in burned),
         "burned_none": len(good) - len(burned),
+        "paid_bandwidth": sum(r["net_fee"] > 0 for r in good),
+        "paid_bandwidth_only": sum(r["net_fee"] > 0 and not r["energy_fee"] for r in good),
         "energy_used": sum(r["total"] for r in rows),
         "trx_burned_for_energy": round(sum(r["energy_fee"] for r in rows) / 1e6, 6),
+        "trx_burned_for_bandwidth": round(sum(r["net_fee"] for r in rows) / 1e6, 6),
     }
     out["other_failed"] = out["transfers"] - out["successful"] - out["out_of_energy"]
     return out
@@ -126,6 +130,12 @@ def summarize(rows, count, window, energy_price_sun=100):
     hours = collections.defaultdict(list)
     for row in rows:
         hours[int(iso(row["ts"])[11:13])].append(row)
+    days = collections.defaultdict(list)
+    for row in rows:
+        days[iso(row["ts"])[:10]].append(row)
+    full_days = [totals(days[d]) for d in sorted(days)[1:-1]]
+    shares = [d["paid_bandwidth"] / d["successful"] for d in full_days if d["successful"]]
+    summary["paid_bandwidth_share_by_full_day"] = [min(shares), max(shares)] if shares else None
     return summary, blocks, [{"hour_utc": f"{h:02d}:00", **totals(hours[h])} for h in sorted(hours)]
 
 

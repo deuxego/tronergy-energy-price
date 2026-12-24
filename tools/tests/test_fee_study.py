@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fee_study  # noqa: E402
 
 
-def call(owner="41aa", own=0, fee=0, total=64285, result="SUCCESS", sel="a9059cbb", block=1, ts=1797470046000):
-    return {"owner": owner, "sel": sel, "energy_fee": fee, "own": own, "total": total, "res": result,
+def call(owner="41aa", own=0, fee=0, total=64285, result="SUCCESS", sel="a9059cbb", block=1, ts=1797470046000, net=0):
+    return {"owner": owner, "sel": sel, "energy_fee": fee, "net_fee": net, "own": own, "total": total, "res": result,
             "txid": "x", "block": block, "ts": ts}
 
 
@@ -20,6 +20,28 @@ class Totals(unittest.TestCase):
         self.assertEqual((t["burned_none"], t["burned_part"], t["burned_all"]), (1, 1, 2))
         self.assertEqual((t["out_of_energy"], t["other_failed"], t["to_address_without_usdt"]), (1, 1, 1))
         self.assertAlmostEqual(t["trx_burned_for_energy"], 6.4285 + 0.4285 + 13.0285 + 0.0003 + 1)
+
+    def test_bandwidth_is_counted_apart_from_energy(self):
+        rows = [call(own=64285, net=345000), call(own=64285), call(fee=6428500, net=345000), call(fee=6428500),
+                call(own=9, net=345000, result="REVERT")]
+        t = fee_study.totals(rows)
+        self.assertEqual((t["burned_none"], t["paid_bandwidth"], t["paid_bandwidth_only"]), (2, 2, 1))
+        self.assertAlmostEqual(t["trx_burned_for_bandwidth"], 1.035)
+        self.assertAlmostEqual(t["trx_burned_for_energy"], 12.857)
+
+    def test_block_reader_keeps_both_fees_and_an_unknown_total(self):
+        value = {"contract_address": fee_study.USDT, "owner_address": "41aa", "data": "a9059cbb"}
+        block = {"block_header": {"raw_data": {"timestamp": 1}}, "transactions": [
+            {"txID": i, "raw_data": {"contract": [{"type": "TriggerSmartContract", "parameter": {"value": value}}]}} for i in "ab"]}
+        receipts = [{"id": "a", "fee": 1_000_000, "receipt": {"result": "SUCCESS"}}, {"id": "b", "receipt": {"net_fee": 345000, "result": "SUCCESS"}}]
+        original = fee_study.request
+        fee_study.request = lambda url, body=None: block if url.endswith("getblockbynum") else receipts
+        try:
+            first, second = fee_study.read_block(1)
+        finally:
+            fee_study.request = original
+        self.assertEqual((first["fee"], first["net_fee"], first["energy_fee"]), (1_000_000, 0, 0))
+        self.assertEqual((second["fee"], second["net_fee"]), (None, 345000))
 
     def test_empty_blocks_lower_the_weekly_estimate(self):
         rows = [call(fee=6428500, block=1), call(own=130285, total=130285, block=2)]

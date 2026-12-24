@@ -128,6 +128,21 @@ def chart(hours):
             f'<div class="plot">{grid}<div class="bars">{bars}</div></div><div class="ticks" aria-hidden="true">{ticks}</div></figure>')
 
 
+def bandwidth(s):
+    t, days = s["totals"], s["paid_bandwidth_share_by_full_day"]
+    good, paid, only = t["successful"], t["paid_bandwidth"], t["paid_bandwidth_only"]
+    energy, net = t["trx_burned_for_energy"], t["trx_burned_for_bandwidth"]
+    neither, both = t["burned_none"] - only, paid - only
+    table = "".join(f'<tr><td>{name}</td><td class="num">{count:,}</td><td class="num">{pct(count / good, 2)}</td></tr>' for name, count in (
+        ("Nothing for energy or bandwidth", neither), ("Bandwidth only", only),
+        ("Energy only", good - paid - neither), ("Energy and bandwidth", both)))
+    return f"""<h2 id="bandwidth">How often a transfer pays for bandwidth</h2>
+<p>{pct(paid / good)} of successful transfers burned TRX for bandwidth. Among transfers that burned nothing for energy, it was {pct(only / t['burned_none'])}. So a wallet can have enough energy and still pay a fee.</p>
+<div class="scroll"><table><thead><tr><th>TRX burned for</th><th class="num">Transfers</th><th class="num">Share</th></tr></thead><tbody>{table}</tbody></table></div>
+<p style="margin-top:14px">Bandwidth is charged often, but it is the smaller cost. All direct USDT calls in the sample burned {energy:,.0f} TRX for energy and {net:,.0f} TRX for bandwidth. Energy was {pct(energy / (energy + net))} of the two together.</p>
+<p>On the full UTC days in the sample, the share that paid for bandwidth was between {pct(days[0])} and {pct(days[1])}.</p>"""
+
+
 def study(month):
     s, folder = month["summary"], f"data/fee-study/{month['id']}/"
     t = s["totals"]
@@ -161,6 +176,8 @@ def study(month):
 <h2>How successful transfers paid for energy</h2>
 <div class="scroll"><table><thead><tr><th>Result</th><th class="num">Transfers</th><th class="num">Share</th></tr></thead><tbody>{rows}</tbody></table></div>
 
+{bandwidth(s)}
+
 <h2>By hour of the day</h2>
 <p>The share that burned TRX for all of its energy was lowest at {low_hour['hour_utc']} UTC ({rate(low_hour)}) and highest at {high_hour['hour_utc']} UTC ({rate(high_hour)}).</p>
 {chart(month['hours'])}
@@ -175,7 +192,8 @@ def study(month):
 <h2>Limits</h2>
 <ul>
 <li>Calls made through other contracts, such as exchanges and wallets with their own contract, are not included.</li>
-<li>TRX burned for bandwidth is not included in the burn total.</li>
+<li>The weekly burn estimate is for energy only. The bandwidth numbers are totals of the sample.</li>
+<li>Extra fees for a memo or for several signatures are not counted.</li>
 <li>The chain does not show whether delegated energy was rented or free.</li>
 <li>One person can own many addresses, so an account is not a person or a company.</li>
 <li>This is one week. Other weeks can differ.</li>
@@ -193,7 +211,7 @@ python3 tools/fee_study.py check {folder}by-block.csv --blocks 20</code></pre>
          f"{pct(t['burned_none'] / good)} of USDT transfers on TRON burned no TRX for energy, {period}. Method, limits and CSV files.",
          {"name": "Who pays the TRON fee for USDT transfers", "temporalCoverage": f"{s['from_utc']}/{s['to_utc']}",
           "description": f"Totals from {s['blocks_read']:,} sampled TRON blocks: how direct USDT transfers paid for energy, by hour, by result and by block.",
-          "variableMeasured": ["share of transfers that burned TRX for energy", "TRX burned for energy", "energy per transfer"],
+          "variableMeasured": ["share of transfers that burned TRX for energy", "TRX burned for energy", "share of transfers that paid for bandwidth", "energy per transfer"],
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + folder + f} for f in files]}, body)
 
 

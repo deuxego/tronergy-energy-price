@@ -17,8 +17,11 @@
     "burned_all": 12222,
     "burned_part": 1817,
     "burned_none": 143432,
+    "paid_bandwidth": 59358,
+    "paid_bandwidth_only": 52665,
     "energy_used": 12410352527,
     "trx_burned_for_energy": 109003.3318,
+    "trx_burned_for_bandwidth": 20712.795,
     "other_failed": 130
   },
   "median_energy_to_holder": 64285,
@@ -35,5 +38,9 @@
     10800824.3808
   ],
   "top_10_payers_share": 0.10787960428196747,
-  "top_100_payers_share": 0.17500758816254824
+  "top_100_payers_share": 0.17500758816254824,
+  "paid_bandwidth_share_by_full_day": [
+    0.3514459195224864,
+    0.4152218152218152
+  ]
 }
