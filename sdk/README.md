@@ -13,7 +13,7 @@ print(tg.price()["priceTrx"])        # live price for 65,000 energy
 print(tg.cheapest_hours()["cheapest_window"])   # e.g. 04:00-06:00 UTC
 
 tg = Tronergy("omk_1a2b3c4d.<secret>")          # key: relays
-op = tg.delegate_energy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000, environment="live")
+op = tg.delegate_energy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000)
 print(tg.wait(op["operationId"])["status"])
 ```
 
@@ -39,8 +39,9 @@ print(tg.wait(op["operationId"])["status"])
 
 ## Behaviour worth knowing
 
-- `environment` is always `live` (TRON mainnet), which is the default. Relays move real funds and are
-  paid from your prepaid TRX balance, so start with a small amount.
+- Every request runs on TRON mainnet and spends your real balance. There is no sandbox. Start with one
+  65,000 energy order. To see the price first, call `price()`; it needs no API key.
+- `environment` is always `live`, which is the default, so you can leave it out.
 - `execute`/`delegate_energy`/`sponsored_broadcast`/`submit_batch` generate a UUID idempotency key
   when you do not pass one, so a transport-level retry cannot create a second relay.
 - Retries: 429 on any method (the request was rejected, nothing ran); 5xx only on GET or on POSTs
@@ -76,7 +77,7 @@ console.log((await tg.price()).priceTrx);        // live price for 65,000 energy
 console.log((await tg.cheapestHours()).cheapest_window);   // e.g. 04:00-06:00 UTC
 
 const relay = new Tronergy("omk_1a2b3c4d.<secret>");       // key: relays
-const op = await relay.delegateEnergy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000, { environment: "live" });
+const op = await relay.delegateEnergy("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", 65000);
 console.log((await relay.wait(op.operationId)).status);
 ```
 
