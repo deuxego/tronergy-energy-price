@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question about your account or an order
+    url: https://t.me/tronergy_io
+    about: Please do not post account details or API keys in a public issue.

@@ -1,0 +1,35 @@
+name: SDK bug
+description: The Python or Node.js client does not work as described
+title: "SDK: "
+body:
+  - type: markdown
+    attributes:
+      value: Remove your API key and any private key before you post.
+  - type: dropdown
+    id: sdk
+    attributes:
+      label: SDK
+      options:
+        - Python
+        - Node.js
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: SDK version and language version
+      placeholder: SDK 1.0.1, Python 3.13
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Error code
+      placeholder: SIMULATION_REVERTED
+  - type: textarea
+    id: steps
+    attributes:
+      label: Code and full error
+      render: text
+    validations:
+      required: true

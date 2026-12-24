@@ -1,0 +1,30 @@
+name: Wrong or missing price
+description: The price API, a page or the dataset shows a wrong price or no price
+title: "Price: "
+body:
+  - type: input
+    id: time
+    attributes:
+      label: Time (UTC)
+      placeholder: 2026-12-24 17:05 UTC
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Page or API request
+      placeholder: https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000
+    validations:
+      required: true
+  - type: textarea
+    id: response
+    attributes:
+      label: What you got
+      description: Paste the response or the text on the page.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
