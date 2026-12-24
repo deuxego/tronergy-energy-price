@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Tronergy Python SDK: official package and older one-file client</title>
 <meta name="description" content="Install the official Tronergy Python package, or keep using the older one-file client: live TRON energy price without a key, rent energy, relay signed USDT-TRC20 transactions (gasless), batch up to 100 relays, poll or stream status. Python 3.9+, stdlib only.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/python-sdk.html">
@@ -19,7 +20,7 @@
 ]}
 </script>
 <style>
-:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
 h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:22px 0 6px}
@@ -27,7 +28,7 @@ p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .pc .l{color:var(--muted);font-size:13px}.pc .v{font-size:30px;font-weight:800;letter-spacing:-.01em}
-.pc .s{color:#0a7d3b;font-weight:600;font-size:14px}
+.pc .s{color:#0a7d3b;font-weight:600;font-size:14px;min-height:1.55em}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:0}
@@ -41,13 +42,13 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <h1>Tronergy Python SDK</h1>
 <p class="muted" id="stamp">Loading live quote…</p>
 
 <h2>Use the official package for new projects</h2>
 <p>The <a href="https://github.com/Tronergy/tronergy-packages/tree/main/packages/python">official Python package</a> replaces the one-file client on this page. It needs Python 3.9 or newer, and it can also build a USDT transfer for your code to sign.</p>
-<pre><code>pip install https://github.com/Tronergy/tronergy-packages/releases/download/python-v1.0.0/tronergy-1.0.0-py3-none-any.whl</code></pre>
+<pre tabindex="0"><code>pip install https://github.com/Tronergy/tronergy-packages/releases/download/python-v1.0.0/tronergy-1.0.0-py3-none-any.whl</code></pre>
 <p class="muted">The package is not on PyPI yet, so install it only from this link. The one-file client below still works for existing users. <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk#move-to-the-packages">What changes when you move →</a></p>
 
 <h2>About the one-file client</h2>
@@ -59,12 +60,12 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </div>
 
 <h2>Get the one-file client</h2>
-<pre><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.py
+<pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.py
 # or vendor it under your project: vendor/tronergy.py — one file, no requirements.txt change</code></pre>
 <p class="muted">Source and tests: <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk">github.com/deuxego/tronergy-energy-price/sdk</a>.</p>
 
 <h2>Prices without a key</h2>
-<pre><code>from tronergy import Tronergy
+<pre tabindex="0"><code>from tronergy import Tronergy
 
 tg = Tronergy()                       # no key needed for price reads
 p = tg.price()                        # 65,000 energy by default
@@ -76,7 +77,7 @@ print(c["cheapest_window"], c["dearest_hour"])</code></pre>
 <p class="muted">Actual output while this page was built (2026-12-24T03:12Z): <code>1.283500 TRX 19.7462 SUN/energy</code>, latest history point <code>1.2835</code> at 03:00Z, cheapest hour <code>05:00 UTC 1.0603 TRX avg</code>, cheapest 2-hour window <code>04:00–06:00 UTC 1.0603 TRX avg</code>, dearest hour <code>17:00 UTC 1.9893 TRX</code>. The price moves hourly — that is why you read it from the API rather than hard-coding it.</p>
 
 <h2>Rent energy</h2>
-<pre><code>tg = Tronergy("omk_1a2b3c4d.&lt;secret&gt;")          # create a key at tronergy.io
+<pre tabindex="0"><code>tg = Tronergy("omk_1a2b3c4d.&lt;secret&gt;")          # create a key at tronergy.io
 
 # 1. optional: lock the price for ~30 seconds
 q = tg.estimate("delegate_energy",
@@ -89,13 +90,13 @@ print(op["operationId"], op["status"])            # 202 accepted → pending
 print(tg.wait(op["operationId"])["status"])       # polls until completed/failed/voided/expired</code></pre>
 
 <h2>Gasless USDT transfer (sponsored broadcast)</h2>
-<pre><code># the user signs their USDT transfer; Tronergy pays energy + bandwidth and broadcasts it
+<pre tabindex="0"><code># the user signs their USDT transfer; Tronergy pays energy + bandwidth and broadcasts it
 op = tg.sponsored_broadcast(signed_tx, environment="live", sync=True, sync_timeout_ms=8000)
 print(op.get("settled"), op.get("status"), op.get("txHash"))</code></pre>
 <p class="muted">With <code>sync=True</code> the API waits up to 8 s and answers <code>settled: true</code> plus the final status and <code>txHash</code>. Without it you get an operation ID back immediately and can poll with <code>wait()</code> or stream with <code>stream()</code>.</p>
 
 <h2>Batch and stream</h2>
-<pre><code>batch = tg.submit_batch("delegate_energy", [
+<pre tabindex="0"><code>batch = tg.submit_batch("delegate_energy", [
     {"payload": {"target_address": "TAddr1...", "energy_amount": 65000}},
     {"payload": {"target_address": "TAddr2...", "energy_amount": 131000}},
 ], environment="live")
@@ -137,7 +138,7 @@ for event in tg.stream(op["operationId"]):         # Server-Sent Events, one dic
 <a href="/tronergy-energy-price/">Today's live TRON energy price →</a></p>
 
 <footer>Data: Tronergy public price API, apiv2.tronergy.io — no key for price reads. Source: github.com/deuxego/tronergy-energy-price (sdk/).</footer>
-</div>
+</main>
 <script>
 (() => {
   const BASE='https://apiv2.tronergy.io/api/relayer_tron/public';

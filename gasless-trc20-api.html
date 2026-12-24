@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Send USDT Without TRX: Gasless TRC-20 Transfers via API</title>
 <meta name="description" content="A user with zero TRX signs one USDT-TRC20 transfer; Tronergy supplies energy and bandwidth and broadcasts it. Three API calls, batch relays, live public price.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html">
@@ -11,7 +12,7 @@
 <meta property="og:description" content="User signs, Tronergy pays the energy and bandwidth and broadcasts. construct-tx → sign → execute, or batch up to 100 relays. Live public price, no key.">
 <meta property="og:type" content="article">
 <style>
-:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
 h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:20px 0 6px}
@@ -42,7 +43,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <h1>Your user has no TRX. The USDT transfer still goes through.</h1>
 <p class="muted">Gasless TRC-20 transfers via API: the user signs one transaction, Tronergy supplies the energy and bandwidth and broadcasts it. Three calls, a prepaid TRX balance, and the user's wallet stays at zero TRX.</p>
 
@@ -50,7 +51,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 
 <h2>Who does what</h2>
 <table>
-<thead><tr><th></th><th>User's wallet</th><th>Your application</th></tr></thead>
+<thead><tr><th>Step</th><th>User's wallet</th><th>Your application</th></tr></thead>
 <tbody>
 <tr><td>TRX needed</td><td>0</td><td>Prepaid TRX balance (deposit minimum 1 TRX)</td></tr>
 <tr><td>Signs the transaction</td><td>Yes, in their own wallet</td><td>No — Tronergy never signs; it broadcasts the signed transaction byte for byte</td></tr>
@@ -63,7 +64,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <ol class="steps">
 <li>
 <h3 style="margin-top:0">Ask Tronergy to build the transaction</h3>
-<pre>curl -X POST https://apiv2.tronergy.io/api/chain_relayers/portal/construct-tx \
+<pre tabindex="0">curl -X POST https://apiv2.tronergy.io/api/chain_relayers/portal/construct-tx \
   -H "x-api-key: $TRONERGY_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -82,13 +83,13 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </li>
 <li>
 <h3>User signs in their own wallet</h3>
-<pre>// TronLink and similar wallets expose tronWeb
+<pre tabindex="0">// TronLink and similar wallets expose tronWeb
 const signedTx = await window.tronWeb.trx.sign(unsignedTx)</pre>
 <p>Sign the transaction exactly as returned and do not change it afterwards. The private key stays in the user's wallet (or on your server, if you sign server-side with TronWeb).</p>
 </li>
 <li>
 <h3>Execute, then wait for the result</h3>
-<pre>curl -X POST https://apiv2.tronergy.io/api/chain_relayers/portal/execute \
+<pre tabindex="0">curl -X POST https://apiv2.tronergy.io/api/chain_relayers/portal/execute \
   -H "x-api-key: $TRONERGY_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -146,7 +147,7 @@ const signedTx = await window.tronWeb.trx.sign(unsignedTx)</pre>
   Published by Tronergy (affiliation disclosed). API flow, limits and fees reproduced from docs.tronergy.io on 2026-12-19; live prices from the Tronergy public API, read at page load. Prices are market-based and change hourly.
   <br><a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
 </footer>
-</div>
+</main>
 <script>
 (async()=>{
   const $=id=>document.getElementById(id);

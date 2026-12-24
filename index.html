@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>TRON Energy Price Today — What a USDT Transfer Costs (Live)</title>
 <meta name="description" content="Live TRON energy price for 65,000 and 131,000 energy, and what a USDT-TRC20 transfer costs with and without renting energy. Data from Tronergy's public price API.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/">
@@ -12,7 +13,7 @@
 {"@context":"https://schema.org","@type":"WebPage","name":"TRON Energy Price Today — What a USDT Transfer Costs (Live)","url":"https://deuxego.github.io/tronergy-energy-price/","description":"Live TRON energy price for 65,000 and 131,000 energy, and what a USDT-TRC20 transfer costs with and without renting energy.","isPartOf":{"@type":"WebSite","name":"Tronergy price page","url":"https://deuxego.github.io/tronergy-energy-price/"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"Thing","name":"TRON energy price"},"mainEntity":{"@type":"Question","name":"How much does TRON energy cost today?","acceptedAnswer":{"@type":"Answer","text":"Tronergy's public rate API quotes 65,000 energy (one USDT-TRC20 transfer to a holder) and 131,000 energy (a new holder). The price is market-based and moves hourly; over the last 72 hours it ranged from 1.03 to 2.10 TRX per 65,000 energy. Without renting energy the TRON network burns 6.5 TRX for the transfer (13 TRX to a new holder). Live figures are shown at the top of this page and come from https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 (no key)."}}}
 </script>
 <style>
-:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#ff6a1a;--card:#fff}
+:root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
 h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:20px;margin:34px 0 10px}
@@ -24,7 +25,7 @@ p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f4f4f1;font-size:13px;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:0}
-.bar{height:10px;background:var(--accent);border-radius:3px}
+.bar{height:10px;background:#ff6a1a;border-radius:3px}
 a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
 footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:560px){.price{grid-template-columns:1fr}h1{font-size:28px}}
@@ -32,7 +33,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <h1>TRON energy price today</h1>
 <!--STATIC:PRICE-->
 <p class="muted" id="stamp">Price quoted 2026-12-24 09:25 UTC by Tronergy's public API · refreshes live in your browser</p>
@@ -133,7 +134,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 
 <h2>Embed this live price card on your site</h2>
 <p class="muted">A self-contained card (no scripts from us, one iframe, reads the public API in the visitor's browser). Paste this where a price quote is useful — guides, fee explainers, comparison articles. It carries a timestamp and links back to <a href="https://tronergy.io/price">tronergy.io/price</a>; remove the link if you need a neutral embed. If the live API does not answer, the card shows the last quote Tronergy published, with its time and the words <em>not live</em> — see the <a href="uptime.html">uptime record</a>.</p>
-<pre style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px">&lt;iframe src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;</pre>
+<pre tabindex="0" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px">&lt;iframe src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;</pre>
 <p class="muted"><a href="widget.html">Open the widget on its own →</a></p>
 
 <h2>How the price is set</h2>
@@ -145,7 +146,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
   Data: Tronergy public API (no key, CORS open), read at page load. Energy only; bandwidth and address activation are charged separately when needed.<br>
   Tronergy — <a href="https://tronergy.io">tronergy.io</a> · <a href="https://docs.tronergy.io">docs.tronergy.io</a>
 </footer>
-</div>
+</main>
 <script>
 const API='https://apiv2.tronergy.io/api/relayer_tron/public';
 const $=id=>document.getElementById(id);

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Who Pays TRON's USDT Fee? One Week, 159,210 Calls</title>
 <meta name="description" content="91.1% of USDT transfers on TRON burned no TRX for energy, 17 to 24 December 2026. Method, limits and CSV files.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html">
@@ -43,7 +44,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 </script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <nav><a href="index.html">Price today</a><a href="cheapest-time.html">Cheapest hours</a><a href="who-pays-usdt-fees.html">Who pays the USDT fee</a><a href="tron-fee-statistics.html">Fee statistics</a><a href="data.html">Price data</a></nav>
 <h1>Who pays TRON's USDT fee? One week, 159,210 calls</h1>
 <p>Most USDT transfers on TRON burn no TRX for energy. We read 2,100 blocks from 17 to 24 December 2026 and counted every direct call to the USDT contract.</p>
@@ -85,11 +86,11 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h2>Data and script</h2>
 <p><a class="btn" href="data/fee-study/2026-12/by-hour.csv" download>Totals by hour (CSV)</a><a class="btn" href="data/fee-study/2026-12/by-result.csv" download>Totals by result (CSV)</a><a class="btn" href="data/fee-study/2026-12/by-block.csv" download>Totals by block (CSV)</a></p>
 <p>The block file lists the 2,099 blocks that held USDT calls. One more block held none. You can read any of them again and compare. We publish totals only, no wallet addresses.</p>
-<pre><code>git clone https://github.com/deuxego/tronergy-energy-price
+<pre tabindex="0"><code>git clone https://github.com/deuxego/tronergy-energy-price
 cd tronergy-energy-price
 python3 tools/fee_study.py check data/fee-study/2026-12/by-block.csv --blocks 20</code></pre>
 <p>See also the <a href="tron-fee-statistics.html">monthly TRON fee statistics</a>.</p>
 <footer>Published by <a href="https://tronergy.io">Tronergy</a>. We rent TRON energy, so we have an interest in this topic. Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, credit Tronergy with a link to this page.</footer>
-</div>
+</main>
 </body>
 </html>
