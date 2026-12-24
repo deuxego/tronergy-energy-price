@@ -1,5 +1,5 @@
-name: SDK bug
-description: The Python or Node.js client does not work as described
+name: One-file SDK or MCP server bug
+description: The Python or Node.js file in the sdk folder, or the MCP server, does not work as described
 title: "SDK: "
 body:
   - type: markdown
@@ -8,16 +8,17 @@ body:
   - type: dropdown
     id: sdk
     attributes:
-      label: SDK
+      label: Which one?
       options:
-        - Python
-        - Node.js
+        - Python (tronergy.py)
+        - Node.js (tronergy.mjs)
+        - MCP server
     validations:
       required: true
   - type: input
     id: versions
     attributes:
-      label: SDK version and language version
+      label: SDK or MCP server version, and language version
       placeholder: SDK 1.0.1, Python 3.13
     validations:
       required: true

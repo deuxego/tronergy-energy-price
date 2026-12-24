@@ -1,4 +1,24 @@
-# Tronergy Python SDK
+# Tronergy one-file SDKs
+
+> **Replaced.** New projects should use the [official packages](https://github.com/Tronergy/tronergy-packages#install) for TypeScript, Python, PHP and n8n. The one-file clients in this folder still work and stay here for existing users, but new features go into the packages.
+
+## Move to the packages
+
+| | One-file client | Official package |
+|---|---|---|
+| Python | 3.9 or newer, no dependencies | 3.9 or newer, installs its dependencies |
+| Node.js | 18 or newer | 20.3 or newer |
+| Rent energy | `delegate_energy`, `delegateEnergy` | `rent_energy`, `rentEnergy` |
+| Relay a signed transaction | `sponsored_broadcast`, `sponsoredBroadcast` | `relay` |
+| Build, sign and relay a USDT transfer | not included | `send_usdt`, `sendUsdt` |
+| Read an operation | `get_operation`, `getOperation` | `operation` |
+| Wait for the result | `wait` | `wait_for_operation`, `waitForOperation` |
+| List operations, batches | methods of the client | generated classes or functions, one per endpoint |
+| Cheapest hours | `cheapest_hours`, `cheapestHours` | not included; `price_history` and `priceHistory` return the prices to calculate it |
+
+In Python both are imported as `tronergy`, and the package returns objects instead of dictionaries: `rate.price_trx`, not `rate["priceTrx"]`. Delete your copy of `tronergy.py` first, because Python would load that file instead of the package.
+
+# Python client (tronergy.py)
 
 Single-file Python client for the Tronergy API (https://docs.tronergy.io). Standard library only —
 no `pip install`, no dependencies. Python 3.9+.
@@ -62,7 +82,7 @@ print(tg.wait(op["operationId"])["status"])
 
 The live relay endpoints need an account key and are not called by the tests.
 
-# Tronergy Node.js SDK (tronergy.mjs)
+# Node.js client (tronergy.mjs)
 
 Single-file ESM client for the same API — Node 18+ (native `fetch`), no dependencies, no build step.
 TypeScript declarations ship next to it in `tronergy.d.mts`; keep both files in the same folder.

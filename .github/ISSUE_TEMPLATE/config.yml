@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Bug in an official package (TypeScript, Python, PHP or n8n)
+    url: https://github.com/Tronergy/tronergy-packages/issues/new
+    about: The packages have their own repository. Remove your API key before you post.
   - name: Question about your account or an order
     url: https://t.me/tronergy_io
     about: Please do not post account details or API keys in a public issue.

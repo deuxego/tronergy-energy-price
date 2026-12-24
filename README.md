@@ -3,7 +3,7 @@
 Check what a USDT TRC-20 transfer costs on TRON right now. No API key.
 
 - **[Read the live price](https://deuxego.github.io/tronergy-energy-price/)**
-- **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n. A [one-file SDK](sdk/README.md) without dependencies is here too
+- **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n
 - **[Send USDT without TRX](https://docs.tronergy.io/docs/guides/send-usdt)**
 
 This repository contains the average, minimum and maximum price for each UTC hour over the last 7 days, as CSV and JSON: [`data/tron-energy-price-hourly.csv`](data/tron-energy-price-hourly.csv) and [`data/tron-energy-price-hourly.json`](data/tron-energy-price-hourly.json). It is published by Tronergy, which sells TRON energy, and shows Tronergy's own prices.
@@ -16,7 +16,7 @@ At Tronergy, 04:00 to 06:00 UTC. From 17 to 24 December 2026, the median price o
 
 ## How much energy does a USDT TRC-20 transfer need?
 
-About 65,000 energy if the recipient already holds USDT, and about 131,000 if the recipient has never held it. Without energy, the network burns about 6.5 or 13.1 TRX at 100 sun per energy.
+About 65,000 energy if the recipient already holds USDT, and about 131,000 if the recipient holds none, because the address is new or sent all its USDT away. Without energy, the network burns about 6.5 or 13.1 TRX at 100 sun per energy.
 
 ## Who pays the USDT fee on TRON?
 
@@ -60,13 +60,13 @@ Other clients: see [mcp/README.md](mcp/README.md).
 | [Gasless API](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) | Sending USDT from a wallet with no TRX |
 | [Price data](https://deuxego.github.io/tronergy-energy-price/data.html) | The hourly dataset and how it is made |
 | [Price widget](https://deuxego.github.io/tronergy-energy-price/widget.html) | A live price card for your site |
-| [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html), [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html) | One file each, no dependencies |
+| [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html), [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html) | The older one-file clients, replaced by the [official packages](https://github.com/Tronergy/tronergy-packages) |
 | [MCP server](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) | Setup and example answers |
 | [Uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) | Checks of the price API and the hours without a quote |
 
 ## Contributing
 
-Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), or [open an issue](https://github.com/deuxego/tronergy-energy-price/issues/new/choose) for a wrong price, an SDK bug or a missing example.
 
 ## Licence
 
