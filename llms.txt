@@ -32,7 +32,8 @@
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
 ## For AI agents
-- [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry (read-only tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`); source in the [repo](https://github.com/deuxego/tronergy-energy-price/tree/main/mcp)
+- [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry, v1.2.0 (four read-only tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`, `estimate_transfer_cost`); source in the [repo](https://github.com/deuxego/tronergy-energy-price/tree/main/mcp)
+- **Hosted MCP endpoint, no install:** `https://docs.tronergy.io/mcp` (streamable HTTP, no key) — tools `get_energy_price` and `estimate_usdt_transfer`
 - [MCP server page](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) — install and tool list
 
 ## Docs

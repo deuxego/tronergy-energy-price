@@ -64,6 +64,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <p class="muted">The tools are read-only. Renting energy or relaying a transaction is a separate, keyed API — see the <a href="gasless-trc20-api.html">gasless TRC-20 API guide</a>.</p>
 
 <h2>Install</h2>
+<p><strong>No install:</strong> Tronergy also serves an MCP endpoint over streamable HTTP at <code>https://docs.tronergy.io/mcp</code> (no API key). It exposes two tools, <code>get_energy_price</code> and <code>estimate_usdt_transfer</code>. The local server below has the longer tool list.</p>
 <p>Save the file anywhere on your machine:</p>
 <pre><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/mcp/tronergy-mcp.mjs
 node tronergy-mcp.mjs   # speaks JSON-RPC on stdin/stdout; wait for your client to connect</code></pre>
