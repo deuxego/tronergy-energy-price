@@ -50,6 +50,20 @@ const API='https://apiv2.tronergy.io/api/relayer_tron/public';
 const FALLBACK='data/price.json';
 const $=id=>document.getElementById(id);
 const trx=n=>Number(n).toFixed(2);
+// The public API is outside anyone's control: a slow or half-open connection must not leave a
+// third-party page saying "loading…" forever. Every live call is bounded, and a timeout takes the
+// same path as a rejection (last published quote, labelled not live).
+const LIVE_TIMEOUT=6000;
+async function jget(url,ms){
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  let to=null;
+  const guard=ctl?new Promise((_,rej)=>{to=setTimeout(()=>{rej(new Error('timeout after '+Math.round(ms/1000)+' s'));try{ctl.abort()}catch(e){}},ms)}):null;
+  try{
+    const r=await(guard?Promise.race([fetch(url,{signal:ctl.signal}),guard]):fetch(url));
+    return await r.json();
+  }catch(e){ if(ctl){try{ctl.abort()}catch(_){}} throw e; }
+  finally{ if(to!==null) clearTimeout(to); }
+}
 const hhmm=iso=>new Date(iso).toISOString().slice(11,16);
 function paint(a,b,label){
   $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;
@@ -78,17 +92,18 @@ async function fallback(why){
 (async()=>{
   try{
     const [r65,r131,h]=await Promise.all([
-      fetch(`${API}/rate?energy=65000`).then(r=>r.json()),
-      fetch(`${API}/rate?energy=131000`).then(r=>r.json()),
-      fetch(`${API}/price-history?hours=24&energy=65000`).then(r=>r.json())
+      jget(`${API}/rate?energy=65000`,LIVE_TIMEOUT),
+      jget(`${API}/rate?energy=131000`,LIVE_TIMEOUT),
+      jget(`${API}/price-history?hours=24&energy=65000`,LIVE_TIMEOUT)
     ]);
     if(!r65.ok) throw new Error(r65.error||'rate unavailable');
+    if(!r131.ok||!(Number(r131.priceTrx)>0)) throw new Error(r131.error||'rate unavailable (131k)');
     const a=Number(r65.priceTrx), b=Number(r131.priceTrx);
     paint(a,b,'live '+hhmm(r65.quotedAt)+' UTC');
     const pts=(h.points||[]).filter(p=>p.priceTrx!=null&&(p.basis||'quote')==='quote').map(p=>p.priceTrx);
     if(pts.length) $('low24').textContent=`${trx(Math.min(...pts))} TRX`;
     try{
-      const hh=await fetch(`${API}/price-history?hours=168&energy=65000`).then(r=>r.json());
+      const hh=await jget(`${API}/price-history?hours=168&energy=65000`,8000);
       const by={};(hh.points||[]).forEach(p=>{if(p.priceTrx==null)return;if((p.basis||'quote')!=='quote')return;const hr=Number(p.time.slice(11,13));(by[hr]=by[hr]||[]).push(Number(p.priceTrx));});
       const st=Object.keys(by).map(Number).sort((a,b)=>a-b).map(hr=>{const v=by[hr];return{hr,avg:v.reduce((a,b)=>a+b,0)/v.length};});
       if(st.length>=24){let best=null;st.forEach((x,i)=>{const y=st[(i+1)%st.length],a=(x.avg+y.avg)/2;if(!best||a<best.a)best={hr:x.hr,a};});
