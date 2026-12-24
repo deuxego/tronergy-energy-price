@@ -37,16 +37,46 @@ curl "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&
 
 Prices change during the day. Every answer to the first request includes the time of the quote. The fields are described in the [price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html).
 
-## Use it with an AI assistant
+## TRON energy price MCP server
 
-Download the `.mcpb` file from [Releases](https://github.com/deuxego/tronergy-energy-price/releases) and open it in Claude Desktop. The server is read-only and has four tools:
+Let Claude, Cursor or VS Code answer with the live price. Read-only: no API key, no account and no wallet. There are two ways to use it.
+
+### Hosted server: nothing to install
+
+The address is `https://docs.tronergy.io/mcp`. It has two tools: `get_energy_price` (rent 65,000 or 131,000 energy, compared with burning TRX) and `estimate_usdt_transfer` (one USDT transfer: burned, with rented energy, or relayed).
+
+**Claude Code**
+
+```sh
+claude mcp add --transport http tronergy https://docs.tronergy.io/mcp
+```
+
+**VS Code:** [review and install the server](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tronergy%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fdocs.tronergy.io%252Fmcp%2522%257D). Check the address before you approve it.
+
+**Cursor:** add this to `~/.cursor/mcp.json`.
+
+```json
+{
+  "mcpServers": {
+    "tronergy": { "url": "https://docs.tronergy.io/mcp" }
+  }
+}
+```
+
+Then ask: *What does it cost to send USDT on TRON now if the recipient already holds USDT, and if it holds none?* The answer gives the time of the quote. You can compare it with the [public price feed](https://apiv2.tronergy.io/api/relayer_tron/public/price-feed).
+
+Claude on the web, other clients and limits: [setup guide](https://docs.tronergy.io/docs/guides/mcp).
+
+### Local server: price history and cheapest hours
+
+Download the `.mcpb` file from [Releases](https://github.com/deuxego/tronergy-energy-price/releases) and open it in Claude Desktop. This server runs on your computer and has four tools:
 
 - `get_energy_price`: current price for an amount of energy
 - `get_price_history`: lowest, highest and average price over up to 168 hours
 - `get_cheapest_hours`: average price by UTC hour
 - `estimate_transfer_cost`: cost of a number of USDT transfers
 
-Other clients: see [mcp/README.md](mcp/README.md).
+To run it in another client, see [mcp/README.md](mcp/README.md).
 
 ## Pages
 
