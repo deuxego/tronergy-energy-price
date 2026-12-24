@@ -1,0 +1,12 @@
+month,sample_from_utc,sample_to_utc,number,value,unit,source
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,network_energy_price,100,sun,TRON chain parameters
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,network_bandwidth_price,1000,sun per byte,TRON chain parameters
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,energy_to_holder,64285,energy,Transfer receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,energy_to_address_without_usdt,130285,energy,Transfer receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,share_to_address_without_usdt,0.2138,share of successful transfers,Transfer receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,share_burned_all,0.0776,share of successful transfers,Transfer receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,share_burned_none,0.9108,share of successful transfers,Transfer receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,trx_burned_for_energy,10464320,"TRX, estimate",Estimate from receipts
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,tronergy_price_lowest,1.03,TRX,Tronergy price history
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,tronergy_price_median,1.497,TRX,Tronergy price history
+2026-12,2026-12-17T01:11:39Z,2026-12-24T01:08:27Z,tronergy_price_highest,2.1025,TRX,Tronergy price history

@@ -1,0 +1,59 @@
+"""Tests for tools/fee_study.py and the published study files. Run: python3 tools/tests/test_fee_study.py"""
+import csv, glob, json, os, re, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import fee_study  # noqa: E402
+
+
+def call(owner="41aa", own=0, fee=0, total=64285, result="SUCCESS", sel="a9059cbb", block=1, ts=1797470046000):
+    return {"owner": owner, "sel": sel, "energy_fee": fee, "own": own, "total": total, "res": result,
+            "txid": "x", "block": block, "ts": ts}
+
+
+class Totals(unittest.TestCase):
+    def test_each_transfer_is_counted_once_by_how_it_paid(self):
+        rows = [call(own=64285), call(fee=6428500), call(own=60000, fee=428500), call(fee=13028500, total=130285),
+                call(fee=300, result="OUT_OF_ENERGY"), call(result="REVERT"), call(sel="095ea7b3", fee=1_000_000)]
+        t = fee_study.totals(rows)
+        self.assertEqual((t["calls"], t["transfers"], t["successful"]), (7, 6, 4))
+        self.assertEqual((t["burned_none"], t["burned_part"], t["burned_all"]), (1, 1, 2))
+        self.assertEqual((t["out_of_energy"], t["other_failed"], t["to_address_without_usdt"]), (1, 1, 1))
+        self.assertAlmostEqual(t["trx_burned_for_energy"], 6.4285 + 0.4285 + 13.0285 + 0.0003 + 1)
+
+    def test_empty_blocks_lower_the_weekly_estimate(self):
+        rows = [call(fee=6428500, block=1), call(own=130285, total=130285, block=2)]
+        full, _, _ = fee_study.summarize(rows, 2, 200)
+        half, blocks, _ = fee_study.summarize(rows, 40, 200)
+        self.assertAlmostEqual(full["window_burn_trx"], 642.85)
+        self.assertAlmostEqual(half["window_burn_trx"], 32.1425)
+        self.assertEqual(len(blocks), 2)
+
+    def test_more_blocks_than_were_read_is_an_error(self):
+        with self.assertRaises(ValueError):
+            fee_study.summarize([call(block=1), call(block=2)], 1, 100)
+
+
+class PublishedFiles(unittest.TestCase):
+    folders = sorted(glob.glob(os.path.join(ROOT, "data", "fee-study", "2*")))
+
+    def test_hours_and_blocks_add_up_to_the_summary(self):
+        self.assertTrue(self.folders)
+        for folder in self.folders:
+            with open(os.path.join(folder, "summary.json")) as handle:
+                expected = json.load(handle)["totals"]
+            for name in ("by-hour.csv", "by-block.csv"):
+                with open(os.path.join(folder, name)) as handle:
+                    rows = list(csv.DictReader(handle))
+                for field in fee_study.FIELDS:
+                    self.assertAlmostEqual(sum(float(r[field]) for r in rows), expected[field], places=3, msg=f"{name} {field}")
+
+    def test_no_wallet_address_or_transaction_is_published(self):
+        for path in glob.glob(os.path.join(ROOT, "data", "fee-study", "**", "*.*"), recursive=True):
+            with open(path) as handle:
+                text = handle.read()
+            self.assertIsNone(re.search(r"\bT[1-9A-HJ-NP-Za-km-z]{33}\b|\b(41)?[0-9a-f]{40}\b|\b[0-9a-f]{64}\b", text), path)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,38 @@
+{
+  "source": "TRON public node, direct calls to the USDT contract",
+  "licence": "CC BY 4.0, credit Tronergy (https://tronergy.io)",
+  "from_utc": "2026-12-17T01:11:39Z",
+  "to_utc": "2026-12-24T01:08:27Z",
+  "first_block": 88931699,
+  "last_block": 89133173,
+  "blocks_read": 2100,
+  "blocks_with_usdt_calls": 2099,
+  "blocks_in_window": 201600,
+  "totals": {
+    "calls": 159210,
+    "transfers": 158520,
+    "successful": 157471,
+    "out_of_energy": 919,
+    "to_address_without_usdt": 33667,
+    "burned_all": 12222,
+    "burned_part": 1817,
+    "burned_none": 143432,
+    "energy_used": 12410352527,
+    "trx_burned_for_energy": 109003.3318,
+    "other_failed": 130
+  },
+  "median_energy_to_holder": 64285,
+  "median_energy_to_address_without_usdt": 130285,
+  "share_of_energy_burned": 0.08783258296881738,
+  "burned_all_share_95": [
+    0.07572138864557273,
+    0.07971404604810137
+  ],
+  "window_burn_trx": 10464319.8528,
+  "window_burn_trx_95": [
+    10135203.0144,
+    10800824.3808
+  ],
+  "top_10_payers_share": 0.10787960428196747,
+  "top_100_payers_share": 0.17500758816254824
+}

@@ -1,0 +1,10 @@
+{
+  "energy": 65000,
+  "from_utc": "2026-12-17T03:00:00.000Z",
+  "to_utc": "2026-12-24T01:00:00.000Z",
+  "hourly_quotes": 152,
+  "lowest_trx": 1.03,
+  "median_trx": 1.496972,
+  "highest_trx": 2.1025,
+  "source": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
+}

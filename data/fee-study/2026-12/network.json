@@ -1,0 +1,6 @@
+{
+  "read_at_utc": "2026-12-24T02:54:00Z",
+  "energy_price_sun": 100,
+  "bandwidth_price_sun_per_byte": 1000,
+  "source": "TRON chain parameters"
+}
