@@ -181,6 +181,19 @@ class MockRelayTests(unittest.TestCase):
         self.tg.delegate_energy("TJ", 65000, environment="live")
         self.assertNotEqual(LOG[-1]["body"]["idempotencyKey"], first)   # fresh key per relay
 
+    def test_default_bodies_use_live_and_never_sandbox(self):
+        STATE["rate_429"] = 0
+        payload = {"target_address": "T", "energy_amount": 65000, "duration_seconds": 3600}
+        self.tg.estimate("delegate_energy", payload)
+        self.tg.execute("delegate_energy", payload)
+        self.tg.delegate_energy("T", 65000)
+        self.tg.sponsored_broadcast({"txID": "x"})
+        self.tg.submit_batch("delegate_energy", [{"payload": payload}])
+        self.assertEqual(len(LOG), 5)
+        for request in LOG:
+            self.assertEqual(request["body"]["environment"], "live", request["path"])
+            self.assertNotIn("sandbox", json.dumps(request["body"]))
+
     def test_sponsored_broadcast_payload(self):
         self.tg.sponsored_broadcast({"txID": "x", "raw_data": {}, "raw_data_hex": "00",
                                      "signature": ["s"]}, environment="live", sync=True,

@@ -156,11 +156,27 @@ test("delegateEnergy() posts the documented body and headers", async () => {
   assert.equal(req.contentType, "application/json");
   assert.equal(req.body.chain, "tron");
   assert.equal(req.body.mode, "delegate_energy");
-  assert.equal(req.body.environment, "sandbox");
+  assert.equal(req.body.environment, "live");
   assert.deepEqual(req.body.payload, { target_address: "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", energy_amount: 65000, duration_seconds: 3600 });
   assert.match(req.body.idempotencyKey, /^[0-9a-f-]{36}$/);
   assert.equal("sync" in req.body, false); // optional fields are omitted, not null
   assert.equal("quoteId" in req.body, false);
+});
+
+test("default request bodies use live and never sandbox", async () => {
+  resetState();
+  const tg = mock();
+  const payload = { target_address: "T", energy_amount: 65000, duration_seconds: 3600 };
+  await tg.estimate("delegate_energy", payload);
+  await tg.execute("delegate_energy", payload);
+  await tg.delegateEnergy("T", 65000);
+  await tg.sponsoredBroadcast({ txID: "x" });
+  await tg.submitBatch("delegate_energy", [{ payload }]);
+  assert.equal(LOG.length, 5);
+  for (const req of LOG) {
+    assert.equal(req.body.environment, "live", req.path);
+    assert.equal(JSON.stringify(req.body).includes("sandbox"), false, req.path);
+  }
 });
 
 test("reusing an idempotencyKey replays the same operation (200)", async () => {

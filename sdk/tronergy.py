@@ -32,7 +32,7 @@ import urllib.request
 import uuid
 from typing import Any, Dict, Iterator, List, Optional
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 DEFAULT_BASE_URL = "https://apiv2.tronergy.io"
 _PUBLIC_RATE = "/api/relayer_tron/public/rate"
@@ -185,14 +185,14 @@ class Tronergy:
         return self._request("GET", _MODES)
 
     def estimate(self, mode: str = "delegate_energy", payload: Optional[Dict[str, Any]] = None,
-                 environment: str = "sandbox") -> Dict[str, Any]:
+                 environment: str = "live") -> Dict[str, Any]:
         """Quote a relay without submitting it. For delegate_energy the response may include
         quoteId + quoteExpiresAt (about 30 s) which execute() accepts to lock the price."""
         return self._request("POST", _ESTIMATE, auth=True,
                              body={"chain": "tron", "mode": mode, "payload": payload or {},
                                    "environment": environment})
 
-    def execute(self, mode: str, payload: Dict[str, Any], environment: str = "sandbox",
+    def execute(self, mode: str, payload: Dict[str, Any], environment: str = "live",
                 idempotency_key: Optional[str] = None, quote_id: Optional[str] = None,
                 user_address: Optional[str] = None, priority: Optional[str] = None,
                 sync: bool = False, sync_timeout_ms: Optional[int] = None) -> Dict[str, Any]:
@@ -205,7 +205,7 @@ class Tronergy:
                        "sync": True if sync else None, "syncTimeoutMs": sync_timeout_ms})
         return self._request("POST", _EXECUTE, body=body, auth=True, idempotent=True)
 
-    def delegate_energy(self, target_address: str, energy_amount: int, environment: str = "sandbox",
+    def delegate_energy(self, target_address: str, energy_amount: int, environment: str = "live",
                         duration_seconds: int = 3600, **kw: Any) -> Dict[str, Any]:
         """Rent `energy_amount` of energy to `target_address` for `duration_seconds` (3600 = 1h)."""
         return self.execute("delegate_energy",
@@ -213,13 +213,13 @@ class Tronergy:
                              "duration_seconds": duration_seconds},
                             environment=environment, **kw)
 
-    def sponsored_broadcast(self, signed_tx: Dict[str, Any], environment: str = "sandbox",
+    def sponsored_broadcast(self, signed_tx: Dict[str, Any], environment: str = "live",
                             **kw: Any) -> Dict[str, Any]:
         """Relay a user-signed transaction; Tronergy pays energy and bandwidth."""
         return self.execute("sponsored_broadcast", {"signed_tx": signed_tx},
                             environment=environment, **kw)
 
-    def submit_batch(self, mode: str, items: List[Dict[str, Any]], environment: str = "sandbox",
+    def submit_batch(self, mode: str, items: List[Dict[str, Any]], environment: str = "live",
                      priority: Optional[str] = None,
                      batch_idempotency_key: Optional[str] = None) -> Dict[str, Any]:
         """Submit up to 25 items by default (account limit may be 100) of one mode."""

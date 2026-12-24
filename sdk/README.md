@@ -24,7 +24,7 @@ print(tg.wait(op["operationId"])["status"])
 | `price(energy=65000)` | `GET /api/relayer_tron/public/rate` | no |
 | `price_history(hours=48, energy=65000)` | `GET /api/relayer_tron/public/price-history` | no |
 | `cheapest_hours(hours=168, energy=65000)` | computed from price_history | no |
-| `estimate(mode, payload, environment="sandbox")` | `POST /api/chain_relayers/portal/estimate` | yes |
+| `estimate(mode, payload, environment="live")` | `POST /api/chain_relayers/portal/estimate` | yes |
 | `execute(mode, payload, ...)` | `POST /api/chain_relayers/portal/execute` | yes |
 | `delegate_energy(target_address, energy_amount, duration_seconds=3600)` | wraps execute | yes |
 | `sponsored_broadcast(signed_tx)` | wraps execute | yes |
@@ -39,7 +39,8 @@ print(tg.wait(op["operationId"])["status"])
 
 ## Behaviour worth knowing
 
-- `environment` defaults to `sandbox`, matching the API. Pass `environment="live"` for real relays.
+- `environment` is always `live` (TRON mainnet), which is the default. Relays move real funds and are
+  paid from your prepaid TRX balance, so start with a small amount.
 - `execute`/`delegate_energy`/`sponsored_broadcast`/`submit_batch` generate a UUID idempotency key
   when you do not pass one, so a transport-level retry cannot create a second relay.
 - Retries: 429 on any method (the request was rejected, nothing ran); 5xx only on GET or on POSTs
@@ -86,7 +87,7 @@ Errors throw `TronergyError` with `.status`, `.code`, `.message`, `.hint`, `.det
 
 ## Tests
 
-    node --test sdk/tests/test_client.mjs      # 13 tests: live price reads + mocked keyed paths
+    node --test sdk/tests/test_client.mjs      # 14 tests: live price reads + mocked keyed paths
 
     npx -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext <file>.ts
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Send USDT Without TRX: Gasless TRC-20 Transfers via API</title>
-<meta name="description" content="A user with zero TRX signs one USDT-TRC20 transfer; Tronergy supplies energy and bandwidth and broadcasts it. Three API calls, batch relays, free Shasta testnet, live public price.">
+<meta name="description" content="A user with zero TRX signs one USDT-TRC20 transfer; Tronergy supplies energy and bandwidth and broadcasts it. Three API calls, batch relays, live public price.">
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html">
 <link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="Send USDT without TRX: gasless TRC-20 transfers via API">
@@ -36,7 +36,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 {"@type":"Question","name":"Does Tronergy hold the user's keys?","acceptedAnswer":{"@type":"Answer","text":"No. Tronergy builds the unsigned transaction and receives the signed transaction. It never signs and broadcasts the transaction exactly as signed. The user signs in their own wallet, such as TronLink, or on the server with their own key."}},
 {"@type":"Question","name":"What does a gasless USDT transfer cost?","acceptedAnswer":{"@type":"Answer","text":"The relay is charged at the live energy price: 65,000 energy for a transfer to an address that already holds USDT and 131,000 for an address that never has. The same energy burned without renting costs 6.5 TRX and 13 TRX at 100 SUN per energy. The price moves hourly; over the 168 hours to 2026-12-24 01:00 UTC it ranged from 1.03 to 2.1025 TRX per 65,000 energy."}},
 {"@type":"Question","name":"Can I send many gasless transfers in one request?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch endpoint accepts up to 100 relays of the same mode and environment in one request. Each item is quoted and charged like a single relay and can be tracked on its own."}},
-{"@type":"Question","name":"Can I test it for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sandbox requests run on the TRON Shasta testnet with free test credit and need no deposit. The test USDT contract is TG3XXyExBkPp9nzdajDZsozEu4BkaSJozs (6 decimals)."}}
+{"@type":"Question","name":"Can I test it for free?","acceptedAnswer":{"@type":"Answer","text":"There is no testnet or free credit: every request runs on TRON mainnet. The price API is free and needs no key. For a first transfer, the quickstart deposits 5 TRX to your prepaid balance and sends 1 USDT."}}
 ]}
 </script>
 </head>
@@ -77,7 +77,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
       { "type": "uint256", "value": "25000000" }
     ]
   }'</pre>
-<p>You get back the unsigned transaction and an estimate. <code>built.estimate.estimatedCostNative</code> is the cost in TRX. The transaction lives about 5 minutes (<code>expiresAt</code>); check the wallet is on <code>built.expectedNetworkId</code> (<code>tron:mainnet</code> live, <code>tron:shasta</code> sandbox) before the user signs.</p>
+<p>You get back the unsigned transaction and an estimate. <code>built.estimate.estimatedCostNative</code> is the cost in TRX. The transaction lives about 5 minutes (<code>expiresAt</code>); check the wallet is on <code>built.expectedNetworkId</code> (<code>tron:mainnet</code>) before the user signs.</p>
 </li>
 <li>
 <h3>User signs in their own wallet</h3>
@@ -133,8 +133,8 @@ const signedTx = await window.tronWeb.trx.sign(unsignedTx)</pre>
 <p class="muted" style="margin:0">No API key, CORS open. <code>estimate</code> (with your key) prices an exact transaction before you execute; <code>execute</code> makes its own fresh quote and that quote is what you pay.</p>
 </div>
 
-<h2>Try it on testnet first</h2>
-<p>Create an API key at <a href="https://apiv2.tronergy.io/login">apiv2.tronergy.io</a>, then run the <a href="https://docs.tronergy.io/docs/quickstart">quickstart</a>: it sends 1 test USDT from a wallet holding no TRX on TRON Shasta, paid from free sandbox credit. Requests run in <code>sandbox</code> unless you pass <code>"environment": "live"</code>. Test USDT contract: <code>TG3XXyExBkPp9nzdajDZsozEu4BkaSJozs</code> (6 decimals).</p>
+<h2>Try it with a small transfer</h2>
+<p>Create an API key at <a href="https://apiv2.tronergy.io/login">apiv2.tronergy.io</a>, then run the <a href="https://docs.tronergy.io/docs/quickstart">quickstart</a>: it sends 1 USDT on TRON mainnet from a wallet holding no TRX. Relays are paid from your prepaid TRX balance; a deposit of 5 TRX covers this first transfer. Every request runs in <code>live</code> and moves real funds.</p>
 <p class="muted">Already have your own transaction builder? Skip <code>construct-tx</code> and send the signed transaction to <code>execute</code> with <code>sponsored_broadcast</code>. A node proxy is in early access for teams that want TronWeb broadcasts to become gasless without changing the call.</p>
 
 <h2>Related</h2>

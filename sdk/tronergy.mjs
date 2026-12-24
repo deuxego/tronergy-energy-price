@@ -20,7 +20,7 @@
 //
 // Docs: https://docs.tronergy.io  ·  Source: https://github.com/deuxego/tronergy-energy-price/tree/main/sdk
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const DEFAULT_BASE_URL = "https://apiv2.tronergy.io";
 
 const PUBLIC_RATE = "/api/relayer_tron/public/rate";
@@ -213,7 +213,7 @@ export class Tronergy {
    * Quote a relay without submitting it. For delegate_energy the response may include
    * quoteId + quoteExpiresAt (about 30 s) which execute() accepts to lock the price.
    */
-  estimate(mode = "delegate_energy", payload = {}, environment = "sandbox") {
+  estimate(mode = "delegate_energy", payload = {}, environment = "live") {
     return this._request("POST", ESTIMATE, { body: { chain: "tron", mode, payload, environment } });
   }
 
@@ -222,7 +222,7 @@ export class Tronergy {
    * retry the same relay. 202 = accepted, 200 = key already used (same operation).
    */
   execute(mode, payload, {
-    environment = "sandbox",
+    environment = "live",
     idempotencyKey = null,
     quoteId = null,
     userAddress = null,
@@ -246,7 +246,7 @@ export class Tronergy {
   }
 
   /** Rent `energyAmount` of energy to `targetAddress` for `durationSeconds` (3600 = 1h). */
-  delegateEnergy(targetAddress, energyAmount, { environment = "sandbox", durationSeconds = 3600, ...kw } = {}) {
+  delegateEnergy(targetAddress, energyAmount, { environment = "live", durationSeconds = 3600, ...kw } = {}) {
     return this.execute(
       "delegate_energy",
       { target_address: targetAddress, energy_amount: energyAmount, duration_seconds: durationSeconds },
@@ -255,12 +255,12 @@ export class Tronergy {
   }
 
   /** Relay a user-signed transaction; Tronergy pays energy and bandwidth. */
-  sponsoredBroadcast(signedTx, { environment = "sandbox", ...kw } = {}) {
+  sponsoredBroadcast(signedTx, { environment = "live", ...kw } = {}) {
     return this.execute("sponsored_broadcast", { signed_tx: signedTx }, { environment, ...kw });
   }
 
   /** Submit up to 25 items by default (account limit may be 100) of one mode. */
-  submitBatch(mode, items, { environment = "sandbox", priority = null, batchIdempotencyKey = null } = {}) {
+  submitBatch(mode, items, { environment = "live", priority = null, batchIdempotencyKey = null } = {}) {
     const body = clean({
       chain: "tron",
       mode,

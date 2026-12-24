@@ -1,4 +1,4 @@
-// Type definitions for sdk/tronergy.mjs (Tronergy API client, v1.0.0)
+// Type definitions for sdk/tronergy.mjs (Tronergy API client, v1.0.1)
 
 export const VERSION: string;
 export const DEFAULT_BASE_URL: string;
@@ -52,7 +52,7 @@ export interface CheapestHours {
 }
 
 export interface ExecuteOptions {
-  environment?: "sandbox" | "live" | string;
+  environment?: "live";
   idempotencyKey?: string | null;
   quoteId?: string | null;
   userAddress?: string | null;
@@ -99,11 +99,11 @@ export class Tronergy {
   cheapestHours(hours?: number, energy?: number): Promise<CheapestHours>;
 
   modes(): Promise<Record<string, unknown>>;
-  estimate(mode?: string, payload?: Record<string, unknown>, environment?: string): Promise<Record<string, unknown>>;
+  estimate(mode?: string, payload?: Record<string, unknown>, environment?: "live"): Promise<Record<string, unknown>>;
   execute(mode: string, payload: Record<string, unknown>, options?: ExecuteOptions): Promise<Record<string, unknown>>;
   delegateEnergy(targetAddress: string, energyAmount: number, options?: ExecuteOptions & { durationSeconds?: number }): Promise<Record<string, unknown>>;
   sponsoredBroadcast(signedTx: Record<string, unknown>, options?: ExecuteOptions): Promise<Record<string, unknown>>;
-  submitBatch(mode: string, items: Record<string, unknown>[], options?: { environment?: string; priority?: string | null; batchIdempotencyKey?: string | null }): Promise<Record<string, unknown>>;
+  submitBatch(mode: string, items: Record<string, unknown>[], options?: { environment?: "live"; priority?: string | null; batchIdempotencyKey?: string | null }): Promise<Record<string, unknown>>;
   getBatch(batchId: string): Promise<Record<string, unknown>>;
   retryBatch(batchId: string): Promise<Record<string, unknown>>;
 
