@@ -35,7 +35,7 @@ GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&en
 ```
 
 `rate` returns `priceTrx`, `sunPerEnergy`, `billedEnergy`, `quotedAt`.
-Prices are market-based and move hourly: over the 7 days to 2026-12-23 22:00 UTC the
+Prices are market-based and move hourly: over the 7 days to 2026-12-24 01:00 UTC the
 65,000-energy price ranged **1.03 – 2.1025 TRX**, with the low in the 05:00–06:00 UTC
 hour (7-day average 1.060 TRX) and the high at 17:00 UTC (7-day average 1.989 TRX).
 (153 hourly quotes, `basis=quote`; repeated “carried” points excluded.)
@@ -122,6 +122,37 @@ rank, archive row); `compare-snapshot.json`'s `tronergy.quoted_at` still records
 the live rate's own timestamp, and the script prints `hour quote: …` when it
 substitutes. Tested against a stub rate of 24.9137 in the 12:00Z hour → row
 written with 27.8462 (the hour's quote).
+
+### The hour's quote is still moving after the snapshot — `tools/settle_archive.py` — 2026-12-24
+
+The rule "take the hour's own price-history quote" is not enough while the hour is
+still open: **the bucket itself is revised**. The 2026-12-24 00:00Z bucket read
+`21.8996 SUN (1.423471)` when the 00:49Z snapshot was taken, and `21.8689 SUN
+(1.4215)` by 01:04Z, after the hour had closed (`audit_archive.py`: `archive=21.8996
+price-history=21.8689`). A row written mid-hour therefore stores a provisional quote
+and the audit flags it — no live-snapshot rule can prevent that, only a pass after
+the hour closes can.
+
+`tools/settle_archive.py` re-checks every **closed** hour in `compare-history.csv`
+against the settled `basis=quote` price-history point and, when they differ by more
+than 0.01 SUN, rebuilds the Tronergy side (price, rank, cheaper count, gap) from the
+recorded board history with the same rules as `backfill_compare_history.py`
+(`reconstructed=yes`, original `snapshot_as_of` kept). Rows that match are untouched,
+so it is idempotent (`--dry-run` exits 1 when a row is out of sync). It lives next to
+`update_compare.py` in the loop, after `backfill_compare_history.py`:
+
+```sh
+python3 tools/settle_archive.py --dry-run   # archive: 68 rows ... 1 closed row(s) differ
+python3 tools/settle_archive.py             # settled 2026-12-24T00:00Z: rank 3/17, gap 0.0565
+python3 tools/update_compare.py --refresh-archive && python3 tools/audit_archive.py
+```
+
+Today's run: 1 row settled (00:00Z, gap 0.0585 → **0.0565 TRX**, still exposed; rank 3/17
+unchanged), `audit_archive.py` 68/68. A 20-second poll of `/rate` across the 01:00Z
+boundary (00:53Z–01:10Z, `run-logs/stepwatch-2026-12-24.csv`) showed the live quote
+flat at `21.7462 SUN` for 17 minutes at the same board minimum (21 SUN), so the
+settled 00:00Z value 21.8689 is not a live quote that was missed — the hour really
+ended there.
 
 ### Hour-of-day averages: `basis=quote` everywhere, including the browser — 2026-12-23
 

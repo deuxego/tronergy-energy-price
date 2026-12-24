@@ -1,33 +1,33 @@
 {
  "schema": "tronergy-price-fallback/1",
- "generated": "2026-12-23T22:44:37Z",
+ "generated": "2026-12-24T01:05:37Z",
  "source": "https://apiv2.tronergy.io/api/relayer_tron/public/rate",
  "probe": {
   "live": true,
   "http": 200,
-  "latency_ms": 134
+  "latency_ms": 154
  },
- "quote_at": "2026-12-23T22:44:13.536Z",
+ "quote_at": "2026-12-24T01:05:13.823Z",
  "stale": false,
  "age_seconds": 0,
  "stale_after_seconds": 3600,
  "quotes": [
   {
    "energy": 65000,
-   "priceTrx": 1.8035,
-   "sunPerEnergy": 27.7462,
-   "quotedAt": "2026-12-23T22:44:13.536Z"
+   "priceTrx": 1.4135,
+   "sunPerEnergy": 21.7462,
+   "quotedAt": "2026-12-24T01:05:13.823Z"
   },
   {
    "energy": 131000,
-   "priceTrx": 3.6449,
-   "sunPerEnergy": 27.8237,
-   "quotedAt": "2026-12-23T22:44:13.536Z"
+   "priceTrx": 2.8589,
+   "sunPerEnergy": 21.8237,
+   "quotedAt": "2026-12-24T01:05:13.816Z"
   }
  ],
  "hours_7d": {
-  "window_from": "2026-12-16T23:00:00.000Z",
-  "window_to": "2026-12-23T23:00:00.000Z",
+  "window_from": "2026-12-17T02:00:00.000Z",
+  "window_to": "2026-12-24T02:00:00.000Z",
   "points": 168,
   "hours_with_quote": 153,
   "hours_without_quote": 15
