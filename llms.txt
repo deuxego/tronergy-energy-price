@@ -31,6 +31,10 @@
 - [Last-known price snapshot + uptime log (JSON)](https://deuxego.github.io/tronergy-energy-price/data/price.json) — the last successful /rate quote for 65k and 131k energy with its quotedAt, age_seconds and a stale flag (true if the probe failed or the quote is older than 1h); probe history in [uptime-log.json](https://deuxego.github.io/tronergy-energy-price/data/uptime-log.json). A fallback snapshot, not a price list — for the live quote use the rate endpoint above
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
+## For AI agents
+- [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry (read-only tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`); source in the [repo](https://github.com/deuxego/tronergy-energy-price/tree/main/mcp)
+- [MCP server page](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) — install and tool list
+
 ## Docs
 - [Tronergy documentation](https://docs.tronergy.io) · [llms-full.txt](https://docs.tronergy.io/llms-full.txt)
 - Main site: https://tronergy.io
