@@ -17,7 +17,7 @@
 {"@type":"Question","name":"What does the TRON energy price API return?","acceptedAnswer":{"@type":"Answer","text":"For /public/rate: priceTrx and priceSun (total price for the requested energy), sunPerEnergy, billedEnergy, currency and quotedAt (server quote timestamp). For /public/price-history: window (from/to), latest, and hourly points with time, priceTrx and sunPerEnergy."}},
 {"@type":"Question","name":"Which energy amounts can I query?","acceptedAnswer":{"@type":"Answer","text":"65,000 energy is one USDT-TRC20 transfer to an address that already holds USDT; 131,000 energy is a transfer to an address that holds no USDT. Both are accepted by the rate and price-history endpoints via the energy parameter."}},
 {"@type":"Question","name":"How far back does the price history go?","acceptedAnswer":{"@type":"Answer","text":"The price-history endpoint returns up to 168 hourly points (7 days) when called with hours=168. Data is bucketed by UTC hour, which is what makes the intraday pattern visible: cheapest around 04:00-05:00 UTC, dearest around 17:00-19:00 UTC."}},
-{"@type":"Question","name":"How does the TRON energy price API relate to burning TRX?","acceptedAnswer":{"@type":"Answer","text":"Without energy, the TRON network burns 6.5 TRX per USDT-TRC20 transfer to an existing holder and 13 TRX to a new holder (100 SUN per energy). The public rate endpoint gives the per-transfer rental price to compare against those burn costs."}},
+{"@type":"Question","name":"How does the TRON energy price API relate to burning TRX?","acceptedAnswer":{"@type":"Answer","text":"Without energy, the TRON network burns 6.5 TRX per USDT-TRC20 transfer to an existing holder and 13.1 TRX to a new holder (100 SUN per energy). The public rate endpoint gives the per-transfer rental price to compare against those burn costs."}},
 {"@type":"Question","name":"Do I need an API key to read the price?","acceptedAnswer":{"@type":"Answer","text":"No. Only the ordering endpoints (renting energy or relaying a transaction) require an x-api-key. The public rate and price-history endpoints are open."}}
 ]}
 </script>
@@ -113,12 +113,12 @@ print(r["priceTrx"], "TRX for 65,000 energy at", r["quotedAt"])</code></pre>
 <p>Want the numbers as a file? <a href="data.html">Free hourly price dataset (CSV / JSON, 7-day window, CC BY 4.0) →</a></p>
 
 <h2>What 65,000 and 131,000 energy mean</h2>
-<p>One USDT-TRC20 transfer to an address that already holds USDT uses about <strong>65,000 energy</strong>; a first-ever transfer to that address uses about <strong>131,000</strong>. Without energy the network burns 100 SUN per unit instead: <strong>6.5 TRX</strong> and <strong>13 TRX</strong> (plus ~345 bytes of bandwidth — 0.345 TRX if the wallet is short — and 1.1 TRX to activate a new account).</p>
+<p>One USDT-TRC20 transfer to an address that already holds USDT uses about <strong>65,000 energy</strong>; a first-ever transfer to that address uses about <strong>131,000</strong>. Without energy the network burns 100 SUN per unit instead: <strong>6.5 TRX</strong> and <strong>13.1 TRX</strong> (plus ~345 bytes of bandwidth — 0.345 TRX if the wallet is short — and 1.1 TRX to activate a new account).</p>
 <table>
 <thead><tr><th>Transfer</th><th>Energy</th><th>Burn TRX</th><th>Tronergy now</th><th>Save</th></tr></thead>
 <tbody>
 <tr><td>To a holder of USDT</td><td>65,000</td><td>6.5 TRX</td><td id="t65">—</td><td id="v65">—</td></tr>
-<tr><td>To a new holder</td><td>131,000</td><td>13 TRX</td><td id="t131">—</td><td id="v131">—</td></tr>
+<tr><td>To a new holder</td><td>131,000</td><td>13.1 TRX</td><td id="t131">—</td><td id="v131">—</td></tr>
 </tbody></table>
 
 <h2>Embed the live price on your site</h2>
@@ -133,7 +133,7 @@ print(r["priceTrx"], "TRX for 65,000 energy at", r["quotedAt"])</code></pre>
 <a class="cta" href="https://tronergy.io/price">See Tronergy's price page →</a>
 
 <footer>
-<p>Data: <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate</code> and <code>GET .../public/price-history</code>. Every figure on this page is fetched live in your browser from those endpoints; the only fixed numbers are the TRON network's own burn costs (6.5 / 13 TRX, 100 SUN per energy). Published by <a href="https://tronergy.io">Tronergy</a>. Ordering API and docs: <a href="https://docs.tronergy.io">docs.tronergy.io</a>.</p>
+<p>Data: <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate</code> and <code>GET .../public/price-history</code>. Every figure on this page is fetched live in your browser from those endpoints; the only fixed numbers are the TRON network's own burn costs (6.5 / 13.1 TRX, 100 SUN per energy). Published by <a href="https://tronergy.io">Tronergy</a>. Ordering API and docs: <a href="https://docs.tronergy.io">docs.tronergy.io</a>.</p>
 </footer>
 </main>
 
@@ -156,7 +156,7 @@ print(r["priceTrx"], "TRX for 65,000 energy at", r["quotedAt"])</code></pre>
     document.getElementById('t65').textContent=fmt(a.priceTrx,2)+' TRX';
     document.getElementById('v65').textContent=Math.round((1-Number(a.priceTrx)/6.5)*100)+'% vs burn';
     document.getElementById('t131').textContent=fmt(b.priceTrx,2)+' TRX';
-    document.getElementById('v131').textContent=Math.round((1-Number(b.priceTrx)/13)*100)+'% vs burn';
+    document.getElementById('v131').textContent=Math.round((1-Number(b.priceTrx)/13.1)*100)+'% vs burn';
   }catch(e){
     stamp.textContent='Live quote unavailable right now — the endpoints above return the current number.';
     document.getElementById('sample').textContent='{\n  "ok": true,\n  "currency": "TRX",\n  "energy": 65000,\n  "priceTrx": "...",\n  "sunPerEnergy": ...,\n  "quotedAt": "..."\n}';

@@ -10,7 +10,7 @@
 <link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="/tronergy-energy-price/llms.txt">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"TRON Energy Price Today — What a USDT Transfer Costs (Live)","url":"https://deuxego.github.io/tronergy-energy-price/","description":"Live TRON energy price for 65,000 and 131,000 energy, and what a USDT-TRC20 transfer costs with and without renting energy.","isPartOf":{"@type":"WebSite","name":"Tronergy price page","url":"https://deuxego.github.io/tronergy-energy-price/"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"Thing","name":"TRON energy price"},"mainEntity":{"@type":"Question","name":"How much does TRON energy cost today?","acceptedAnswer":{"@type":"Answer","text":"Tronergy's public rate API quotes 65,000 energy (one USDT-TRC20 transfer to a holder) and 131,000 energy (a new holder). The price is market-based and moves hourly; over the last 72 hours it ranged from 1.03 to 2.10 TRX per 65,000 energy. Without renting energy the TRON network burns 6.5 TRX for the transfer (13 TRX to a new holder). Live figures are shown at the top of this page and come from https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 (no key)."}}}
+{"@context":"https://schema.org","@type":"WebPage","name":"TRON Energy Price Today — What a USDT Transfer Costs (Live)","url":"https://deuxego.github.io/tronergy-energy-price/","description":"Live TRON energy price for 65,000 and 131,000 energy, and what a USDT-TRC20 transfer costs with and without renting energy.","isPartOf":{"@type":"WebSite","name":"Tronergy price page","url":"https://deuxego.github.io/tronergy-energy-price/"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"Thing","name":"TRON energy price"},"mainEntity":{"@type":"Question","name":"How much does TRON energy cost today?","acceptedAnswer":{"@type":"Answer","text":"Tronergy's public rate API quotes 65,000 energy (one USDT-TRC20 transfer to a holder) and 131,000 energy (a new holder). The price is market-based and moves hourly; over the last 72 hours it ranged from 1.03 to 2.10 TRX per 65,000 energy. Without renting energy the TRON network burns 6.5 TRX for the transfer (13.1 TRX to a new holder). Live figures are shown at the top of this page and come from https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 (no key)."}}}
 </script>
 <style>
 :root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
@@ -56,19 +56,19 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </noscript>
 <!--/STATIC:PRICE-->
 
-<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that holds no USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.1 TRX to activate.</p>
+<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13.1 TRX</strong> to one that holds no USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.1 TRX to activate.</p>
 
 <h2>What a transfer costs</h2>
 <table>
 <thead><tr><th>Transfer</th><th>Energy</th><th>Burn TRX</th><th>Rent from Tronergy</th><th>Save</th></tr></thead>
 <tbody>
 <tr><td>To a holder of USDT</td><td>65,000</td><td>6.5 TRX</td><td id="t65">2.03 TRX</td><td id="v65">4.47 TRX (69%)</td></tr>
-<tr><td>To a new holder</td><td>131,000</td><td>13 TRX</td><td id="t131">4.07 TRX</td><td id="v131">8.93 TRX (69%)</td></tr>
+<tr><td>To a new holder</td><td>131,000</td><td>13.1 TRX</td><td id="t131">4.07 TRX</td><td id="v131">9.03 TRX (69%)</td></tr>
 </tbody></table>
 
 
 <h2>Monthly savings calculator</h2>
-<p class="muted">Same live price as above. Burning costs are the network's: 6.5 TRX per transfer to an address that already holds USDT, 13 TRX to a new holder (energy only; bandwidth and 1.1 TRX activation are charged separately when needed).</p>
+<p class="muted">Same live price as above. Burning costs are the network's: 6.5 TRX per transfer to an address that already holds USDT, 13.1 TRX to a new holder (energy only; bandwidth and 1.1 TRX activation are charged separately when needed).</p>
 <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <label style="font-size:14px">Transfers per month
@@ -159,9 +159,9 @@ const fmt=n=>Number(n).toFixed(2);
       fetch(API+'/rate?energy=131000').then(r=>r.json())]);
     const a=Number(r65.priceTrx), b=Number(r131.priceTrx);
     $('p65').textContent=fmt(a)+' TRX'; $('p131').textContent=fmt(b)+' TRX';
-    $('s65').textContent='Save '+Math.round((1-a/6.5)*100)+'% vs burning'; $('s131').textContent='Save '+Math.round((1-b/13)*100)+'% vs burning';
+    $('s65').textContent='Save '+Math.round((1-a/6.5)*100)+'% vs burning'; $('s131').textContent='Save '+Math.round((1-b/13.1)*100)+'% vs burning';
     $('t65').textContent=fmt(a)+' TRX'; $('t131').textContent=fmt(b)+' TRX';
-    $('v65').textContent=(6.5-a).toFixed(2)+' TRX ('+Math.round((1-a/6.5)*100)+'%)'; $('v131').textContent=(13-b).toFixed(2)+' TRX ('+Math.round((1-b/13)*100)+'%)';
+    $('v65').textContent=(6.5-a).toFixed(2)+' TRX ('+Math.round((1-a/6.5)*100)+'%)'; $('v131').textContent=(13.1-b).toFixed(2)+' TRX ('+Math.round((1-b/13.1)*100)+'%)';
     $('stamp').textContent='Live price '+new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC · source: Tronergy public API';
     {const sn=document.getElementById('staleNotice'); if(sn) sn.remove();}
     window.__rates={a:a,b:b};calc();

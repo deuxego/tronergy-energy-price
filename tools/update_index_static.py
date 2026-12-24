@@ -84,7 +84,7 @@ def main():
         v = [x for h in range(s, s + 4) for x in by.get(h % 24, [])]
         block_rows.append((f"{s:02d}:00–{e:02d}:59", sum(v) / len(v)))
 
-    save65 = round((1 - a / 6.5) * 100); save131 = round((1 - b / 13) * 100)
+    save65 = round((1 - a / 6.5) * 100); save131 = round((1 - b / 13.1) * 100)
     block_html = "\n".join(
         f"<tr><td>{w} UTC</td><td>{two(avg)} TRX</td></tr>" for w, avg in block_rows)
 
@@ -131,7 +131,7 @@ def main():
             sys.exit(f"cost-table cell {sid} not found in index.html")
         src = pat.sub(lambda m: m.group(1) + value + m.group(2), src, count=1)
     cell("t65", f"{two(a)} TRX"); cell("v65", f"{two(6.5 - a)} TRX ({save65}%)")
-    cell("t131", f"{two(b)} TRX"); cell("v131", f"{two(13 - b)} TRX ({save131}%)")
+    cell("t131", f"{two(b)} TRX"); cell("v131", f"{two(13.1 - b)} TRX ({save131}%)")
     src = re.sub(r'<span class="muted">Loading 7-day hourly data…[^<]*</span>',
                  f'<span class="muted">Loading 7-day hourly data… (no-JS snapshot {stamp}: 04:00–06:00 UTC is the cheap window)</span>',
                  src, count=1)

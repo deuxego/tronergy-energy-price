@@ -151,7 +151,7 @@ for event in tg.stream(op["operationId"]):         # Server-Sent Events, one dic
       document.getElementById('p65').textContent=fmt(a.priceTrx)+' TRX';
       document.getElementById('p131').textContent=fmt(b.priceTrx)+' TRX';
       document.getElementById('s65').textContent=Math.round((1-Number(a.priceTrx)/6.5)*100)+'% vs burn (6.5 TRX)';
-      document.getElementById('s131').textContent=Math.round((1-Number(b.priceTrx)/13)*100)+'% vs burn (13 TRX)';
+      document.getElementById('s131').textContent=Math.round((1-Number(b.priceTrx)/13.1)*100)+'% vs burn (13.1 TRX)';
       stamp.textContent='Live quote '+String(a.quotedAt).slice(0,16).replace('T',' ')+' UTC — '+a.sunPerEnergy+' SUN/energy';
     }catch(e){
       stamp.textContent='Live quote unavailable right now — the API endpoints above return the current number.';
