@@ -21,7 +21,7 @@
 - [Send USDT without TRX (gasless API)](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 25
 - [Price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html)
 - [Hourly price dataset (CSV/JSON, CC BY 4.0)](https://deuxego.github.io/tronergy-energy-price/data.html)
-- [Official packages for TypeScript, Python, PHP and n8n](https://github.com/Tronergy/tronergy-packages) — installed from GitHub releases, not on npm, PyPI or Packagist yet
+- [Official packages for TypeScript, Python, PHP and n8n](https://github.com/Tronergy/tronergy-packages) — on npm and PyPI as `tronergy`, on Packagist as `tronergy/tronergy-php`; the n8n node installs from GitHub
 - Older one-file clients, replaced by the packages: [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html) · [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html)
 - [MCP server for AI agents](https://deuxego.github.io/tronergy-energy-price/mcp-server.html)
 - [Embeddable live price widget](https://deuxego.github.io/tronergy-energy-price/widget.html)
@@ -35,9 +35,9 @@
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 
 ## For AI agents
-- [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry, v1.2.0 (four read-only tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`, `estimate_transfer_cost`); source in the [repo](https://github.com/deuxego/tronergy-energy-price/tree/main/mcp)
-- **Hosted MCP endpoint, no install:** `https://docs.tronergy.io/mcp` (streamable HTTP, no key) — tools `get_energy_price` and `estimate_usdt_transfer`
-- [MCP server page](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) — install and tool list
+- [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry, v2.0.0, for the hosted server
+- **Hosted MCP endpoint, no install:** `https://docs.tronergy.io/mcp` (streamable HTTP). Without a key: live prices, price history and energy orders without an account. With an API key in `x-api-key`: energy rentals, USDT relays, swaps, balance and webhooks. Without spending tools: `https://docs.tronergy.io/mcp/read-only`. [Guide](https://docs.tronergy.io/docs/guides/mcp)
+- [Local MCP server](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) — a download with four read-only price tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`, `estimate_transfer_cost`
 
 ## Docs
 - [Tronergy documentation](https://docs.tronergy.io) · [llms-full.txt](https://docs.tronergy.io/llms-full.txt)

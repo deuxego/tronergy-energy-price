@@ -37,13 +37,21 @@ curl "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&
 
 Prices change during the day. Every answer to the first request includes the time of the quote. The fields are described in the [price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html).
 
-## TRON energy price MCP server
+## Tronergy MCP server
 
-Let Claude, Cursor or VS Code answer with the live price. Read-only: no API key, no account and no wallet. There are two ways to use it.
+Let Claude, Cursor or VS Code answer with the live price, and with your API key also order. There are two servers, with different tools.
 
 ### Hosted server: nothing to install
 
-The address is `https://docs.tronergy.io/mcp`. It has two tools: `get_energy_price` (rent 65,000 or 131,000 energy, compared with burning TRX) and `estimate_usdt_transfer` (one USDT transfer: burned, with rented energy, or relayed).
+The address is `https://docs.tronergy.io/mcp`. What it can do depends on the key:
+
+| Connection | What the assistant can do |
+|---|---|
+| Without a key | Read live prices and the price history, and prepare an energy order that you pay from your own wallet |
+| With a [Tronergy API key](https://docs.tronergy.io/docs/authentication) in the header `x-api-key` | Also rent energy, relay USDT transfers that you signed, swap tokens, and read your balance, orders and webhooks |
+| At `https://docs.tronergy.io/mcp/read-only` | Only read |
+
+No tool accepts a private key. Transactions come back unsigned, and you sign them yourself. Two tools spend your prepaid balance, `rent_energy` and `submit_signed_transaction`. Both need a maximum price and order nothing if the price is above it at the last check.
 
 **Claude Code**
 
@@ -65,11 +73,11 @@ claude mcp add --transport http tronergy https://docs.tronergy.io/mcp
 
 Then ask: *What does it cost to send USDT on TRON now if the recipient already holds USDT, and if it holds none?* The answer gives the time of the quote. You can compare it with the [public price feed](https://apiv2.tronergy.io/api/relayer_tron/public/price-feed).
 
-Claude on the web, other clients and limits: [setup guide](https://docs.tronergy.io/docs/guides/mcp).
+Your API key, Claude on the web, all tools and the limits: [setup guide](https://docs.tronergy.io/docs/guides/mcp).
 
 ### Local server: price history and cheapest hours
 
-Download the `.mcpb` file from [Releases](https://github.com/deuxego/tronergy-energy-price/releases) and open it in Claude Desktop. This server runs on your computer and has four tools:
+Download the `.mcpb` file from [Releases](https://github.com/deuxego/tronergy-energy-price/releases) and open it in Claude Desktop. This server runs on your computer, only reads prices, takes no key and has four tools:
 
 - `get_energy_price`: current price for an amount of energy
 - `get_price_history`: lowest, highest and average price over up to 168 hours

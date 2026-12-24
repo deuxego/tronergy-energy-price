@@ -1,4 +1,18 @@
-# Tronergy price MCP server
+# Tronergy MCP servers
+
+There are two. They are separate programs with different tools.
+
+| | Hosted server | Local price server |
+|---|---|---|
+| Where | `https://docs.tronergy.io/mcp` | the file in this folder |
+| Version | 2.0.0 | 1.2.0 |
+| Without a key | live prices, and energy orders that you pay from your own wallet | live prices |
+| With a Tronergy API key | also energy rentals, USDT relays, token swaps, balance and webhooks | takes no key |
+| [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.tronergy) | `io.tronergy/energy-price` 2.0.0, from [server.json](server.json) | `io.tronergy/energy-price` 1.2.0 |
+
+Setup and tools of the hosted server: [MCP guide](https://docs.tronergy.io/docs/guides/mcp). Its address without spending tools is `https://docs.tronergy.io/mcp/read-only`.
+
+## Local price server
 
 Single-file Model Context Protocol server (stdio, zero dependencies, Node 18+) that exposes the
 public Tronergy price API as four read-only tools for AI assistants.
@@ -37,8 +51,7 @@ Add it to your client, e.g. Claude Desktop `claude_desktop_config.json`:
 
 ## Notes
 
-- Read-only. Ordering endpoints (`delegate_energy`, `sponsored_broadcast`) require an `x-api-key`
-  and are intentionally not exposed here.
+- Read-only. To order energy or relay a transfer from an assistant, use the hosted server with an API key.
 - Wrong input is refused with a clear message, never replaced by a default. `energy` is a whole number from 32,000 to 6,500,000.
 - The public `/rate` endpoint quotes up to 6,500,000 energy per request. `estimate_transfer_cost` asks for
   larger totals in parts.
