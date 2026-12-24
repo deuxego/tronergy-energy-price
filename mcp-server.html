@@ -95,14 +95,14 @@ node tronergy-mcp.mjs   # speaks JSON-RPC on stdin/stdout; wait for your client 
 <p class="muted">Actual <code>tools/call</code> result for <code>get_energy_price</code> with no arguments, captured while this page was built:</p>
 <pre><code>{
   "energy": 65000,
-  "priceTrx": 2.1325,
-  "sunPerEnergy": 32.8077,
+  "priceTrx": 2.0285,
+  "sunPerEnergy": 31.2077,
   "burnTrx": 6.5,
-  "savingsVsBurnPct": 67.2,
-  "quotedAt": "2026-12-24T17:58:42.552Z",
+  "savingsVsBurnPct": 68.8,
+  "quotedAt": "2026-12-24T18:05:00.884Z",
   "source": "Tronergy public rate API (no key)"
 }</code></pre>
-<p class="muted">And for <code>get_cheapest_hours</code> over the last 168 hours: cheapest hour 04:00 UTC at 1.0712 TRX average, cheapest 2-hour window 04:00-06:00 UTC at 1.0712 TRX average, dearest hour 17:00 UTC at 2.0046 TRX (quoted 2026-12-24T17:59Z). The price moves hourly — that is the point of asking the API rather than hard-coding a number.</p>
+<p class="muted">And for <code>get_cheapest_hours</code> over the last 168 hours: cheapest hour 04:00 UTC at 1.0712 TRX average, cheapest 2-hour window 04:00-06:00 UTC at 1.0712 TRX average, dearest hour 17:00 UTC at 2.0046 TRX (quoted 2026-12-24T18:05Z). The price moves hourly — that is the point of asking the API rather than hard-coding a number.</p>
 
 <h2>Example questions the agent can now answer</h2>
 <pre tabindex="0"><code>"What does TRON energy cost right now for a USDT transfer?"

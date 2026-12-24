@@ -75,7 +75,7 @@ console.log(p.priceTrx, "TRX", p.sunPerEnergy, "SUN/energy", p.quotedAt);
 const h = await tg.priceHistory(168);      // 168 hourly points
 const c = await tg.cheapestHours();        // avg per UTC hour + cheapest 2-hour window
 console.log(c.cheapest_window, c.dearest_hour);</code></pre>
-<p class="muted">Actual output while this page was built (2026-12-24T17:59Z): <code>2.132500 TRX 32.8077 SUN/energy</code>, latest history point <code>2.1325</code> at 17:00Z, cheapest hour <code>04:00 UTC 1.0712 TRX avg</code>, cheapest 2-hour window <code>04:00–06:00 UTC 1.0712 TRX avg</code>, dearest hour <code>17:00 UTC 2.0046 TRX</code>. The price moves hourly — that is why you read it from the API rather than hard-coding it.</p>
+<p class="muted">Actual output while this page was built (2026-12-24T18:05Z): <code>2.028500 TRX 31.2077 SUN/energy</code>, latest history point <code>2.0285</code> at 18:00Z, cheapest hour <code>04:00 UTC 1.0712 TRX avg</code>, cheapest 2-hour window <code>04:00–06:00 UTC 1.0712 TRX avg</code>, dearest hour <code>17:00 UTC 2.0046 TRX</code>. The price moves hourly — that is why you read it from the API rather than hard-coding it.</p>
 
 <h2>Rent energy</h2>
 <pre tabindex="0"><code>const tg = new Tronergy("omk_1a2b3c4d.&lt;secret&gt;");   // create a key at tronergy.io
