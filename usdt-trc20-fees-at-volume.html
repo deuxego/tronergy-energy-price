@@ -122,8 +122,8 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
     $('stake').textContent=fmt(energy/30/9.60)+' TRX locked';
     if(q65==null){ $('rent').textContent='…'; $('save').textContent='…'; return; }
     const rent=n*(1-p)*q65+n*p*(q131!=null?q131:q65*2);
-    $('rent').textContent=fmt(rent)+' TRX ('+fmt(rent/n)+' TRX per 1,000 sends)';
-    $('save').textContent=fmt(burn-rent)+' TRX ('+Math.round((1-rent/burn)*100)+'%)';
+    $('rent').textContent=fmt(rent)+' TRX'+(n?' ('+(rent/n).toFixed(2)+' TRX per transfer)':'');
+    $('save').textContent=fmt(burn-rent)+' TRX'+(burn?' ('+Math.round((1-rent/burn)*100)+'%)':'');
   }
   tx.addEventListener('input',render);pct.addEventListener('input',render);
   try{
