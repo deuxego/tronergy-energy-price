@@ -10,6 +10,10 @@ public Tronergy price API as four read-only tools for AI assistants.
 
 Data source: `https://apiv2.tronergy.io/api/relayer_tron/public/{rate,price-history}` (no key).
 
+## Install in one click
+
+Download `tronergy-energy-price-mcp.mcpb` from the [releases page](https://github.com/deuxego/tronergy-energy-price/releases) and open it with Claude Desktop. No account, key or wallet is needed.
+
 ## Run
 
     node tronergy-mcp.mjs
@@ -39,3 +43,4 @@ Add it to your client, e.g. Claude Desktop `claude_desktop_config.json`:
   differs by size band (e.g. 23.99 SUN below 1,000,000 energy vs 26.99 SUN at/above it on
   2026-12-19); `estimate_transfer_cost` quotes totals above 6,500,000 energy in chunks.
 - Docs page: https://deuxego.github.io/tronergy-energy-price/mcp-server.html
+- Code licence: MIT.
