@@ -62,10 +62,10 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <tr><td><code>get_cheapest_hours</code></td><td><code>hours</code> 24–168 (default 168), <code>energy</code></td><td>Average price per UTC hour, cheapest 2-hour window, dearest hour</td></tr>
 <tr><td><code>estimate_transfer_cost</code></td><td><code>transfers</code>, <code>newAddresses</code></td><td>Total energy, rental price now, network burn cost, saved TRX and %</td></tr>
 </tbody></table>
-<p class="muted">The tools are read-only. To rent energy or relay a transfer from an assistant, use the <a href="https://docs.tronergy.io/docs/guides/mcp">hosted server with an API key</a>.</p>
+<p class="muted">The tools are read-only. To rent energy or relay a transfer from an assistant, use the <a href="https://docs.tronergy.io/docs/guides/mcp">hosted server and sign in</a>.</p>
 
 <h2>Install</h2>
-<p><strong>No install:</strong> Tronergy also serves an MCP endpoint over streamable HTTP at <code>https://docs.tronergy.io/mcp</code>. Without a key it reads live prices and prepares energy orders that you pay from your own wallet. With a Tronergy API key it can also rent energy and relay USDT transfers that you signed. See the <a href="https://docs.tronergy.io/docs/guides/mcp">setup and tool list</a>. The local server below only reads prices.</p>
+<p><strong>No install:</strong> Tronergy also serves an MCP endpoint over streamable HTTP at <code>https://docs.tronergy.io/mcp</code>. Without an account it reads live prices and prepares energy orders that you pay from your own wallet. At <code>https://docs.tronergy.io/mcp/account</code> you sign in, and if you allow spending it can also rent energy and relay USDT transfers that you signed, up to your limit. See the <a href="https://docs.tronergy.io/docs/guides/mcp">setup and tool list</a>. The local server below only reads prices.</p>
 <p>Save the file anywhere on your machine:</p>
 <pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/mcp/tronergy-mcp.mjs
 node tronergy-mcp.mjs   # speaks JSON-RPC on stdin/stdout; wait for your client to connect</code></pre>

@@ -39,41 +39,41 @@ Prices change during the day. Every answer to the first request includes the tim
 
 ## Tronergy MCP server
 
-Let Claude, Cursor or VS Code answer with the live price, and with your API key also order. There are two servers, with different tools.
+Let Claude, ChatGPT, Cursor or VS Code answer with the live price, and use your Tronergy account if you sign in. There are two servers, with different tools.
 
 ### Hosted server: nothing to install
 
-The address is `https://docs.tronergy.io/mcp`. What it can do depends on the key:
-
-| Connection | What the assistant can do |
+| Address | What the assistant can do |
 |---|---|
-| Without a key | Read live prices and the price history, and prepare an energy order that you pay from your own wallet |
-| With a [Tronergy API key](https://docs.tronergy.io/docs/authentication) in the header `x-api-key` | Also rent energy, relay USDT transfers that you signed, swap tokens, and read your balance, orders and webhooks |
-| At `https://docs.tronergy.io/mcp/read-only` | Only read |
+| `https://docs.tronergy.io/mcp/account` | You sign in in the browser and press Allow. It can then also read your balance and orders. If you allow spending, it can rent energy and relay USDT transfers that you signed, up to your limit for 24 hours |
+| `https://docs.tronergy.io/mcp` | No account: read live prices and the price history, and prepare an energy order that you pay from your own wallet |
 
-No tool accepts a private key. Transactions come back unsigned, and you sign them yourself. Two tools spend your prepaid balance, `rent_energy` and `submit_signed_transaction`. Both need a maximum price and order nothing if the price is above it at the last check.
+Servers and scripts send a [Tronergy API key](https://docs.tronergy.io/docs/authentication) in the header `x-api-key` to `https://docs.tronergy.io/mcp`.
+
+No tool accepts a private key. Transactions come back unsigned, and you sign them yourself. Two tools spend your prepaid TRX balance, `rent_energy` and `submit_signed_transaction`. Both need a maximum price and order nothing if the price is above it at the last check.
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport http tronergy https://docs.tronergy.io/mcp
+claude mcp add --transport http tronergy https://docs.tronergy.io/mcp/account
+claude mcp login tronergy
 ```
 
-**VS Code:** [review and install the server](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tronergy%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fdocs.tronergy.io%252Fmcp%2522%257D). Check the address before you approve it.
+**VS Code:** [review and install the server](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tronergy%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fdocs.tronergy.io%252Fmcp%252Faccount%2522%257D). Check the address before you approve it.
 
 **Cursor:** add this to `~/.cursor/mcp.json`.
 
 ```json
 {
   "mcpServers": {
-    "tronergy": { "url": "https://docs.tronergy.io/mcp" }
+    "tronergy": { "url": "https://docs.tronergy.io/mcp/account" }
   }
 }
 ```
 
 Then ask: *What does it cost to send USDT on TRON now if the recipient already holds USDT, and if it holds none?* The answer gives the time of the quote. You can compare it with the [public price feed](https://apiv2.tronergy.io/api/relayer_tron/public/price-feed).
 
-Your API key, Claude on the web, all tools and the limits: [setup guide](https://docs.tronergy.io/docs/guides/mcp).
+Claude on the web, ChatGPT, all tools and the limits: [setup guide](https://docs.tronergy.io/docs/guides/mcp).
 
 ### Local server: price history and cheapest hours
 
