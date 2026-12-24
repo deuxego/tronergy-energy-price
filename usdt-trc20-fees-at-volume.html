@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html">
 <link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="USDT TRC-20 fees at volume: 1,000 to 100,000 transfers a month">
-<meta property="og:description" content="1,000 transfers/month: 7,800 TRX burned vs 1,790 TRX renting energy vs 270,743 TRX staked. Live calculator, public price API, no key.">
+<meta property="og:description" content="1,000 transfers/month: 7,820 TRX burned vs 1,790 TRX renting energy vs 271,437 TRX staked. Live calculator, public price API, no key.">
 <meta property="og:type" content="article">
 <style>
 :root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
@@ -32,10 +32,10 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How much does it cost to send 1,000 USDT TRC-20 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At the network burn rate (100 SUN per energy, 6.5 TRX for a transfer to an address that already holds USDT and 13 TRX to a new holder) 1,000 transfers a month costs 7,800 TRX if you burn, assuming 20% go to new holders. Renting TRON energy costs about 1,800 TRX at the median Tronergy price of 17 to 24 December 2026 (1.50 TRX and 3.02 TRX per transfer). Staking enough TRX to cover the same energy requires locking about 270,743 TRX."}},
-{"@type":"Question","name":"Is renting TRON energy cheaper than staking?","acceptedAnswer":{"@type":"Answer","text":"For a fixed monthly payout volume, renting needs no locked capital: staking enough TRX for 10,000 transfers a month locks about 2,707,428 TRX and unstaking takes 14 days. Renting is priced per transfer and sized per transfer (65,000 energy to a holder, 130,000 to an address without USDT)."}},
-{"@type":"Question","name":"Why do transfers to addresses without USDT cost more?","acceptedAnswer":{"@type":"Answer","text":"A USDT transfer to an address that holds no USDT needs about twice the energy — 130,000 instead of 65,000 — because the recipient's token balance has to be created. An order can also activate an address that has never been used."}},
-{"@type":"Question","name":"What is the USDT TRC-20 fee at 100,000 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At 100,000 transfers a month, burning costs 780,000 TRX, renting energy costs about 180,000 TRX at the median Tronergy price of 17 to 24 December 2026, and staking would require locking about 27,074,273 TRX. Bandwidth and address activation are extra in every case."}},
+{"@type":"Question","name":"How much does it cost to send 1,000 USDT TRC-20 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At the network burn rate (100 SUN per energy, 6.5 TRX for a transfer to an address that already holds USDT and 13.1 TRX to an address that holds no USDT) 1,000 transfers a month costs 7,820 TRX if you burn, assuming 20% go to addresses without USDT. Renting TRON energy costs about 1,800 TRX at the median Tronergy price of 17 to 24 December 2026 (1.50 TRX and 3.02 TRX per transfer). Staking enough TRX to cover the same energy requires locking about 271,437 TRX."}},
+{"@type":"Question","name":"Is renting TRON energy cheaper than staking?","acceptedAnswer":{"@type":"Answer","text":"For a fixed monthly payout volume, renting needs no locked capital: staking enough TRX for 10,000 transfers a month locks about 2,714,370 TRX and unstaking takes 14 days. Renting is priced per transfer and sized per transfer (65,000 energy to a holder, 131,000 to an address without USDT)."}},
+{"@type":"Question","name":"Why do transfers to addresses without USDT cost more?","acceptedAnswer":{"@type":"Answer","text":"A USDT transfer to an address that holds no USDT needs about twice the energy — 131,000 instead of 65,000 — because the recipient's token balance has to be created. An order can also activate an address that has never been used."}},
+{"@type":"Question","name":"What is the USDT TRC-20 fee at 100,000 transfers a month?","acceptedAnswer":{"@type":"Answer","text":"At 100,000 transfers a month, burning costs 782,000 TRX, renting energy costs about 180,000 TRX at the median Tronergy price of 17 to 24 December 2026, and staking would require locking about 27,143,694 TRX. Bandwidth and address activation are extra in every case."}},
 {"@type":"Question","name":"How do I get the current TRON energy price?","acceptedAnswer":{"@type":"Answer","text":"GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000 returns the live quote with no API key. The price is market-based and changes hourly — from 17 to 24 December 2026 it ranged from 1.03 to 2.10 TRX per 65,000 energy."}}
 ]}
 </script>
@@ -45,7 +45,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <h1>USDT TRC-20 fees at volume</h1>
 <p class="muted">What 1,000 to 100,000 USDT transfers a month cost: burning TRX, renting TRON energy per transfer, or staking. Energy only; bandwidth and address activation are extra in every case.</p>
 
-<p>Every USDT-TRC20 transfer from a wallet with no energy burns TRX: <strong>6.5 TRX</strong> to an address that already holds USDT and <strong>13 TRX</strong> to a holder that is new (100 SUN per energy, 65,000 and 130,000 energy). That is the network's price, and it does not fall with volume — 100,000 transfers a month burns 780,000 TRX.</p>
+<p>Every USDT-TRC20 transfer from a wallet with no energy burns TRX: <strong>6.5 TRX</strong> to an address that already holds USDT and <strong>13.1 TRX</strong> to an address that holds no USDT (100 SUN per energy, 65,000 and 131,000 energy). That is the network's price, and it does not fall with volume — 100,000 transfers a month burns 782,000 TRX.</p>
 
 <p>Renting energy costs less: the same 100,000 transfers cost about <strong>180,000 TRX</strong> at the median Tronergy price of 17 to 24 December 2026. Staking is the third option. It locks a large balance in exchange for a smaller cost per transfer.</p>
 
@@ -54,12 +54,12 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <table>
 <thead><tr><th>Transfers / month</th><th>Burn TRX</th><th>Rent from Tronergy</th><th>Or stake (TRX locked)</th></tr></thead>
 <tbody>
-<tr><td>1,000</td><td>7,800 TRX</td><td>1,800 TRX</td><td>270,743 TRX</td></tr>
-<tr><td>10,000</td><td>78,000 TRX</td><td>18,000 TRX</td><td>2,707,428 TRX</td></tr>
-<tr><td>50,000</td><td>390,000 TRX</td><td>90,000 TRX</td><td>13,537,137 TRX</td></tr>
-<tr><td>100,000</td><td>780,000 TRX</td><td>180,000 TRX</td><td>27,074,273 TRX</td></tr>
+<tr><td>1,000</td><td>7,820 TRX</td><td>1,800 TRX</td><td>271,437 TRX</td></tr>
+<tr><td>10,000</td><td>78,200 TRX</td><td>18,000 TRX</td><td>2,714,370 TRX</td></tr>
+<tr><td>50,000</td><td>391,000 TRX</td><td>90,000 TRX</td><td>13,571,848 TRX</td></tr>
+<tr><td>100,000</td><td>782,000 TRX</td><td>180,000 TRX</td><td>27,143,694 TRX</td></tr>
 </tbody></table>
-<p class="muted">Burn and stake columns: <a href="https://tronergy.io/business">tronergy.io/business</a>, read 2026-12-19. Rent column: 152 hourly quotes from the public price history, 03:00 UTC on 17 December to 01:00 UTC on 24 December. The price changes during the day, so use the calculator below for the price now.</p>
+<p class="muted">Burn and stake columns: calculated on 24 December 2026 from 78,200 energy per transfer on average. Rent column: 152 hourly quotes from the public price history, 03:00 UTC on 17 December to 01:00 UTC on 24 December. The price changes during the day, so use the calculator below for the price now.</p>
 
 <h2>Run your own numbers (live price)</h2>
 <div class="box calc">
@@ -77,7 +77,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
   </table>
   <p class="muted" id="calcNote" style="margin:12px 0 0">Loading live price…</p>
 </div>
-<p class="muted">Formula: 65,000 energy per ordinary transfer, 130,000 per transfer to a new holder; burn 100 SUN per energy; stake ≈ 9.60 energy per TRX per day over 30 days. Live quotes come from the public <code>/rate</code> endpoint, no key.</p>
+<p class="muted">Formula: 65,000 energy per ordinary transfer, 131,000 per transfer to an address without USDT; burn 100 SUN per energy; stake ≈ 9.60 energy per TRX per day over 30 days. Live quotes come from the public <code>/rate</code> endpoint, no key.</p>
 
 <h2>Why rent instead of stake</h2>
 <table>
@@ -85,7 +85,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <tbody>
 <tr><td>Capital locked</td><td>None — paid per transfer</td><td>≈ 2.7M TRX for 10,000 transfers/month</td></tr>
 <tr><td>Time to unwind</td><td>Immediate</td><td>14 days to unstake</td></tr>
-<tr><td>Right sized</td><td>65,000 or 130,000 per send, priced per order</td><td>Fixed — overpay on normal sends, underpay on new holders</td></tr>
+<tr><td>Right sized</td><td>65,000 or 131,000 per send, priced per order</td><td>Fixed — overpay on normal sends, underpay when the recipient holds no USDT</td></tr>
 <tr><td>Tracking</td><td>Order status polled or streamed before the send</td><td>On-chain delegation state</td></tr>
 </tbody></table>
 
@@ -117,7 +117,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
   const fmt=n=>Math.round(n).toLocaleString('en-US');
   function render(){
     const n=Math.max(0,Number(tx.value)||0), p=Math.min(100,Math.max(0,Number(pct.value)||0))/100;
-    const energy=(n*(1-p)*65000+n*p*130000);
+    const energy=(n*(1-p)*65000+n*p*131000);
     const burn=energy*100/1e6;
     $('burn').textContent=fmt(burn)+' TRX';
     $('stake').textContent=fmt(energy/30/9.60)+' TRX locked';
