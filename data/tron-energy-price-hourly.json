@@ -3,10 +3,10 @@
   "description": "Average, min and max price of 65,000 TRON energy (one USDT-TRC20 transfer) per UTC hour of day, aggregated from Tronergy's public hourly price-history API.",
   "source": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000",
   "source_api": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history",
-  "generated_at": "2026-12-24T13:38:55Z",
+  "generated_at": "2026-12-24T15:54:03Z",
   "window": {
-    "from": "2026-12-17T14:00:00.000Z",
-    "to": "2026-12-24T14:00:00.000Z"
+    "from": "2026-12-17T16:00:00.000Z",
+    "to": "2026-12-24T16:00:00.000Z"
   },
   "energy": 65000,
   "interval": "hour",
@@ -132,19 +132,19 @@
     },
     {
       "hour_utc": "14:00",
-      "avg_trx": 1.8121,
+      "avg_trx": 1.8048,
       "min_trx": 1.4785,
-      "max_trx": 1.9937,
+      "max_trx": 1.9425,
       "samples": 7,
-      "avg_sun_per_energy": 27.878
+      "avg_sun_per_energy": 27.766
     },
     {
       "hour_utc": "15:00",
-      "avg_trx": 1.8041,
+      "avg_trx": 1.8264,
       "min_trx": 1.4785,
-      "max_trx": 1.9985,
+      "max_trx": 2.0285,
       "samples": 7,
-      "avg_sun_per_energy": 27.756
+      "avg_sun_per_energy": 28.098
     },
     {
       "hour_utc": "16:00",
