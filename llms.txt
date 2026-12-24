@@ -13,9 +13,9 @@
 ## Pages (this site)
 - [TRON energy price today](https://deuxego.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
 - [When is TRON energy cheapest?](https://deuxego.github.io/tronergy-energy-price/cheapest-time.html) — 7-day average by UTC hour; cheapest window 04:00–06:00 UTC, dearest 16:00–19:00 UTC
-- [TRON energy price by hour — the whole market](https://deuxego.github.io/tronergy-energy-price/market-by-hour.html) — 7-day board-wide 1h quotes for 65,000 energy across ~24 reporting providers: cheapest 04:00–05:00 UTC (avg 14.43 SUN / 0.938 TRX), dearest 16:00–17:00 UTC (29.90 SUN / 1.944 TRX); median provider ~38–40 SUN all day; JSON: data/market-by-hour.json
-- [TRON energy price comparison — live board, 65k/1h snapshot](https://deuxego.github.io/tronergy-energy-price/compare.html) — timestamped comparison plus an hourly archive (cheapest, Tronergy rank, gap to cheapest, whether the 0.05-TRX guarantee held); Tronergy shown from its own API (disclosed)
-- [API uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) — the one incident (20 Dec 2026, 14 h 48 min of HTTP 502), the 15 archive hours left empty because no quote exists for them, and the probe log since
+- [Who pays the USDT fee on TRON](https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html) — one week of blocks (17 to 24 December 2026): 91.1% of successful direct USDT transfers burned no TRX for energy, 7.8% burned TRX for all of it; method, limits and CSV
+- [TRON fee statistics](https://deuxego.github.io/tronergy-energy-price/tron-fee-statistics.html) — monthly: energy per USDT transfer, network prices, share of transfers that burn TRX, Tronergy price range
+- [API uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) — one incident on 20 December 2026 (14 h 48 min), the hours without a quote and the checks since
 - [USDT TRC-20 fees at volume](https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) — 1,000 to 100,000 transfers/month
 - [Send USDT without TRX (gasless API)](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 100
 - [Price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html)
@@ -26,9 +26,8 @@
 ## Machine-readable data
 - [Hourly average price CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")
 - [Same data as JSON](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
-- [Comparison snapshot JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-snapshot.json) — the latest 65k/1h market snapshot: all active board providers, cheapest, median, Tronergy rank (CC BY 4.0)
-- [Comparison history CSV](https://deuxego.github.io/tronergy-energy-price/data/compare-history.csv) — one row per UTC hour: board cheapest/median/max, Tronergy SUN, rank if listed, gap to cheapest (CC BY 4.0) · [JSON](https://deuxego.github.io/tronergy-energy-price/data/compare-history.json)
-- [Market side of archive hours with no Tronergy quote (JSON)](https://deuxego.github.io/tronergy-energy-price/data/compare-history-gaps.json) — cheapest/cheapest provider/median per UTC hour from the TEnergy per-provider history; Tronergy columns intentionally empty (CC BY 4.0)
+- [TRON fee statistics CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-fee-statistics.csv) — one row per number and month (CC BY 4.0)
+- [USDT fee study, totals by hour](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-hour.csv) · [by result](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-result.csv) · [by block](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-block.csv) (CC BY 4.0)
 - [Last-known price snapshot + uptime log (JSON)](https://deuxego.github.io/tronergy-energy-price/data/price.json) — the last successful /rate quote for 65k and 131k energy with its quotedAt, age_seconds and a stale flag (true if the probe failed or the quote is older than 1h); probe history in [uptime-log.json](https://deuxego.github.io/tronergy-energy-price/data/uptime-log.json). A fallback snapshot, not a price list — for the live quote use the rate endpoint above
 - [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
 

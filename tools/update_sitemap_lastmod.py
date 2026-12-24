@@ -2,7 +2,7 @@
 """Set <lastmod> in sitemap.xml to the date each page really changed.
 
 Why this exists: the sitemap was hand-edited, so lastmod stuck at the day the page
-was first written while the pages themselves are regenerated every 2 h (compare.html,
+was first written while the pages themselves are regenerated every 2 h (uptime.html,
 index.html, data, cheapest-time). A lastmod that is older than the real change tells a
 crawler "nothing new here" for a page that changes hourly — Google ignores lastmod
 entirely if it is found to be systematically wrong.

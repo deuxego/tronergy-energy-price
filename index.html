@@ -28,6 +28,7 @@ tr:last-child td{border-bottom:0}
 a{color:var(--accent)}.cta{display:inline-block;margin-top:8px;background:var(--fg);color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600}
 footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:560px){.price{grid-template-columns:1fr}h1{font-size:28px}}
+pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px){table{display:block;overflow-x:auto}}table+p{margin-top:12px}
 </style>
 </head>
 <body>
@@ -54,7 +55,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 </noscript>
 <!--/STATIC:PRICE-->
 
-<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that has never held USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.2 TRX to activate.</p>
+<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that has never held USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.1 TRX to activate.</p>
 
 <h2>What a transfer costs</h2>
 <table>
@@ -66,7 +67,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 
 <h2>Monthly savings calculator</h2>
-<p class="muted">Same live price as above. Burning costs are the network's: 6.5 TRX per transfer to an address that already holds USDT, 13 TRX to a new holder (energy only; bandwidth and 1.2 TRX activation are charged separately when needed).</p>
+<p class="muted">Same live price as above. Burning costs are the network's: 6.5 TRX per transfer to an address that already holds USDT, 13 TRX to a new holder (energy only; bandwidth and 1.1 TRX activation are charged separately when needed).</p>
 <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <label style="font-size:14px">Transfers per month
@@ -94,12 +95,12 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p class="muted">Computed in your browser from the same public <a href="https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000">price-history API</a> (168 hourly points, no key). Energy is cheapest 04:00–06:00 UTC and dearest 16:00–19:00 UTC — roughly 2× apart, every day. Batchable work (payouts, sweeps, payroll) can be scheduled into the cheap window.</p>
 <div id="sched" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto"><span class="muted">Loading 7-day hourly data… (no-JS snapshot 2026-12-24 01:06 UTC: 04:00–06:00 UTC is the cheap window)</span></div>
 <p class="muted" id="schedNote"></p>
-<p>Full write-up, savings by window and how to use it: <a href="cheapest-time.html">When is TRON energy cheapest? →</a> · <a href="compare.html">TRON energy price comparison (live board)</a></p>
+<p>Full write-up, savings by window and how to use it: <a href="cheapest-time.html">When is TRON energy cheapest? →</a></p>
 <p>Paying at volume? <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at 1,000–100,000 transfers a month →</a></p>
 <p>Building a wallet or payout app? <a href="gasless-trc20-api.html">Send USDT without TRX — gasless TRC-20 transfers via API →</a></p>
 <p>Developer? <a href="price-api.html">Free TRON energy price API — endpoints, fields, copy-paste examples →</a></p>
-<p>Missing hours stay missing: <a href="uptime.html">our uptime record →</a></p>
-<p>The whole market, not just Tronergy: <a href="market-by-hour.html">TRON energy price by hour across every provider on the board — 7 days →</a></p>
+<p>When the API gives no quote: <a href="uptime.html">our uptime record →</a></p>
+<p>What do other senders pay? <a href="who-pays-usdt-fees.html">One week of USDT transfers on TRON, measured →</a> · <a href="tron-fee-statistics.html">Monthly TRON fee statistics →</a></p>
 <p>Writer or analyst? <a href="data.html">Download the 7-day hourly price dataset (CSV / JSON, CC BY 4.0) →</a></p>
 <p>Building an AI agent? <a href="mcp-server.html">TRON energy price MCP server — live price tools for Claude/Cursor →</a></p>
 <p>Writing code? <a href="python-sdk.html">Tronergy Python SDK</a> or <a href="node-sdk.html">Node.js SDK</a> — one file, no dependencies, price + energy rental + gasless relay →</p>
@@ -136,7 +137,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p class="muted"><a href="widget.html">Open the widget on its own →</a></p>
 
 <h2>How the price is set</h2>
-<p>Tronergy rents energy per transfer from providers and publishes one price for 65,000 / 131,000 energy. The price is dynamic: it follows the market and changes during the day. Every number on this page comes from the public endpoint <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code> — no key needed.</p>
+<p>Tronergy rents energy per transfer and publishes one price for 65,000 / 131,000 energy. The price is dynamic: it follows the market and changes during the day. Every number on this page comes from the public endpoint <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code> — no key needed.</p>
 <p>Also: gasless relay — a user signs a USDT transfer, Tronergy supplies the energy and bandwidth and broadcasts it, so the sending wallet needs zero TRX. <a href="https://docs.tronergy.io">Docs</a>.</p>
 <a class="cta" href="https://tronergy.io/price">See Tronergy's price page →</a>
 

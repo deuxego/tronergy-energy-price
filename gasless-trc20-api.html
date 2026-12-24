@@ -28,6 +28,7 @@ ol.steps{padding-left:22px}ol.steps>li{margin-bottom:18px}
 .live table{font-size:14px}
 footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:560px){h1{font-size:28px}}
+pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px){table{display:block;overflow-x:auto}}table+p{margin-top:12px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -125,7 +126,7 @@ const signedTx = await window.tronWeb.trx.sign(unsignedTx)</pre>
 </tbody></table>
 <p class="muted" id="note" style="margin:12px 0 0">Loading live price…</p>
 </div>
-<p class="muted">Energy at the public <code>/rate</code> quote, read in your browser, no key. A recipient that has never been activated adds 1.1 TRX (shown in the estimate, not charged if the address becomes active first). Bandwidth is supplied by Tronergy in a relay. The price is dynamic and moves hourly — over the 168 hours to 2026-12-24 01:00 UTC it ranged from <strong>1.03 TRX</strong> to <strong>2.1025 TRX</strong> per 65,000 energy; the 7-day average is 1.060 TRX at 05:00 UTC and 1.9893 TRX at 17:00 UTC. See <a href="cheapest-time.html">the hourly schedule</a> · <a href="compare.html">TRON energy price comparison (live board)</a>.</p>
+<p class="muted">Energy at the public <code>/rate</code> quote, read in your browser, no key. A recipient that has never been activated adds 1.1 TRX (shown in the estimate, not charged if the address becomes active first). Bandwidth is supplied by Tronergy in a relay. The price is dynamic and moves hourly — over the 168 hours to 2026-12-24 01:00 UTC it ranged from <strong>1.03 TRX</strong> to <strong>2.1025 TRX</strong> per 65,000 energy; the 7-day average is 1.060 TRX at 05:00 UTC and 1.9893 TRX at 17:00 UTC. See <a href="cheapest-time.html">the hourly schedule</a>.</p>
 
 <div class="box">
 <p style="margin:0 0 8px"><code>GET https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000</code></p>

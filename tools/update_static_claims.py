@@ -56,27 +56,7 @@ def values():
     }
 
 
-def market_values():
-    """Cheapest / dearest hour of day across the board, from market-by-hour.json."""
-    p = os.path.join(SITE, "data", "market-by-hour.json")
-    d = json.load(open(p))
-    rows = d["by_hour_of_day"]
-    # first occurrence of the extreme, same tie-break the page itself uses
-    a = min(rows, key=lambda x: x["avg_cheapest_sun"])
-    b = max(rows, key=lambda x: x["avg_cheapest_sun"])
-    return {
-        "m_cheap": a["hour_utc"], "m_cheap_sun": a["avg_cheapest_sun"], "m_cheap_trx": a["avg_cheapest_trx"],
-        "m_dear": b["hour_utc"], "m_dear_sun": b["avg_cheapest_sun"], "m_dear_trx": b["avg_cheapest_trx"],
-    }
-
-
-def hr(h):
-    """'04' -> '04:00–05:00'"""
-    return f"{h}:00–{(int(h) + 1) % 24:02d}:00"
-
-
 def rewrite(v):
-    m = market_values()
     c = {
         "cheap_blk": v["cheap_blk"], "peak_blk": v["peak_blk"],
         "asof": v["asof"], "lo": f'{v["lo"]:.2f}'.rstrip("0").rstrip("."),
@@ -85,9 +65,6 @@ def rewrite(v):
         "dearhr_v": f'{v["dear_hr_v"]:.4f}',
         "cheaphr": v["cheap_hr"], "dearhr": v["dear_hr"],
         "cheaphr_v": f'{v["cheap_hr_v"]:.3f}',
-        "m_cheap": hr(m["m_cheap"]), "m_dear": hr(m["m_dear"]),
-        "m_cheap_sun": f'{m["m_cheap_sun"]:.2f}', "m_cheap_trx": f'{m["m_cheap_trx"]:.3f}',
-        "m_dear_sun": f'{m["m_dear_sun"]:.2f}', "m_dear_trx": f'{m["m_dear_trx"]:.3f}',
     }
     jobs = [
         ("index.html",
@@ -96,10 +73,6 @@ def rewrite(v):
         ("llms.txt",
          r"cheapest window \d\d:\d\d–\d\d:\d\d UTC, dearest \d\d:\d\d–\d\d:\d\d UTC",
          f"cheapest window {c['cheap_blk']} UTC, dearest {c['peak_blk']} UTC"),
-        ("llms.txt",
-         r"cheapest \d\d:\d\d–\d\d:\d\d UTC \(avg [\d.]+ SUN / [\d.]+ TRX\), dearest \d\d:\d\d–\d\d:\d\d UTC \([\d.]+ SUN / [\d.]+ TRX\)",
-         f"cheapest {c['m_cheap']} UTC (avg {c['m_cheap_sun']} SUN / {c['m_cheap_trx']} TRX), "
-         f"dearest {c['m_dear']} UTC ({c['m_dear_sun']} SUN / {c['m_dear_trx']} TRX)"),
         ("data.html",
          r"Cheapest \d\d:\d\d–\d\d:\d\d UTC \([\d.]+ TRX\), dearest \d\d:\d\d UTC \([\d.]+ TRX\)",
          f"Cheapest {c['cheap_blk']} UTC ({c['cheap2']} TRX), dearest {c['dearhr']} UTC ({c['dearhr_v']} TRX)"),

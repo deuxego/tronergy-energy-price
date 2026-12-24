@@ -8,7 +8,7 @@ quick scan (or a crawler reading the HTML) sees "1.55 TRX" with no warning.
 
 This tool reads the quote time already written into the static HTML, and if it is
 older than --max-age-min it inserts a visible notice right under the price block
-(index.html) and the snapshot paragraph (compare.html). Idempotent: the notice
+(index.html). Idempotent: the notice
 lives between marker comments and is REPLACED each run, or REMOVED as soon as the
 pages carry a fresh quote again (call with the same tool after a good update).
 
@@ -26,12 +26,9 @@ STYLE = ("border:1px solid #b45309;background:#fff7ed;color:#7c2d12;"
          "border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.5")
 
 IDX_MARK_S, IDX_MARK_E = "<!--STATIC:STALE:INDEX-->", "<!--/STATIC:STALE:INDEX-->"
-CMP_MARK_S, CMP_MARK_E = "<!--STATIC:STALE:COMPARE-->", "<!--/STATIC:STALE:COMPARE-->"
 
 QUOTE_RE = re.compile(r"Price quoted (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC")
-SNAP_RE = re.compile(r"(Snapshot taken )(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC")
 STAMP_P_RE = re.compile(r'(<p class="muted" id="stamp">.*?</p>)', re.S)
-AFFIL_P_RE = re.compile(r'(<p class="muted">Affiliation disclosed:.*?</p>)', re.S)
 
 RATE_URL = "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000"
 
@@ -75,17 +72,6 @@ def index_notice(quote_dt, age_min, now):
             f"\n</div>\n{IDX_MARK_E}")
 
 
-def compare_notice(snap_dt, age_min, now):
-    return (f"{CMP_MARK_S}\n"
-            f'<div id="staleNotice" style="{STYLE}"><strong>This comparison is stale — the snapshot is '
-            f'{human(age_min)} old.</strong> The data could not be refreshed since '
-            f"{snap_dt.strftime('%Y-%m-%d %H:%M')} UTC (checked {now.strftime('%Y-%m-%d %H:%M')} UTC): "
-            f"Tronergy\u2019s public price API is not returning a quote. Other providers\u2019 prices below "
-            f"are the {snap_dt.strftime('%H:%M')} UTC board values and Tronergy\u2019s row is its last "
-            f"published quote \u2014 neither is a current price."
-            f"\n</div>\n{CMP_MARK_E}")
-
-
 def apply(root, now=None, max_age_min=DEFAULT_MAX_AGE):
     now = now or datetime.now(timezone.utc)
     res = {"checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "max_age_min": max_age_min, "pages": {}}
@@ -106,21 +92,6 @@ def apply(root, now=None, max_age_min=DEFAULT_MAX_AGE):
     open(idx_path, "w", encoding="utf-8").write(src)
     res["pages"]["index.html"] = {"quote": qdt.strftime("%Y-%m-%dT%H:%MZ"), "age_min": round(age, 1), "action": action}
 
-    cmp_path = os.path.join(root, "compare.html")
-    if os.path.exists(cmp_path):
-        csrc = open(cmp_path, encoding="utf-8").read()
-        s = SNAP_RE.search(csrc)
-        if s:
-            sdt = parse_utc(s.group(2))
-            cage = (now - sdt).total_seconds() / 60.0
-            if cage > max_age_min:
-                csrc = _insert_after(csrc, AFFIL_P_RE, compare_notice(sdt, cage, now), CMP_MARK_S, CMP_MARK_E, "compare.html")
-                caction = "notice_added"
-            else:
-                csrc = _strip(csrc, CMP_MARK_S, CMP_MARK_E)
-                caction = "fresh_no_notice"
-            open(cmp_path, "w", encoding="utf-8").write(csrc)
-            res["pages"]["compare.html"] = {"snapshot": sdt.strftime("%Y-%m-%dT%H:%MZ"), "age_min": round(cage, 1), "action": caction}
     return res
 
 
