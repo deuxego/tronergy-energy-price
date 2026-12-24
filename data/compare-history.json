@@ -6,11 +6,11 @@
     "rate": "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000",
     "history": "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
   },
-  "hours": 68,
+  "hours": 69,
   "summary": {
-    "hours": 68,
+    "hours": 69,
     "tronergy_cheapest_hours": 24,
-    "guarantee_met_hours": 36,
+    "guarantee_met_hours": 37,
     "guarantee_exposed_hours": 32,
     "guarantee_trx": 0.05,
     "missing_hours": 15,
@@ -1343,7 +1343,24 @@
       "gap_to_cheapest_trx": "0.0565",
       "tied_for_cheapest": "no",
       "reconstructed": "yes"
+    },
+    {
+      "hour_utc": "2026-12-24T01:00Z",
+      "snapshot_as_of": "2026-12-24T01:07:02.565Z",
+      "board_total": 26,
+      "board_active": 16,
+      "cheapest_sun": "21",
+      "cheapest_providers": "TEnergy; TronGasAi",
+      "median_sun": "38.29",
+      "mean_sun": "43.6031",
+      "max_sun": "77.56",
+      "tronergy_sun": "21.7462",
+      "tronergy_trx_65k": "1.4135",
+      "rank_if_listed": 3,
+      "rows_compared": 17,
+      "cheaper_providers": 2,
+      "gap_to_cheapest_trx": "0.0485",
+      "tied_for_cheapest": "no"
     }
-  ],
-  "reconstructed_hours": 37
+  ]
 }

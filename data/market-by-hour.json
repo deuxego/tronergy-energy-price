@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:05:38Z",
+  "generated_at": "2026-12-24T01:07:12Z",
   "source": "TEnergy public board history (api.tenergy.me/v1/market/history), 1h quotes, per-minute",
   "hours_requested": 168,
   "hours_used": 169,
@@ -2129,9 +2129,9 @@
       "cheapest_trx": 1.365,
       "cheapest_providers": "TEnergy; TronGasAi",
       "median_sun": 41.0,
-      "mean_sun": 45.0037,
-      "max_sun": 77.58,
-      "spread_sun": 56.58
+      "mean_sun": 45.0021,
+      "max_sun": 77.54,
+      "spread_sun": 56.54
     }
   ]
 }
