@@ -122,8 +122,9 @@ print(r["priceTrx"], "TRX for 65,000 energy at", r["quotedAt"])</code></pre>
 </tbody></table>
 
 <h2>Embed the live price on your site</h2>
-<p class="muted">One iframe, no scripts from us; it reads the public API in the visitor's browser and carries a timestamp.</p>
-<pre tabindex="0"><code>&lt;iframe src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;</code></pre>
+<p class="muted">One iframe plus a two-line inline script that resizes it on narrow screens; it reads the public API in the visitor's browser and carries a timestamp. Without the script the card still works — on desktop widths it fits in 330 px.</p>
+<pre tabindex="0"><code>&lt;iframe id="tronergy-price" src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;
+&lt;script&gt;addEventListener("message",function(e){var d=e.data,f=document.getElementById("tronergy-price");if(d&amp;&amp;d.type==="tronergy-widget-height"&amp;&amp;f&amp;&amp;e.source===f.contentWindow)f.style.height=d.height+"px";});&lt;/script&gt;</code></pre>
 <p class="muted"><a href="widget.html">Open the widget on its own →</a></p>
 
 <p>Before you integrate: <a href="gasless-trc20-api.html">Send USDT without TRX — gasless TRC-20 transfers via API →</a> · <a href="usdt-trc20-fees-at-volume.html">USDT TRC-20 fees at 1,000–100,000 transfers a month →</a></p>

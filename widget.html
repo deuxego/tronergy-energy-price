@@ -100,6 +100,18 @@ async function fallback(why){
     if(!shown) setTimeout(async()=>{ shown=await fallback('retry'); if(!shown){const st=$('stamp'); st.innerHTML='<span class="err">live price feed unavailable</span>'; st.title='Current price: tronergy.io/price';} },5000);
   }
 })();
+// When this card is embedded, tell the host page how tall it really is, so a narrow
+// container can grow the iframe instead of clipping the bottom rows.
+function syncHeight(){
+  try{
+    if(typeof window==='undefined'||window.parent===window) return;
+    const el=document.getElementById('w'); if(!el||!el.getBoundingClientRect) return;
+    window.parent.postMessage({type:'tronergy-widget-height',height:Math.ceil(el.getBoundingClientRect().height)+2},'*');
+  }catch(e){}
+}
+if(typeof addEventListener==='function') addEventListener('resize',syncHeight);
+if(typeof ResizeObserver==='function'&&document.getElementById('w')) new ResizeObserver(syncHeight).observe(document.getElementById('w'));
+syncHeight();
 </script>
 </body>
 </html>

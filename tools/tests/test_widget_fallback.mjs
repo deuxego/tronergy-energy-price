@@ -12,15 +12,20 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const html = readFileSync(join(ROOT, 'widget.html'), 'utf8');
 const script = html.slice(html.indexOf('<script>') + 8, html.indexOf('</script>'));
 
-function run(fetchImpl){
+function run(fetchImpl, {embedded = false} = {}){
   const els = {};
   for (const id of ['p65','p131','save','stamp','low24','win']) {
     els[id] = {id, innerHTML:'', textContent:'', className:'', title:''};
   }
+  els.w = {id:'w', innerHTML:'', textContent:'', className:'', title:'', getBoundingClientRect: () => ({height: 412.4})};
+  const sent = [];
   const document = {getElementById: id => els[id]};
-  const ctx = {document, fetch: fetchImpl, setTimeout:(f)=>f(), Date, Math, Number, String, Object, Promise, Error, JSON};
+  const win = {};
+  win.parent = embedded ? {postMessage: (m) => sent.push(m)} : win;
+  const ctx = {document, window: win, fetch: fetchImpl, setTimeout:(f)=>f(), Date, Math, Number, String, Object, Promise, Error, JSON};
   vm.createContext(ctx);
   vm.runInContext(script, ctx);
+  els.sent = sent;
   return new Promise(r => setTimeout(() => r(els), 30));
 }
 
@@ -82,4 +87,19 @@ const fb = (over={}) => Promise.resolve({ok:true, json:() => Promise.resolve({..
   assert.equal(els.p131.textContent, '');
 }
 
-console.log('widget fallback: 5/5 checks passed');
+// 6. embedded in a narrow container: the card tells the host page its real height
+{
+  const live = (u) => {
+    if (String(u).includes('/rate?energy=65000')) return json({ok:true, priceTrx:'1.1535', quotedAt:'2026-12-24T05:15:14Z'});
+    if (String(u).includes('/rate?energy=131000')) return json({ok:true, priceTrx:'2.3349', quotedAt:'2026-12-24T05:15:14Z'});
+    return json({ok:true, points:[]});
+  };
+  const embedded = await run(live, {embedded:true});
+  assert.equal(embedded.sent.length >= 1, true, 'embedded card must post a height message');
+  assert.equal(embedded.sent[0].type, 'tronergy-widget-height');
+  assert.equal(embedded.sent[0].height, 415, 'Math.ceil(412.4) + 2');
+  const top = await run(live);
+  assert.equal(top.sent.length, 0, 'a card that is not embedded posts nothing');
+}
+
+console.log('widget fallback: 6/6 checks passed');
