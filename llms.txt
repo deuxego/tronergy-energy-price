@@ -3,7 +3,7 @@
 > Tronergy rents TRON energy for USDT-TRC20 transfers and relays gasless transactions.
 > A USDT-TRC20 transfer to an existing holder needs ~65,000 energy; to a new holder ~131,000.
 > Without rented energy the TRON network burns ~6.5 TRX (65k) / ~13.1 TRX (131k) per transfer.
-> Tronergy's price is market-based and moves hourly (168h range 1.03–2.10 TRX per 65,000 energy; live history: `GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000`).
+> Tronergy's price is market-based and moves hourly (168h range 1.03–2.13 TRX per 65,000 energy to 2026-12-24 17:00 UTC; live history: `GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000`).
 
 ## Live price (no API key, CORS open)
 - [Rate for 65,000 energy](https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000) — JSON: priceTrx, sunPerEnergy, quotedAt

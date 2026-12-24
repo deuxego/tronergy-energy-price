@@ -11,7 +11,7 @@ This repository contains the average, minimum and maximum price for each UTC hou
 ## What time of day is TRON energy cheapest?
 
 <!--STATIC:PRICE-->
-At Tronergy, 04:00 to 06:00 UTC. From 17 to 24 December 2026, the median price of 65,000 energy was 1.03 TRX in those hours and 2.07 TRX at 17:00 UTC. This is one week from one seller, based on 153 hourly quotes, so check the live price before you buy.
+At Tronergy, 04:00 to 06:00 UTC. From 17 to 24 December 2026, the median price of 65,000 energy was 1.03 TRX in those hours and 2.10 TRX at 17:00 UTC. This is one week from one seller, based on 153 hourly quotes, so check the live price before you buy.
 <!--/STATIC:PRICE-->
 
 ## How much energy does a USDT TRC-20 transfer need?
