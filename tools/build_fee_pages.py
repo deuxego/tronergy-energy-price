@@ -205,6 +205,7 @@ def study(month):
 <pre tabindex="0"><code>git clone https://github.com/deuxego/tronergy-energy-price
 cd tronergy-energy-price
 python3 tools/fee_study.py check {folder}by-block.csv --blocks 20</code></pre>
+<p>Our own price for each hour of that week, with the method and a case where another seller cost less, is in the <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/data/fee-study#our-price-by-hour">notes next to the data</a>.</p>
 <p>See also the <a href="tron-fee-statistics.html">monthly TRON fee statistics</a>.</p>"""
     files = ["by-hour.csv", "by-result.csv", "by-block.csv"]
     page("who-pays-usdt-fees.html", f"Who Pays TRON's USDT Fee? One Week, {t['calls']:,} Calls",

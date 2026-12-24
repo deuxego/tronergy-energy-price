@@ -43,9 +43,11 @@ def main():
     stamp = datetime.strptime(last, "%Y-%m-%dT%H:%M:%S.%fZ").strftime("%Y-%m-%d %H:%M UTC")
     lo = min(p["priceTrx"] for p in pts)
     hi = max(p["priceTrx"] for p in pts)
-    by = {}
+    by, days = {}, {}
     for p in pts:
         by.setdefault(int(p["time"][11:13]), []).append(p["priceTrx"])
+        days.setdefault(p["time"][:10], []).append(p["priceTrx"])
+    day_ratio = max(max(v) / min(v) for v in days.values())
     hrs = {k: sum(v) / len(v) for k, v in by.items()}
     cheap_hr = min(hrs, key=hrs.get)
     dear_hr = max(hrs, key=hrs.get)
@@ -81,13 +83,13 @@ def main():
          f"At {cheap_hr:02d}:00 UTC the 7-day average was {hrs[cheap_hr]:.3f} TRX per 65,000 energy and the low was {lo:.2f} TRX — "
          f"versus 6.5 TRX burned by the network for the same USDT-TRC20 transfer to an address that already holds USDT."),
         ("Does the TRON energy price change during the day?",
-         f"Yes. Over the 168 hours to {stamp} the price ranged from {lo} TRX to {hi:.4f} TRX per 65,000 energy — about "
-         f"{hi / lo:.1f}x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around {peak} UTC."),
+         f"Yes. Over the 168 hours to {stamp} the price ranged from {lo} TRX to {hi:.4f} TRX per 65,000 energy, and up to "
+         f"{day_ratio:.1f}x inside one day, with the cheap window around 04:00–06:00 UTC and the peak around {peak} UTC."),
         ("Which UTC hours are the most expensive for TRON energy?",
          f"{peak} UTC averaged {d3:.3f} TRX per 65,000 energy over the past 7 days (high {hi:.4f} TRX). "
          f"{dear_hr:02d}:00 UTC averaged {hrs[dear_hr]:.3f} TRX."),
         ("Can batch transfers be scheduled into the cheap window?",
-         "Yes — payouts, sweeps and payroll run as batch API calls (up to 100 per request), so they can be timed to 04:00–06:00 UTC. "
+         "Yes — payouts, sweeps and payroll run as batch API calls (up to 25 per request), so they can be timed to 04:00–06:00 UTC. "
          "The hourly history is public and needs no API key: GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"),
     ]
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -107,7 +109,7 @@ def main():
                   lambda m: '<script type="application/ld+json">\n' + ld + '\n</script>', html, count=1, flags=re.S)
 
     html = re.sub(r'<p>TRON energy is priced by the market.*?</p>',
-                  f'<p>TRON energy is priced by the market, not by the network, and it moves in a daily pattern. Over the 168 hours to <strong>{stamp}</strong> the price for 65,000 energy ran from <strong>{lo} TRX to {hi:.4f} TRX</strong> — about <strong>{hi / lo:.1f}× inside a single day</strong>.</p>',
+                  f'<p>TRON energy is priced by the market, not by the network, and it moves in a daily pattern. Over the 168 hours to <strong>{stamp}</strong> the price for 65,000 energy ran from <strong>{lo} TRX to {hi:.4f} TRX</strong>, and up to <strong>{day_ratio:.1f}× inside a single day</strong>.</p>',
                   html, count=1)
     html = re.sub(r'<p>Short answer:.*?</p>',
                   f'<p>Short answer: <strong>04:00–06:00 UTC is the cheapest window</strong> (7-day average {c2:.3f} TRX, low {lo}), and <strong>{dear3_lo:02d}:00–{(dear3_lo + 3) % 24:02d}:00 UTC is the most expensive</strong> (7-day average {d3:.3f} TRX, high {hi:.4f}). The spread between the two is {spread:.2f} TRX per transfer — on 1,000 transfers a month that is {spread * 1000:.0f} TRX.</p>',

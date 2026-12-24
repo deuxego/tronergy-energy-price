@@ -4,6 +4,7 @@ import csv, glob, json, os, re, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fee_study  # noqa: E402
+import price_week  # noqa: E402
 
 
 def call(owner="41aa", own=0, fee=0, total=64285, result="SUCCESS", sel="a9059cbb", block=1, ts=1797470046000, net=0):
@@ -64,6 +65,25 @@ class Totals(unittest.TestCase):
     def test_more_blocks_than_were_read_is_an_error(self):
         with self.assertRaises(ValueError):
             fee_study.summarize([call(block=1), call(block=2)], 1, 100)
+
+
+class PriceWeek(unittest.TestCase):
+    def test_carried_hours_are_counted_but_not_averaged(self):
+        row = lambda hour, price, basis: {"hour_utc": f"2026-12-20T{hour:02d}:00:00Z", "trx_per_65000_energy": str(price), "basis": basis}
+        result = price_week.figures([row(4, 1, "quote"), row(5, 2, "quote"), row(6, 9, "carried")])
+        self.assertEqual((result["hours"], result["quoted"], result["carried"]), (3, 2, 1))
+        self.assertEqual((result["average"], result["high"], result["largest_daily_ratio"]), (1.5, 2, 2))
+        self.assertEqual(list(result["windows"]), ["04:00-06:00"])
+
+    def test_published_week_matches_the_notes(self):
+        folder = os.path.join(ROOT, "data", "fee-study")
+        with open(os.path.join(folder, "2026-12", "tronergy-price-hourly.csv"), newline="") as handle:
+            result = price_week.figures(list(csv.DictReader(handle)))
+        with open(os.path.join(folder, "README.md"), encoding="utf-8") as handle:
+            notes = handle.read()
+        for figure in (f"{result['low']:.2f}", f"{result['median']:.2f}", f"{result['average']:.2f}", f"{result['high']:.2f}", f"{result['quoted']} hours",
+                       f"{result['windows']['04:00-06:00']['average']:.2f}", f"{result['windows']['16:00-20:00']['average']:.2f}"):
+            self.assertIn(figure, notes)
 
 
 class PublishedFiles(unittest.TestCase):

@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html">
 <link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="Send USDT without TRX: gasless TRC-20 transfers via API">
-<meta property="og:description" content="User signs, Tronergy pays the energy and bandwidth and broadcasts. construct-tx → sign → execute, or batch up to 100 relays. Live public price, no key.">
+<meta property="og:description" content="User signs, Tronergy pays the energy and bandwidth and broadcasts. construct-tx → sign → execute, or batch up to 25 relays. Live public price, no key.">
 <meta property="og:type" content="article">
 <style>
 :root{--bg:#fafaf8;--fg:#141416;--muted:#6b6b76;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
@@ -37,7 +37,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 {"@type":"Question","name":"Does the user need TRX to send USDT?","acceptedAnswer":{"@type":"Answer","text":"No. In sponsored_broadcast mode the user only signs; Tronergy supplies energy and bandwidth. In token_pay mode the user also pays the app a fee in USDT as part of the same relay and still needs zero TRX."}},
 {"@type":"Question","name":"Does Tronergy hold the user's keys?","acceptedAnswer":{"@type":"Answer","text":"No. Tronergy builds the unsigned transaction and receives the signed transaction. It never signs and broadcasts the transaction exactly as signed. The user signs in their own wallet, such as TronLink, or on the server with their own key."}},
 {"@type":"Question","name":"What does a gasless USDT transfer cost?","acceptedAnswer":{"@type":"Answer","text":"The relay is charged at the live energy price: 65,000 energy for a transfer to an address that already holds USDT and 131,000 for an address that never has. The same energy burned without renting costs 6.5 TRX and 13 TRX at 100 SUN per energy. The price moves hourly; over the 168 hours to 2026-12-24 13:00 UTC it ranged from 1.03 to 2.1025 TRX per 65,000 energy."}},
-{"@type":"Question","name":"Can I send many gasless transfers in one request?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch endpoint accepts up to 100 relays of the same mode and environment in one request. Each item is quoted and charged like a single relay and can be tracked on its own."}},
+{"@type":"Question","name":"Can I send many gasless transfers in one request?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch endpoint accepts up to 25 relays of the same mode and environment in one request. Each item is quoted and charged like a single relay and can be tracked on its own."}},
 {"@type":"Question","name":"Can I test it for free?","acceptedAnswer":{"@type":"Answer","text":"There is no testnet or free credit: every request runs on TRON mainnet. The price API is free and needs no key. For a first transfer, the quickstart deposits 5 TRX to your prepaid balance and sends 1 USDT."}}
 ]}
 </script>
@@ -114,7 +114,7 @@ const signedTx = await window.tronWeb.trx.sign(unsignedTx)</pre>
 </tbody></table>
 <p class="muted">Price it first with <code>estimate</code> in that mode: it returns <code>feeAmount</code> (USDT base units), <code>feeTokenContract</code> and <code>feeRecipient</code> for <code>token_pay</code>, or <code>feeAmountSun</code> and <code>feeRecipient</code> for <code>trx_fee_token_pay</code>. See <a href="https://docs.tronergy.io/docs/guides/pay-fees-in-tokens">Pay fees in tokens</a>.</p>
 
-<h2>Payouts: up to 100 relays per request</h2>
+<h2>Payouts: up to 25 relays per request</h2>
 <p><code>POST /api/chain_relayers/portal/batch</code> takes up to 100 items of the same <code>chain</code>, <code>mode</code> and <code>environment</code> (swaps cannot be batched). Each item's <code>payload</code> is the same as a single <code>execute</code>; give each its own <code>idempotencyKey</code> and the batch a <code>batchIdempotencyKey</code>. Every item becomes a normal operation, quoted and charged like a single relay, and tracked on its own at <code>GET /api/chain_relayers/portal/batch/{batchId}</code>.</p>
 
 <h2>What it costs right now</h2>
