@@ -14,6 +14,8 @@
   .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
   .brand{font-weight:700;letter-spacing:.08em;font-size:12px}
   .stamp{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stamp.stale{color:#b06a00;font-weight:600}
+  .stamp .err{color:#b00020}
   .row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
   .row:first-of-type{border-top:0}
   .lbl{color:var(--muted)}
@@ -44,8 +46,34 @@
 </div>
 <script>
 const API='https://apiv2.tronergy.io/api/relayer_tron/public';
+const FALLBACK='data/price.json';
 const $=id=>document.getElementById(id);
 const trx=n=>Number(n).toFixed(2);
+const hhmm=iso=>new Date(iso).toISOString().slice(11,16);
+function paint(a,b,label){
+  $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;
+  $('p131').textContent=`${trx(b)} TRX`;
+  $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
+  $('stamp').textContent=label;
+}
+// If the live API does not answer, show the last published quote from the static file
+// and say so, instead of an error. The file is rewritten every 2 h from a real quote.
+async function fallback(why){
+  try{
+    const f=await fetch(FALLBACK,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();});
+    const q={}; (f.quotes||[]).forEach(x=>{q[x.energy]=x;});
+    const a=Number((q[65000]||{}).priceTrx), b=Number((q[131000]||{}).priceTrx);
+    if(!(a>0)||!(b>0)) throw 0;
+    const at=new Date(f.quote_at||(q[65000]||{}).quotedAt);
+    const ageMin=Math.round((Date.now()-at.getTime())/60000);
+    const old=(f.stale===true)||(ageMin>(f.stale_after_seconds||3600)/60);
+    paint(a,b,'last quote '+hhmm(at)+' UTC · not live'+(old?' · stale':''));
+    const st=$('stamp');
+    st.className='stamp '+(old?'err':'stale');
+    st.title='The live feed did not answer ('+(why||'no response')+'). This is the last quote Tronergy published, '+ageMin+' min old. Current price: tronergy.io/price';
+    return true;
+  }catch(_){ return false; }
+}
 (async()=>{
   try{
     const [r65,r131,h]=await Promise.all([
@@ -55,12 +83,9 @@ const trx=n=>Number(n).toFixed(2);
     ]);
     if(!r65.ok) throw new Error(r65.error||'rate unavailable');
     const a=Number(r65.priceTrx), b=Number(r131.priceTrx);
-    $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;
-    $('p131').textContent=`${trx(b)} TRX`;
-    $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
+    paint(a,b,'live '+hhmm(r65.quotedAt)+' UTC');
     const pts=(h.points||[]).filter(p=>p.priceTrx!=null&&(p.basis||'quote')==='quote').map(p=>p.priceTrx);
     if(pts.length) $('low24').textContent=`${trx(Math.min(...pts))} TRX`;
-    $('stamp').textContent=new Date(r65.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';
     try{
       const hh=await fetch(`${API}/price-history?hours=168&energy=65000`).then(r=>r.json());
       const by={};(hh.points||[]).forEach(p=>{if(p.priceTrx==null)return;if((p.basis||'quote')!=='quote')return;const hr=Number(p.time.slice(11,13));(by[hr]=by[hr]||[]).push(Number(p.priceTrx));});
@@ -68,14 +93,10 @@ const trx=n=>Number(n).toFixed(2);
       if(st.length>=24){let best=null;st.forEach((x,i)=>{const y=st[(i+1)%st.length],a=(x.avg+y.avg)/2;if(!best||a<best.a)best={hr:x.hr,a};});
         $('win').textContent='Cheapest window (7d avg): '+String(best.hr).padStart(2,'0')+':00–'+String((best.hr+2)%24).padStart(2,'0')+':00 UTC, '+best.a.toFixed(2)+' TRX';}
     }catch(e){}
-
   }catch(e){
-    $('stamp').innerHTML='<span class="err">live price feed temporarily unavailable</span>';
-    setTimeout(async()=>{try{const r=await fetch(`${API}/rate?energy=65000`).then(r=>r.json());if(!r.ok)return;
-      const r2=await fetch(`${API}/rate?energy=131000`).then(r=>r.json());const a=Number(r.priceTrx),b=Number(r2.priceTrx);
-      $('p65').innerHTML=`${trx(a)} TRX<small>/ 65k</small>`;$('p131').textContent=`${trx(b)} TRX`;
-      $('save').textContent=`${Math.round((1-a/6.5)*100)}% on a standard transfer`;
-      $('stamp').textContent=new Date(r.quotedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';}catch(_){}},5000);
+    $('stamp').innerHTML='<span class="err">live price feed did not answer — loading the last published quote…</span>';
+    let shown=await fallback((e&&e.message)||'no response');
+    if(!shown) setTimeout(async()=>{ shown=await fallback('retry'); if(!shown){const st=$('stamp'); st.innerHTML='<span class="err">live price feed unavailable</span>'; st.title='Current price: tronergy.io/price';} },5000);
   }
 })();
 </script>
