@@ -9,6 +9,7 @@
 - [Rate for 65,000 energy](https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000) — JSON: priceTrx, sunPerEnergy, quotedAt
 - [Rate for 131,000 energy](https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=131000)
 - [Price history, last 168 hours](https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000) — hourly averages
+- [Price feed: all-in USDT transfer cost](https://apiv2.tronergy.io/api/relayer_tron/public/price-feed) — JSON: usdtTransfer totals (energy + bandwidth + network fee) for a 65k and a 131k transfer, plus the energy-only quotes
 
 ## Pages (this site)
 - [TRON energy price today](https://deuxego.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
