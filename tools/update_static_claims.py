@@ -47,9 +47,24 @@ def values():
     c2 = min(((hrs[k] + hrs[(k + 1) % 24]) / 2, k) for k in hrs)
     d3 = max(((sum(hrs[(k + i) % 24] for i in range(3)) / 3, k) for k in hrs))
     last = max(p["time"] for p in pts)
+    # the 72-hour sentence on index.html is a DIFFERENT window from the 168h
+    # claims above: the 1.03 TRX floor drops out of a 72h window before it drops
+    # out of 168h, so it has to be recomputed from the 72h slice on its own.
+    h72 = fetch(HIST.replace("hours=168", "hours=72"))
+    p72 = [p for p in h72["points"] if (p.get("basis") or "quote") == "quote"]
+    lo72 = hi72 = None
+    if len(p72) >= 60:
+        lo72 = min(p["priceTrx"] for p in p72)
+        hi72 = max(p["priceTrx"] for p in p72)
+    # widest same-day high/low move across the 168h quote points (basis=quote)
+    days = {}
+    for p in pts:
+        days.setdefault(p["time"][:10], []).append(p["priceTrx"])
+    day_ratio = max(max(v) / min(v) for v in days.values() if min(v) > 0)
     return {
         "lo": min(p["priceTrx"] for p in pts),
         "hi": max(p["priceTrx"] for p in pts),
+        "lo72": lo72, "hi72": hi72, "day_ratio": day_ratio,
         "cheap_hr": f"{cheap_hr:02d}:00", "cheap_hr_v": hrs[cheap_hr],
         "dear_hr": f"{dear_hr:02d}:00", "dear_hr_v": hrs[dear_hr],
         "cheap_blk": f"{c2[1]:02d}:00–{(c2[1] + 2) % 24:02d}:00", "cheap_blk_v": c2[0],
@@ -67,6 +82,7 @@ def rewrite(v):
         "dearhr_v": f'{v["dear_hr_v"]:.4f}',
         "cheaphr": v["cheap_hr"], "dearhr": v["dear_hr"],
         "cheaphr_v": f'{v["cheap_hr_v"]:.3f}',
+        "lo72": v["lo72"], "hi72": v["hi72"], "day_ratio": v["day_ratio"],
     }
     jobs = [
         ("index.html",
@@ -94,6 +110,19 @@ def rewrite(v):
          f"Over the 168 hours to {c['asof']} UTC it ranged from <strong>{c['lo']} TRX</strong> "
          f"({c['cheap_blk']} UTC) to <strong>{c['hi']} TRX</strong> ({c['peak_blk']} UTC)"),
     ]
+    if c.get("lo72") is not None:
+        lo72 = f'{c["lo72"]:.2f}'
+        hi72 = f'{c["hi72"]:.2f}'
+        jobs += [
+            ("index.html",
+             r"over the last 72 hours it ranged from [\d.]+ to [\d.]+ TRX per 65,000 energy",
+             f"over the last 72 hours it ranged from {lo72} to {hi72} TRX per 65,000 energy"),
+            ("index.html",
+             r"Over the last 72 hours the price ranged from [\d.]+ to [\d.]+ TRX per 65,000 energy "
+             r"— (?:roughly (?:\d+(?:\.\d+)?)|up to \d+\.\d+)× inside a day",
+             f"Over the last 72 hours the price ranged from {lo72} to {hi72} TRX per 65,000 energy "
+             f"— up to {c['day_ratio']:.1f}× inside a day"),
+        ]
     changed = 0
     for fn, pat, repl in jobs:
         p = os.path.join(SITE, fn)
