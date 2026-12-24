@@ -27,7 +27,10 @@ function run(fetchImpl){
 const json = (o) => Promise.resolve({ok:true, json:() => Promise.resolve(o)});
 const dead = () => Promise.reject(new Error('network down'));
 const PRICE = JSON.parse(readFileSync(join(ROOT, 'data', 'price.json'), 'utf8'));
-const fb = (over={}) => Promise.resolve({ok:true, json:() => Promise.resolve({...PRICE, ...over})});
+const now = new Date().toISOString();
+const FRESH = {...PRICE, stale:false, age_seconds:0, quote_at: now, quotes: PRICE.quotes.map(q => ({...q, quotedAt: now}))};
+const LAST_PRICE = PRICE.quotes.find(q => q.energy === 65000).priceTrx.toFixed(2);
+const fb = (over={}) => Promise.resolve({ok:true, json:() => Promise.resolve({...FRESH, ...over})});
 
 // 1. live API answers: card shows the live quote and says live, no fallback fetch
 {
@@ -47,7 +50,7 @@ const fb = (over={}) => Promise.resolve({ok:true, json:() => Promise.resolve({..
 // 2. API rejects: fallback values, the timestamp, and the words "not live"
 {
   const els = await run((u) => String(u).includes('price.json') ? fb() : dead());
-  assert.equal(els.p65.innerHTML, '1.15 TRX<small>/ 65k</small>');
+  assert.equal(els.p65.innerHTML, `${LAST_PRICE} TRX<small>/ 65k</small>`);
   assert.match(els.stamp.textContent, /last quote \d\d:\d\d UTC · not live/);
   assert.ok(!els.stamp.textContent.includes('stale'), 'a fresh fallback is not called stale');
   assert.equal(els.stamp.className, 'stamp stale');

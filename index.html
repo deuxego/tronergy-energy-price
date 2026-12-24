@@ -55,7 +55,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </noscript>
 <!--/STATIC:PRICE-->
 
-<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that has never held USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.1 TRX to activate.</p>
+<p>Without energy, the TRON network burns <strong>6.5 TRX</strong> for a USDT-TRC20 transfer to an address that already holds USDT, and <strong>13 TRX</strong> to one that holds no USDT (100 SUN per energy). Bandwidth is about 345 bytes — 0.345 TRX if the wallet is short — and a never-used address costs 1.1 TRX to activate.</p>
 
 <h2>What a transfer costs</h2>
 <table>
@@ -73,14 +73,14 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
     <label style="font-size:14px">Transfers per month
       <input id="cxN" type="number" min="1" max="1000000" value="1000" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:16px">
     </label>
-    <label style="font-size:14px">Share sent to new (never-held-USDT) addresses
-      <input id="cxNew" type="number" min="0" max="100" value="10" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:16px"> %
+    <label style="font-size:14px">Share sent to addresses with no USDT (%)
+      <input id="cxNew" type="number" min="0" max="100" value="10" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:16px">
     </label>
   </div>
   <table style="margin-top:14px">
     <thead><tr><th>Per month</th><th>Burn TRX</th><th>Rent via Tronergy (now)</th><th>Save</th></tr></thead>
     <tbody>
-      <tr><td>All transfers</td><td id="cxBurn">—</td><td id="cxRent">—</td><td id="cxSave">—</td><td></td></tr>
+      <tr><td>All transfers</td><td id="cxBurn">—</td><td id="cxRent">—</td><td id="cxSave">—</td></tr>
     </tbody>
   </table>
   <p class="muted" id="cxNote" style="margin-top:10px">—</p>

@@ -13,10 +13,54 @@
 | Build, sign and relay a USDT transfer | not included | `send_usdt`, `sendUsdt` |
 | Read an operation | `get_operation`, `getOperation` | `operation` |
 | Wait for the result | `wait` | `wait_for_operation`, `waitForOperation` |
-| List operations, batches | methods of the client | generated classes or functions, one per endpoint |
+| List operations, batches, relay modes | methods of the client | generated classes or functions, one per endpoint |
+| Live status stream | `stream` | Node.js: `api.streamOperation`. Python: not included, use `wait_for_operation` |
+| Rental time | `duration_seconds`, `durationSeconds` | `rent_energy` and `rentEnergy` always rent for 1 hour |
+| Wait for the result in the same request | `sync` | not in `rent_energy`, `rentEnergy` or `relay`; see below |
 | Cheapest hours | `cheapest_hours`, `cheapestHours` | not included; `price_history` and `priceHistory` return the prices to calculate it |
 
 In Python both are imported as `tronergy`, and the package returns objects instead of dictionaries: `rate.price_trx`, not `rate["priceTrx"]`. Delete your copy of `tronergy.py` first, because Python would load that file instead of the package.
+
+Changing only the method names is not enough:
+
+- In Node.js, the constructor, `rentEnergy`, `estimate` and `execute` take one object instead of separate arguments. `relay` still takes the signed transaction first.
+- In both languages, `operation(id)` returns the operation itself. The old `get_operation` and `getOperation` return it inside an `operation` field.
+- The packages have no `environment` argument in Python, and you can leave it out in Node.js. Every request is live.
+- In Python, `rent_energy(address, energy)`, `estimate(mode, payload)` and `execute(mode, payload)` still take separate arguments.
+
+```js
+import { Tronergy } from "tronergy";
+
+const tg = new Tronergy({ apiKey: process.env.TRONERGY_API_KEY });
+
+const quote = await tg.estimate({
+  mode: "delegate_energy",
+  payload: { target_address: address, energy_amount: 65000, duration_seconds: 3600 },
+});
+const rental = await tg.rentEnergy({ address, energy: 65000, quoteId: quote.quoteId });
+console.log((await tg.waitForOperation(rental.operationId)).status);
+
+// was: sponsoredBroadcast(signedTx, { sync: true })
+const relay = await tg.execute({
+  mode: "sponsored_broadcast",
+  payload: { signed_tx: signedTx },
+  sync: true,
+});
+console.log(relay.settled, relay.txHash);
+```
+
+```python
+import os
+from tronergy import Tronergy
+
+tg = Tronergy(os.environ["TRONERGY_API_KEY"])
+
+rental = tg.rent_energy(address, 65000)
+print(tg.wait_for_operation(rental.operation_id).status)
+
+relay = tg.relay(signed_tx)      # no sync argument: wait for the operation instead
+print(tg.wait_for_operation(relay.operation_id).status)
+```
 
 # Python client (tronergy.py)
 

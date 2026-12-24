@@ -109,7 +109,7 @@ for p in pts:
 for h in sorted(by):
     v = by[h]
     print(h, round(sum(v)/len(v), 4), min(v), max(v))</pre>
-<p class="muted">Want the current quote instead of history? <code>GET …/public/rate?energy=65000</code> — see the <a href="price-api.html">API reference</a>. Working code for Python and Node: <a href="python-sdk.html">python-sdk</a>, <a href="node-sdk.html">node-sdk</a>.</p>
+<p class="muted">Want the current quote instead of history? <code>GET …/public/rate?energy=65000</code> — see the <a href="price-api.html">API reference</a>. Working code: the <a href="https://github.com/Tronergy/tronergy-packages">official packages</a> for TypeScript, Python, PHP and n8n, or the older one-file clients for <a href="python-sdk.html">Python</a> and <a href="node-sdk.html">Node.js</a>.</p>
 
 <h2>How this was computed</h2>
 <p>The public price-history endpoint returns one quote per hour for the requested window (here 153 hourly quote points, 2026-12-17 08:00 UTC → 2026-12-24 08:00 UTC). Points are grouped by UTC hour of day (00–23); each row is the mean of the up-to-7 observations for that hour, with min and max. Only points with basis=quote are counted (15 carried points in this window repeat the previous quote and are excluded — a carried hour is not an observation). Otherwise no smoothing, weighting or exclusion of outliers: each row is the mean of the quote points the API returned for that UTC hour. Snapshot taken 2026-12-24 07:20 UTC by <code>tools/update_hourly_dataset.py</code>; refresh it from the API to get the current window.</p>
