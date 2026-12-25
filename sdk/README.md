@@ -67,7 +67,7 @@ print(tg.wait_for_operation(relay.operation_id).status)
 Single-file Python client for the Tronergy API (https://docs.tronergy.io). Standard library only —
 no `pip install`, no dependencies. Python 3.9+.
 
-    curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.py
+    curl -O https://raw.githubusercontent.com/vladyslav-prytula/tronergy-energy-price/main/sdk/tronergy.py
 
 ```python
 from tronergy import Tronergy, TronergyError
@@ -131,7 +131,7 @@ The live relay endpoints need an account key and are not called by the tests.
 Single-file ESM client for the same API — Node 18+ (native `fetch`), no dependencies, no build step.
 TypeScript declarations ship next to it in `tronergy.d.mts`; keep both files in the same folder.
 
-    curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.mjs
+    curl -O https://raw.githubusercontent.com/vladyslav-prytula/tronergy-energy-price/main/sdk/tronergy.mjs
 
 ```js
 import { Tronergy, TronergyError } from "./tronergy.mjs";

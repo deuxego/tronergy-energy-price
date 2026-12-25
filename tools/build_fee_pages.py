@@ -11,7 +11,7 @@ from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STUDY = os.path.join(ROOT, "data", "fee-study")
-BASE = "https://deuxego.github.io/tronergy-energy-price/"
+BASE = "https://vladyslav-prytula.github.io/tronergy-energy-price/"
 CC = "https://creativecommons.org/licenses/by/4.0/"
 STYLE = """
 :root{--bg:#fafaf8;--fg:#141416;--muted:#62626d;--line:#e6e6ea;--accent:#c2470a;--card:#fff}
@@ -202,10 +202,10 @@ def study(month):
 <h2>Data and script</h2>
 <p><a class="btn" href="{folder}by-hour.csv" download>Totals by hour (CSV)</a><a class="btn" href="{folder}by-result.csv" download>Totals by result (CSV)</a><a class="btn" href="{folder}by-block.csv" download>Totals by block (CSV)</a></p>
 <p>The block file lists the {s['blocks_with_usdt_calls']:,} blocks that held USDT calls. {'One more block held none.' if s['blocks_read'] - s['blocks_with_usdt_calls'] == 1 else ''} You can read any of them again and compare. We publish totals only, no wallet addresses.</p>
-<pre tabindex="0"><code>git clone https://github.com/deuxego/tronergy-energy-price
+<pre tabindex="0"><code>git clone https://github.com/vladyslav-prytula/tronergy-energy-price
 cd tronergy-energy-price
 python3 tools/fee_study.py check {folder}by-block.csv --blocks 20</code></pre>
-<p>Our own price for each hour of that week, with the method and a case where another seller cost less, is in the <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/data/fee-study#our-price-by-hour">notes next to the data</a>.</p>
+<p>Our own price for each hour of that week, with the method and a case where another seller cost less, is in the <a href="https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/data/fee-study#our-price-by-hour">notes next to the data</a>.</p>
 <p>See also the <a href="tron-fee-statistics.html">monthly TRON fee statistics</a>.</p>"""
     files = ["by-hour.csv", "by-result.csv", "by-block.csv"]
     page("who-pays-usdt-fees.html", f"Who Pays TRON's USDT Fee? One Week, {t['calls']:,} Calls",

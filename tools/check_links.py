@@ -25,7 +25,7 @@ import argparse, glob, json, os, re, ssl, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-BASE = "https://deuxego.github.io/tronergy-energy-price/"
+BASE = "https://vladyslav-prytula.github.io/tronergy-energy-price/"
 PAGES = ["", "cheapest-time.html", "widget.html", "usdt-trc20-fees-at-volume.html",
          "gasless-trc20-api.html", "price-api.html", "python-sdk.html", "node-sdk.html",
          "mcp-server.html", "data.html", "uptime.html",
@@ -114,7 +114,7 @@ def collect_links(offline_root):
             if u.startswith("//"):
                 u = "https:" + u
             elif u.startswith("/"):
-                u = "https://deuxego.github.io" + u
+                u = "https://vladyslav-prytula.github.io" + u
             elif not u.startswith("http"):
                 u = BASE + u.lstrip("./")
             links.setdefault(u, [])

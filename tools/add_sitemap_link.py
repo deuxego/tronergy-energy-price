@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the microsite sitemap discoverable without the origin root.
 
-Why: the site is a GitHub Pages project site (deuxego.github.io/tronergy-energy-price/).
+Why: the site is a GitHub Pages project site (vladyslav-prytula.github.io/tronergy-energy-price/).
 Crawlers only read robots.txt at the origin root, and there is none (APPROVALS L,
 2026-12-22). The only Sitemap: directive we can publish sits under the project
 path and is never read. This adds
@@ -20,7 +20,7 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "content", "site")
-SITEMAP = "https://deuxego.github.io/tronergy-energy-price/sitemap.xml"
+SITEMAP = "https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml"
 LINK = f'<link rel="sitemap" type="application/xml" href="{SITEMAP}">'
 ANCHOR = re.compile(r'^(<link rel="canonical" href="[^"]+">)[ \t]*$', re.M)
 

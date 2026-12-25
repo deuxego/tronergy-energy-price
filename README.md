@@ -2,7 +2,7 @@
 
 Check what a USDT TRC-20 transfer costs on TRON right now. No API key.
 
-- **[Read the live price](https://deuxego.github.io/tronergy-energy-price/)**
+- **[Read the live price](https://vladyslav-prytula.github.io/tronergy-energy-price/)**
 - **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n
 - **[Send USDT without TRX](https://docs.tronergy.io/docs/guides/send-usdt)**
 
@@ -20,7 +20,7 @@ About 65,000 energy if the recipient already holds USDT, and about 131,000 if th
 
 ## Who pays the USDT fee on TRON?
 
-Most transfers burn no TRX for energy. In one week of December 2026, 91.1% of successful direct USDT transfers used staked, delegated or rented energy, and 7.8% burned TRX for all of it. See [the study, its limits and the data](https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html).
+Most transfers burn no TRX for energy. In one week of December 2026, 91.1% of successful direct USDT transfers used staked, delegated or rented energy, and 7.8% burned TRX for all of it. See [the study, its limits and the data](https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html).
 
 ## Why did my USDT transfer fail with OUT_OF_ENERGY?
 
@@ -35,7 +35,7 @@ curl "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000"
 curl "https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&energy=65000"
 ```
 
-Prices change during the day. Every answer to the first request includes the time of the quote. The fields are described in the [price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html).
+Prices change during the day. Every answer to the first request includes the time of the quote. The fields are described in the [price API reference](https://vladyslav-prytula.github.io/tronergy-energy-price/price-api.html).
 
 ## Tronergy MCP server
 
@@ -77,7 +77,7 @@ Claude on the web, ChatGPT, all tools and the limits: [setup guide](https://docs
 
 ### Local server: price history and cheapest hours
 
-Download the `.mcpb` file from [Releases](https://github.com/deuxego/tronergy-energy-price/releases) and open it in Claude Desktop. This server runs on your computer, only reads prices, takes no key and has four tools:
+Download the `.mcpb` file from [Releases](https://github.com/vladyslav-prytula/tronergy-energy-price/releases) and open it in Claude Desktop. This server runs on your computer, only reads prices, takes no key and has four tools:
 
 - `get_energy_price`: current price for an amount of energy
 - `get_price_history`: lowest, highest and average price over up to 168 hours
@@ -90,22 +90,22 @@ To run it in another client, see [mcp/README.md](mcp/README.md).
 
 | Page | What it shows |
 |---|---|
-| [Price today](https://deuxego.github.io/tronergy-energy-price/) | Live cost of 65,000 and 131,000 energy, compared with burning TRX |
-| [Cheapest hours](https://deuxego.github.io/tronergy-energy-price/cheapest-time.html) | Average price for each UTC hour |
-| [Who pays the USDT fee](https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html) | One week of TRON blocks, with method and CSV files |
-| [TRON fee statistics](https://deuxego.github.io/tronergy-energy-price/tron-fee-statistics.html) | Monthly fee numbers with a CSV file |
-| [Fees at volume](https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) | Monthly cost for 1,000 to 100,000 transfers |
-| [Gasless API](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) | Sending USDT from a wallet with no TRX |
-| [Price data](https://deuxego.github.io/tronergy-energy-price/data.html) | The hourly dataset and how it is made |
-| [Price widget](https://deuxego.github.io/tronergy-energy-price/widget.html) | A live price card for your site |
+| [Price today](https://vladyslav-prytula.github.io/tronergy-energy-price/) | Live cost of 65,000 and 131,000 energy, compared with burning TRX |
+| [Cheapest hours](https://vladyslav-prytula.github.io/tronergy-energy-price/cheapest-time.html) | Average price for each UTC hour |
+| [Who pays the USDT fee](https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html) | One week of TRON blocks, with method and CSV files |
+| [TRON fee statistics](https://vladyslav-prytula.github.io/tronergy-energy-price/tron-fee-statistics.html) | Monthly fee numbers with a CSV file |
+| [Fees at volume](https://vladyslav-prytula.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) | Monthly cost for 1,000 to 100,000 transfers |
+| [Gasless API](https://vladyslav-prytula.github.io/tronergy-energy-price/gasless-trc20-api.html) | Sending USDT from a wallet with no TRX |
+| [Price data](https://vladyslav-prytula.github.io/tronergy-energy-price/data.html) | The hourly dataset and how it is made |
+| [Price widget](https://vladyslav-prytula.github.io/tronergy-energy-price/widget.html) | A live price card for your site |
 | [Fee calculator for your site](https://tronergy.io/tools/usdt-fee-widget) | A USDT transfer calculator to embed, in 8 languages, without cookies |
-| [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html), [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html) | The older one-file clients, replaced by the [official packages](https://github.com/Tronergy/tronergy-packages) |
-| [MCP server](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) | Setup and example answers |
-| [Uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) | Checks of the price API and the hours without a quote |
+| [Python SDK](https://vladyslav-prytula.github.io/tronergy-energy-price/python-sdk.html), [Node.js SDK](https://vladyslav-prytula.github.io/tronergy-energy-price/node-sdk.html) | The older one-file clients, replaced by the [official packages](https://github.com/Tronergy/tronergy-packages) |
+| [MCP server](https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html) | Setup and example answers |
+| [Uptime record](https://vladyslav-prytula.github.io/tronergy-energy-price/uptime.html) | Checks of the price API and the hours without a quote |
 
 ## Contributing
 
-Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), or [open an issue](https://github.com/deuxego/tronergy-energy-price/issues/new/choose) for a wrong price, an SDK bug or a missing example.
+Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), or [open an issue](https://github.com/vladyslav-prytula/tronergy-energy-price/issues/new/choose) for a wrong price, an SDK bug or a missing example.
 
 ## Licence
 

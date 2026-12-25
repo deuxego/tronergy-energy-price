@@ -2,7 +2,7 @@
 """Submit the microsite URLs to IndexNow (Bing/Yandex/Seznam/Naver) after a push.
 
 Key file lives in the site repo root: <key>.txt  and must be live at
-https://deuxego.github.io/tronergy-energy-price/<key>.txt before submitting.
+https://vladyslav-prytula.github.io/tronergy-energy-price/<key>.txt before submitting.
 
 Usage: python3 tools/indexnow_submit.py [key]
 """
@@ -11,8 +11,8 @@ import json, os, ssl, sys, urllib.request
 CA = "/etc/ssl/cert.pem"
 TLS = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
 
-BASE = "https://deuxego.github.io/tronergy-energy-price/"
-HOST = "deuxego.github.io"
+BASE = "https://vladyslav-prytula.github.io/tronergy-energy-price/"
+HOST = "vladyslav-prytula.github.io"
 PATHS = ["", "cheapest-time.html", "widget.html", "usdt-trc20-fees-at-volume.html",
          "gasless-trc20-api.html", "price-api.html", "python-sdk.html", "node-sdk.html",
          "mcp-server.html", "data.html", "llms.txt", "uptime.html",

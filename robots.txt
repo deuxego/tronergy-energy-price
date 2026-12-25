@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deuxego.github.io/tronergy-energy-price/sitemap.xml
+Sitemap: https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml

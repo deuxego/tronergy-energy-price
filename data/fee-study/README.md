@@ -31,7 +31,7 @@ Then read `who-pays-usdt-fees.html` once and check that every sentence still fit
 
 `local/rows.json` holds wallet addresses. Git ignores that folder. Do not publish the file.
 
-Method and limits: https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html
+Method and limits: https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html
 
 Licence: CC BY 4.0, credit Tronergy with a link to https://tronergy.io.
 

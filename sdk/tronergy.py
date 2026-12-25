@@ -19,7 +19,7 @@ Covers the Tronergy relay API (https://docs.tronergy.io):
 Every response is returned as the parsed JSON dict. Errors raise TronergyError
 with .status, .code (the API's `error` string), .message, .hint, .details.
 
-Docs: https://docs.tronergy.io  ·  Source: https://github.com/deuxego/tronergy-energy-price/tree/main/sdk
+Docs: https://docs.tronergy.io  ·  Source: https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/sdk
 """
 
 from __future__ import annotations

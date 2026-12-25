@@ -27,7 +27,7 @@ Data source: `https://apiv2.tronergy.io/api/relayer_tron/public/{rate,price-hist
 
 ## Install in one click
 
-Download `tronergy-energy-price-mcp.mcpb` from the [releases page](https://github.com/deuxego/tronergy-energy-price/releases) and open it with Claude Desktop. No account, key or wallet is needed.
+Download `tronergy-energy-price-mcp.mcpb` from the [releases page](https://github.com/vladyslav-prytula/tronergy-energy-price/releases) and open it with Claude Desktop. No account, key or wallet is needed.
 
 ## Run
 
@@ -56,5 +56,5 @@ Add it to your client, e.g. Claude Desktop `claude_desktop_config.json`:
 - Wrong input is refused with a clear message, never replaced by a default. `energy` is a whole number from 32,000 to 6,500,000.
 - The public `/rate` endpoint quotes up to 6,500,000 energy per request. `estimate_transfer_cost` asks for
   larger totals in parts.
-- Docs page: https://deuxego.github.io/tronergy-energy-price/mcp-server.html
+- Docs page: https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html
 - Code licence: MIT.

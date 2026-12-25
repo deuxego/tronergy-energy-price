@@ -6,10 +6,10 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>TRON Energy Price API — Free JSON Endpoint, No Key (Live)</title>
 <meta name="description" content="A free, keyless, CORS-enabled JSON API for the live TRON energy price: 65,000 and 131,000 energy in TRX and SUN, 168 hourly history points, and the all-in per-transaction cost of a USDT transfer. Endpoints, fields, and copy-paste examples.">
-<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/price-api.html">
-<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
+<link rel="canonical" href="https://vladyslav-prytula.github.io/tronergy-energy-price/price-api.html">
+<link rel="sitemap" type="application/xml" href="https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"TRON Energy Price API — free JSON endpoint, no key","url":"https://deuxego.github.io/tronergy-energy-price/price-api.html","description":"Free, keyless, CORS-enabled JSON API for the live TRON energy price (65,000 and 131,000 energy) and hourly price history.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareApplication","name":"Tronergy public price API","applicationCategory":"DeveloperApplication","operatingSystem":"Any"}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"TRON Energy Price API — free JSON endpoint, no key","url":"https://vladyslav-prytula.github.io/tronergy-energy-price/price-api.html","description":"Free, keyless, CORS-enabled JSON API for the live TRON energy price (65,000 and 131,000 energy) and hourly price history.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareApplication","name":"Tronergy public price API","applicationCategory":"DeveloperApplication","operatingSystem":"Any"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -125,7 +125,7 @@ print(r["priceTrx"], "TRX for 65,000 energy at", r["quotedAt"])</code></pre>
 
 <h2>Embed the live price on your site</h2>
 <p class="muted">One iframe plus a two-line inline script that resizes it on narrow screens; it reads the public API in the visitor's browser and carries a timestamp. Without the script the card still works — on desktop widths it fits in 330 px.</p>
-<pre tabindex="0"><code>&lt;iframe id="tronergy-price" src="https://deuxego.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;
+<pre tabindex="0"><code>&lt;iframe id="tronergy-price" src="https://vladyslav-prytula.github.io/tronergy-energy-price/widget.html" width="100%" height="330" style="border:0;max-width:540px" loading="lazy" title="TRON energy price (live)"&gt;&lt;/iframe&gt;
 &lt;script&gt;addEventListener("message",function(e){var d=e.data,f=document.getElementById("tronergy-price");if(d&amp;&amp;d.type==="tronergy-widget-height"&amp;&amp;f&amp;&amp;e.source===f.contentWindow)f.style.height=d.height+"px";});&lt;/script&gt;</code></pre>
 <p class="muted"><a href="widget.html">Open the widget on its own →</a></p>
 

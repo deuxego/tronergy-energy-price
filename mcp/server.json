@@ -6,7 +6,7 @@
   "version": "2.1.0",
   "websiteUrl": "https://docs.tronergy.io/docs/guides/mcp",
   "repository": {
-    "url": "https://github.com/deuxego/tronergy-energy-price",
+    "url": "https://github.com/vladyslav-prytula/tronergy-energy-price",
     "source": "github",
     "subfolder": "mcp"
   },

@@ -18,7 +18,7 @@
 // Every method resolves to the parsed JSON body. Errors throw TronergyError with
 // .status, .code (the API's `error` string), .message, .hint, .details, .body.
 //
-// Docs: https://docs.tronergy.io  ·  Source: https://github.com/deuxego/tronergy-energy-price/tree/main/sdk
+// Docs: https://docs.tronergy.io  ·  Source: https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/sdk
 
 export const VERSION = "1.0.1";
 export const DEFAULT_BASE_URL = "https://apiv2.tronergy.io";

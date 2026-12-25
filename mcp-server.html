@@ -6,10 +6,10 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>TRON Energy Price MCP Server — Live Price for AI Agents (Free, No Key)</title>
 <meta name="description" content="A single-file, zero-dependency MCP server that gives Claude, Cursor and other AI agents four tools: live TRON energy price, price history summary, cheapest UTC hours, and transfer-cost estimate. Reads the public Tronergy price API, no key required.">
-<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/mcp-server.html">
-<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
+<link rel="canonical" href="https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html">
+<link rel="sitemap" type="application/xml" href="https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"TRON Energy Price MCP Server — live price tools for AI agents","url":"https://deuxego.github.io/tronergy-energy-price/mcp-server.html","description":"Single-file MCP server (stdio, zero dependencies) exposing TRON energy price, price history, cheapest hours and transfer-cost estimate from the public Tronergy API.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareSourceCode","name":"tronergy-mcp","programmingLanguage":"JavaScript","codeRepository":"https://github.com/deuxego/tronergy-energy-price/tree/main/mcp"}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"TRON Energy Price MCP Server — live price tools for AI agents","url":"https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html","description":"Single-file MCP server (stdio, zero dependencies) exposing TRON energy price, price history, cheapest hours and transfer-cost estimate from the public Tronergy API.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareSourceCode","name":"tronergy-mcp","programmingLanguage":"JavaScript","codeRepository":"https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/mcp"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -67,7 +67,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <h2>Install</h2>
 <p><strong>No install:</strong> Tronergy also serves an MCP endpoint over streamable HTTP at <code>https://docs.tronergy.io/mcp</code>. Without an account it reads live prices and prepares energy orders that you pay from your own wallet. At <code>https://docs.tronergy.io/mcp/account</code> you sign in, and if you allow spending it can also rent energy and relay USDT transfers that you signed, up to your limit. See the <a href="https://docs.tronergy.io/docs/guides/mcp">setup and tool list</a>. The local server below only reads prices.</p>
 <p>Save the file anywhere on your machine:</p>
-<pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/mcp/tronergy-mcp.mjs
+<pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/vladyslav-prytula/tronergy-energy-price/main/mcp/tronergy-mcp.mjs
 node tronergy-mcp.mjs   # speaks JSON-RPC on stdin/stdout; wait for your client to connect</code></pre>
 
 <h3>Claude Desktop / Claude Code</h3>
@@ -121,7 +121,7 @@ node tronergy-mcp.mjs   # speaks JSON-RPC on stdin/stdout; wait for your client 
 <a href="node-sdk.html">Older one-file client for Node.js →</a><br>
 <a href="/tronergy-energy-price/">Today's live TRON energy price →</a></p>
 
-<footer>Data: Tronergy public price API, apiv2.tronergy.io — no key required for price reads. Source: github.com/deuxego/tronergy-energy-price (mcp/).</footer>
+<footer>Data: Tronergy public price API, apiv2.tronergy.io — no key required for price reads. Source: github.com/vladyslav-prytula/tronergy-energy-price (mcp/).</footer>
 </main>
 <script>
 (() => {

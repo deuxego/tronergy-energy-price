@@ -2,7 +2,7 @@
 // Tronergy price MCP server — stdio transport, zero dependencies (Node >= 18).
 // Reads the public, keyless Tronergy price API and exposes it as MCP tools.
 // Usage: node tronergy-mcp.mjs
-// Docs: https://deuxego.github.io/tronergy-energy-price/mcp-server.html
+// Docs: https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html
 
 const API = "https://apiv2.tronergy.io/api/relayer_tron/public";
 const BURN_SUN_PER_ENERGY = 100; // TRON burns 100 SUN per energy unit

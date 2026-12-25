@@ -12,34 +12,34 @@
 - [Price feed: all-in USDT transfer cost](https://apiv2.tronergy.io/api/relayer_tron/public/price-feed) — JSON: usdtTransfer totals (energy + bandwidth + network fee) for a 65k and a 131k transfer, plus the energy-only quotes
 
 ## Pages (this site)
-- [TRON energy price today](https://deuxego.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
-- [When is TRON energy cheapest?](https://deuxego.github.io/tronergy-energy-price/cheapest-time.html) — 7-day average by UTC hour; cheapest window 04:00–06:00 UTC, dearest 16:00–19:00 UTC
-- [Who pays the USDT fee on TRON](https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html) — one week of blocks (17 to 24 December 2026): 91.1% of successful direct USDT transfers burned no TRX for energy, 7.8% burned TRX for all of it; method, limits and CSV
-- [TRON fee statistics](https://deuxego.github.io/tronergy-energy-price/tron-fee-statistics.html) — monthly: energy per USDT transfer, network prices, share of transfers that burn TRX, Tronergy price range
-- [API uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) — one incident on 20 December 2026 (14 h 48 min), the hours without a quote and the checks since
-- [USDT TRC-20 fees at volume](https://deuxego.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) — 1,000 to 100,000 transfers/month
-- [Send USDT without TRX (gasless API)](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 25
-- [Price API reference](https://deuxego.github.io/tronergy-energy-price/price-api.html)
-- [Hourly price dataset (CSV/JSON, CC BY 4.0)](https://deuxego.github.io/tronergy-energy-price/data.html)
+- [TRON energy price today](https://vladyslav-prytula.github.io/tronergy-energy-price/) — live 65k/131k cost vs burning TRX
+- [When is TRON energy cheapest?](https://vladyslav-prytula.github.io/tronergy-energy-price/cheapest-time.html) — 7-day average by UTC hour; cheapest window 04:00–06:00 UTC, dearest 16:00–19:00 UTC
+- [Who pays the USDT fee on TRON](https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html) — one week of blocks (17 to 24 December 2026): 91.1% of successful direct USDT transfers burned no TRX for energy, 7.8% burned TRX for all of it; method, limits and CSV
+- [TRON fee statistics](https://vladyslav-prytula.github.io/tronergy-energy-price/tron-fee-statistics.html) — monthly: energy per USDT transfer, network prices, share of transfers that burn TRX, Tronergy price range
+- [API uptime record](https://vladyslav-prytula.github.io/tronergy-energy-price/uptime.html) — one incident on 20 December 2026 (14 h 48 min), the hours without a quote and the checks since
+- [USDT TRC-20 fees at volume](https://vladyslav-prytula.github.io/tronergy-energy-price/usdt-trc20-fees-at-volume.html) — 1,000 to 100,000 transfers/month
+- [Send USDT without TRX (gasless API)](https://vladyslav-prytula.github.io/tronergy-energy-price/gasless-trc20-api.html) — sponsored_broadcast flow, batch up to 25
+- [Price API reference](https://vladyslav-prytula.github.io/tronergy-energy-price/price-api.html)
+- [Hourly price dataset (CSV/JSON, CC BY 4.0)](https://vladyslav-prytula.github.io/tronergy-energy-price/data.html)
 - [Official packages for TypeScript, Python, PHP and n8n](https://github.com/Tronergy/tronergy-packages) — on npm and PyPI as `tronergy`, on Packagist as `tronergy/tronergy-php`; the n8n node installs from GitHub
-- Older one-file clients, replaced by the packages: [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html) · [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html)
-- [MCP server for AI agents](https://deuxego.github.io/tronergy-energy-price/mcp-server.html)
-- [Embeddable live price widget](https://deuxego.github.io/tronergy-energy-price/widget.html)
+- Older one-file clients, replaced by the packages: [Python SDK](https://vladyslav-prytula.github.io/tronergy-energy-price/python-sdk.html) · [Node.js SDK](https://vladyslav-prytula.github.io/tronergy-energy-price/node-sdk.html)
+- [MCP server for AI agents](https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html)
+- [Embeddable live price widget](https://vladyslav-prytula.github.io/tronergy-energy-price/widget.html)
 - [Embeddable USDT fee calculator, 8 languages](https://tronergy.io/tools/usdt-fee-widget)
 
 ## Machine-readable data
-- [Hourly average price CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")
-- [Same data as JSON](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
-- [Every hour behind the averages (CSV)](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-points.csv) — one row per hour with price, basis and observed (yes only if Tronergy quoted the price in that hour), CC BY 4.0
-- [TRON fee statistics CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-fee-statistics.csv) — one row per number and month (CC BY 4.0)
-- [USDT fee study, totals by hour](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-hour.csv) · [by result](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-result.csv) · [by block](https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-block.csv) (CC BY 4.0)
-- [Last-known price snapshot + uptime log (JSON)](https://deuxego.github.io/tronergy-energy-price/data/price.json) — the last successful /rate quote for 65k and 131k energy with its quotedAt, age_seconds and a stale flag (true if the probe failed or the quote is older than 1h); probe history in [uptime-log.json](https://deuxego.github.io/tronergy-energy-price/data/uptime-log.json). A fallback snapshot, not a price list — for the live quote use the rate endpoint above
-- [Sitemap](https://deuxego.github.io/tronergy-energy-price/sitemap.xml)
+- [Hourly average price CSV](https://vladyslav-prytula.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")
+- [Same data as JSON](https://vladyslav-prytula.github.io/tronergy-energy-price/data/tron-energy-price-hourly.json)
+- [Every hour behind the averages (CSV)](https://vladyslav-prytula.github.io/tronergy-energy-price/data/tron-energy-price-points.csv) — one row per hour with price, basis and observed (yes only if Tronergy quoted the price in that hour), CC BY 4.0
+- [TRON fee statistics CSV](https://vladyslav-prytula.github.io/tronergy-energy-price/data/tron-fee-statistics.csv) — one row per number and month (CC BY 4.0)
+- [USDT fee study, totals by hour](https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-hour.csv) · [by result](https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-result.csv) · [by block](https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-block.csv) (CC BY 4.0)
+- [Last-known price snapshot + uptime log (JSON)](https://vladyslav-prytula.github.io/tronergy-energy-price/data/price.json) — the last successful /rate quote for 65k and 131k energy with its quotedAt, age_seconds and a stale flag (true if the probe failed or the quote is older than 1h); probe history in [uptime-log.json](https://vladyslav-prytula.github.io/tronergy-energy-price/data/uptime-log.json). A fallback snapshot, not a price list — for the live quote use the rate endpoint above
+- [Sitemap](https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml)
 
 ## For AI agents
 - [MCP server `io.tronergy/energy-price`](https://registry.modelcontextprotocol.io/v0/servers/io.tronergy%2Fenergy-price/versions/latest) — the official MCP registry entry, v2.1.0, for the hosted server
 - **Hosted MCP endpoint, no install:** `https://docs.tronergy.io/mcp` (streamable HTTP). Without an account: live prices, price history and energy orders that you pay from your own wallet. With your account: `https://docs.tronergy.io/mcp/account`, sign in in the browser, no API key. It reads the balance and orders and, if you allow spending up to a limit, rents energy and relays USDT transfers that you signed. Servers and scripts send an API key in `x-api-key` to the first address. [Guide](https://docs.tronergy.io/docs/guides/mcp)
-- [Local MCP server](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) — a download with four read-only price tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`, `estimate_transfer_cost`
+- [Local MCP server](https://vladyslav-prytula.github.io/tronergy-energy-price/mcp-server.html) — a download with four read-only price tools: `get_energy_price`, `get_price_history`, `get_cheapest_hours`, `estimate_transfer_cost`
 
 ## Docs
 - [Tronergy documentation](https://docs.tronergy.io) · [llms-full.txt](https://docs.tronergy.io/llms-full.txt)

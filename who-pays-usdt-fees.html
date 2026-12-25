@@ -6,8 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Who Pays TRON's USDT Fee? One Week, 159,210 Calls</title>
 <meta name="description" content="91.1% of USDT transfers on TRON burned no TRX for energy, 17 to 24 December 2026. Method, limits and CSV files.">
-<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html">
-<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
+<link rel="canonical" href="https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html">
+<link rel="sitemap" type="application/xml" href="https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml">
 <meta property="og:title" content="Who Pays TRON's USDT Fee? One Week, 159,210 Calls">
 <meta property="og:description" content="91.1% of USDT transfers on TRON burned no TRX for energy, 17 to 24 December 2026. Method, limits and CSV files.">
 <meta property="og:type" content="article">
@@ -40,7 +40,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 @media(max-width:620px){h1{font-size:28px}.facts{grid-template-columns:1fr}.fact{padding:14px 16px}.fact b{font-size:26px}th,td{padding:8px 9px}.ticks span:nth-child(3n+2),.ticks span:nth-child(3n+3){visibility:hidden}.ticks span{overflow:visible;white-space:nowrap}}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Dataset", "url": "https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Tronergy", "url": "https://tronergy.io"}, "name": "Who pays the TRON fee for USDT transfers", "temporalCoverage": "2026-12-17T01:11:39Z/2026-12-24T01:08:27Z", "description": "Totals from 2,100 sampled TRON blocks: how direct USDT transfers paid for energy, by hour, by result and by block.", "variableMeasured": ["share of transfers that burned TRX for energy", "TRX burned for energy", "share of transfers that paid for bandwidth", "energy per transfer"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-hour.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-result.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://deuxego.github.io/tronergy-energy-price/data/fee-study/2026-12/by-block.csv"}]}
+{"@context": "https://schema.org", "@type": "Dataset", "url": "https://vladyslav-prytula.github.io/tronergy-energy-price/who-pays-usdt-fees.html", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Tronergy", "url": "https://tronergy.io"}, "name": "Who pays the TRON fee for USDT transfers", "temporalCoverage": "2026-12-17T01:11:39Z/2026-12-24T01:08:27Z", "description": "Totals from 2,100 sampled TRON blocks: how direct USDT transfers paid for energy, by hour, by result and by block.", "variableMeasured": ["share of transfers that burned TRX for energy", "TRX burned for energy", "share of transfers that paid for bandwidth", "energy per transfer"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-hour.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-result.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vladyslav-prytula.github.io/tronergy-energy-price/data/fee-study/2026-12/by-block.csv"}]}
 </script>
 </head>
 <body>
@@ -93,10 +93,10 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:v
 <h2>Data and script</h2>
 <p><a class="btn" href="data/fee-study/2026-12/by-hour.csv" download>Totals by hour (CSV)</a><a class="btn" href="data/fee-study/2026-12/by-result.csv" download>Totals by result (CSV)</a><a class="btn" href="data/fee-study/2026-12/by-block.csv" download>Totals by block (CSV)</a></p>
 <p>The block file lists the 2,099 blocks that held USDT calls. One more block held none. You can read any of them again and compare. We publish totals only, no wallet addresses.</p>
-<pre tabindex="0"><code>git clone https://github.com/deuxego/tronergy-energy-price
+<pre tabindex="0"><code>git clone https://github.com/vladyslav-prytula/tronergy-energy-price
 cd tronergy-energy-price
 python3 tools/fee_study.py check data/fee-study/2026-12/by-block.csv --blocks 20</code></pre>
-<p>Our own price for each hour of that week, with the method and a case where another seller cost less, is in the <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/data/fee-study#our-price-by-hour">notes next to the data</a>.</p>
+<p>Our own price for each hour of that week, with the method and a case where another seller cost less, is in the <a href="https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/data/fee-study#our-price-by-hour">notes next to the data</a>.</p>
 <p>See also the <a href="tron-fee-statistics.html">monthly TRON fee statistics</a>.</p>
 <footer>Published by <a href="https://tronergy.io">Tronergy</a>. We rent TRON energy, so we have an interest in this topic. Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, credit Tronergy with a link to this page.</footer>
 </main>

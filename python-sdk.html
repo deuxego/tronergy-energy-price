@@ -6,10 +6,10 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Tronergy Python SDK: official package and older one-file client</title>
 <meta name="description" content="Install the official Tronergy Python package, or keep using the older one-file client: live TRON energy price without a key, rent energy, relay signed USDT-TRC20 transactions (gasless), batch up to 25 relays, poll or stream status. Python 3.9+, stdlib only.">
-<link rel="canonical" href="https://deuxego.github.io/tronergy-energy-price/python-sdk.html">
-<link rel="sitemap" type="application/xml" href="https://deuxego.github.io/tronergy-energy-price/sitemap.xml">
+<link rel="canonical" href="https://vladyslav-prytula.github.io/tronergy-energy-price/python-sdk.html">
+<link rel="sitemap" type="application/xml" href="https://vladyslav-prytula.github.io/tronergy-energy-price/sitemap.xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Tronergy Python SDK: official package and older one-file client","url":"https://deuxego.github.io/tronergy-energy-price/python-sdk.html","description":"The official Python package, and the older single-file, zero-dependency client for the Tronergy API: keyless price reads, energy rental, sponsored broadcast relay, batch relays, status polling and SSE streaming.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareSourceCode","name":"tronergy-python","programmingLanguage":"Python","codeRepository":"https://github.com/deuxego/tronergy-energy-price/tree/main/sdk"}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Tronergy Python SDK: official package and older one-file client","url":"https://vladyslav-prytula.github.io/tronergy-energy-price/python-sdk.html","description":"The official Python package, and the older single-file, zero-dependency client for the Tronergy API: keyless price reads, energy rental, sponsored broadcast relay, batch relays, status polling and SSE streaming.","author":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"publisher":{"@type":"Organization","name":"Tronergy","url":"https://tronergy.io"},"about":{"@type":"SoftwareSourceCode","name":"tronergy-python","programmingLanguage":"Python","codeRepository":"https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/sdk"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -49,7 +49,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <h2>Use the official package for new projects</h2>
 <p>The <a href="https://github.com/Tronergy/tronergy-packages/tree/main/packages/python">official Python package</a> replaces the one-file client on this page. It needs Python 3.9 or newer, and it can also build a USDT transfer for your code to sign.</p>
 <pre tabindex="0"><code>pip install https://github.com/Tronergy/tronergy-packages/releases/download/python-v1.0.0/tronergy-1.0.0-py3-none-any.whl</code></pre>
-<p class="muted">The package is not on PyPI yet, so install it only from this link. The one-file client below still works for existing users. <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk#move-to-the-packages">What changes when you move →</a></p>
+<p class="muted">The package is not on PyPI yet, so install it only from this link. The one-file client below still works for existing users. <a href="https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/sdk#move-to-the-packages">What changes when you move →</a></p>
 
 <h2>About the one-file client</h2>
 <p>The older client for the <a href="https://docs.tronergy.io">Tronergy API</a> in <strong>one Python file</strong> — standard library only, Python 3.9+, nothing to install. It covers both halves of the product: the public price API (no key) and the keyed relay API — rent energy to any address, or relay a user-signed USDT-TRC20 transaction so the sender needs zero TRX.</p>
@@ -60,9 +60,9 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 </div>
 
 <h2>Get the one-file client</h2>
-<pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/deuxego/tronergy-energy-price/main/sdk/tronergy.py
+<pre tabindex="0"><code>curl -O https://raw.githubusercontent.com/vladyslav-prytula/tronergy-energy-price/main/sdk/tronergy.py
 # or vendor it under your project: vendor/tronergy.py — one file, no requirements.txt change</code></pre>
-<p class="muted">Source and tests: <a href="https://github.com/deuxego/tronergy-energy-price/tree/main/sdk">github.com/deuxego/tronergy-energy-price/sdk</a>.</p>
+<p class="muted">Source and tests: <a href="https://github.com/vladyslav-prytula/tronergy-energy-price/tree/main/sdk">github.com/vladyslav-prytula/tronergy-energy-price/sdk</a>.</p>
 
 <h2>Prices without a key</h2>
 <pre tabindex="0"><code>from tronergy import Tronergy
@@ -137,7 +137,7 @@ for event in tg.stream(op["operationId"]):         # Server-Sent Events, one dic
 <a href="gasless-trc20-api.html">Gasless TRC-20 transfers over the API, step by step →</a><br>
 <a href="/tronergy-energy-price/">Today's live TRON energy price →</a></p>
 
-<footer>Data: Tronergy public price API, apiv2.tronergy.io — no key for price reads. Source: github.com/deuxego/tronergy-energy-price (sdk/).</footer>
+<footer>Data: Tronergy public price API, apiv2.tronergy.io — no key for price reads. Source: github.com/vladyslav-prytula/tronergy-energy-price (sdk/).</footer>
 </main>
 <script>
 (() => {
