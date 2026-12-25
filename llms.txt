@@ -25,6 +25,7 @@
 - Older one-file clients, replaced by the packages: [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html) · [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html)
 - [MCP server for AI agents](https://deuxego.github.io/tronergy-energy-price/mcp-server.html)
 - [Embeddable live price widget](https://deuxego.github.io/tronergy-energy-price/widget.html)
+- [Embeddable USDT fee calculator, 8 languages](https://tronergy.io/tools/usdt-fee-widget)
 
 ## Machine-readable data
 - [Hourly average price CSV](https://deuxego.github.io/tronergy-energy-price/data/tron-energy-price-hourly.csv) — 24 rows (UTC hour, average, min, max) over the trailing 7 days, licence CC BY 4.0 (credit "Tronergy, tronergy.io")

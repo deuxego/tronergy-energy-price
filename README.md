@@ -98,6 +98,7 @@ To run it in another client, see [mcp/README.md](mcp/README.md).
 | [Gasless API](https://deuxego.github.io/tronergy-energy-price/gasless-trc20-api.html) | Sending USDT from a wallet with no TRX |
 | [Price data](https://deuxego.github.io/tronergy-energy-price/data.html) | The hourly dataset and how it is made |
 | [Price widget](https://deuxego.github.io/tronergy-energy-price/widget.html) | A live price card for your site |
+| [Fee calculator for your site](https://tronergy.io/tools/usdt-fee-widget) | A USDT transfer calculator to embed, in 8 languages, without cookies |
 | [Python SDK](https://deuxego.github.io/tronergy-energy-price/python-sdk.html), [Node.js SDK](https://deuxego.github.io/tronergy-energy-price/node-sdk.html) | The older one-file clients, replaced by the [official packages](https://github.com/Tronergy/tronergy-packages) |
 | [MCP server](https://deuxego.github.io/tronergy-energy-price/mcp-server.html) | Setup and example answers |
 | [Uptime record](https://deuxego.github.io/tronergy-energy-price/uptime.html) | Checks of the price API and the hours without a quote |
