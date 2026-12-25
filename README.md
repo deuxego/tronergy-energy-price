@@ -6,7 +6,7 @@ Check what a USDT TRC-20 transfer costs on TRON right now. No API key.
 - **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n
 - **[Send USDT without TRX](https://docs.tronergy.io/docs/guides/send-usdt)**
 
-This repository contains the average, minimum and maximum price for each UTC hour over the last 7 days, as CSV and JSON: [`data/tron-energy-price-hourly.csv`](data/tron-energy-price-hourly.csv) and [`data/tron-energy-price-hourly.json`](data/tron-energy-price-hourly.json). It is published by Tronergy, which sells TRON energy, and shows Tronergy's own prices.
+This repository contains the average, minimum and maximum price for each UTC hour over the last 7 days, as CSV and JSON: [`data/tron-energy-price-hourly.csv`](data/tron-energy-price-hourly.csv) and [`data/tron-energy-price-hourly.json`](data/tron-energy-price-hourly.json). Every hour behind those averages is in [`data/tron-energy-price-points.csv`](data/tron-energy-price-points.csv), marked as quoted in that hour or not. The data is published by Tronergy, which sells TRON energy, and shows Tronergy's own prices.
 
 ## What time of day is TRON energy cheapest?
 

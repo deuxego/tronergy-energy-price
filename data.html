@@ -93,7 +93,7 @@ pre code{overflow-wrap:normal}code{overflow-wrap:anywhere}@media(max-width:620px
 <div class="box">
 <p style="margin:0 0 8px"><code>tron-energy-price-hourly.csv</code> — 24 rows: <code>hour_utc, avg_trx_per_65k, min_trx_per_65k, max_trx_per_65k, samples, avg_sun_per_energy</code>.</p>
 <p style="margin:0 0 8px"><code>tron-energy-price-hourly.json</code> — same rows under <code>hourly</code>, plus <code>generated_at</code>, <code>window</code> (from/to), <code>energy</code>, <code>source</code> URL and licence.</p>
-<p style="margin:0 0 8px"><code>tron-energy-price-points.csv</code> — one row for each hour in the window: <code>hour_utc, energy, price_trx, sun_per_energy, basis, observed, source_url</code>. Rows with <code>observed</code> = <code>no</code> repeat an older price or have none. Leave them out, and you get the averages above.</p>
+<p style="margin:0 0 8px"><code>tron-energy-price-points.csv</code> — one row for each hour in the window: <code>hour_utc, energy, price_trx, sun_per_energy, basis, observed, source_url</code>. <code>observed</code> is <code>yes</code> only when we quoted the price in that hour. The other rows have one of three values in <code>basis</code>: <code>carried</code> repeats an older price, <code>sale</code> is the average price sold in that hour, and <code>none</code> has no price. Leave these rows out, and you get the averages above.</p>
 <p class="muted" style="margin:0">Source endpoint (no key, CORS open): <code>GET https://apiv2.tronergy.io/api/relayer_tron/public/price-history?hours=168&amp;energy=65000</code>. 1 TRX = 1,000,000 SUN; price per unit of energy = avg TRX ÷ 65,000 × 1,000,000.</p>
 </div>
 
