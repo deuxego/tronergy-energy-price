@@ -5,6 +5,7 @@ Fetches the public price-history endpoint (no key), aggregates 168 hourly
 points by UTC hour of day and writes:
   data/tron-energy-price-hourly.json
   data/tron-energy-price-hourly.csv
+  data/tron-energy-price-points.csv   every hour behind the averages, with its basis
 
 Usage: python3 tools/update_hourly_dataset.py [--energy 65000] [--hours 168]
 """
@@ -17,6 +18,20 @@ SITE = os.path.join(ROOT, "content", "site") if os.path.isdir(os.path.join(ROOT,
 OUT = os.path.join(SITE, "data")
 API = "https://apiv2.tronergy.io/api/relayer_tron/public/price-history"
 
+
+POINT_COLUMNS = ["hour_utc", "energy", "price_trx", "sun_per_energy", "basis", "observed", "source_url"]
+
+
+def point_rows(points, energy, url):
+    """One row per hour. Only basis=quote is a price we quoted in that hour; a carried hour repeats an older one."""
+    rows = []
+    for p in points:
+        price = p.get("priceTrx")
+        basis = p.get("basis") if price is not None else None
+        rows.append([p["time"][:19] + "Z", energy, "" if price is None else price,
+                     "" if price is None else p.get("sunPerEnergy"), basis or "none",
+                     "yes" if basis == "quote" else "no", url])
+    return rows
 
 
 def render_html(data, rows, pts, gen, n_carried=0):
@@ -83,8 +98,8 @@ def render_html(data, rows, pts, gen, n_carried=0):
     html, n9 = re.subn(r"Snapshot taken \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC by <code>tools/update_hourly_dataset\.py</code>",
                        f"Snapshot taken {snap} by <code>tools/update_hourly_dataset.py</code>", html, count=1)
 
-    html, n10 = re.subn(r"No smoothing, weighting or exclusion of outliers \u2014 rows are exactly what the API returned\.",
-                       f"Only points with basis=quote are counted ({n_carried} carried points in this window repeat the previous quote and are excluded \u2014 a carried hour is not an observation). Otherwise no smoothing, weighting or exclusion of outliers: each row is the mean of the quote points the API returned for that UTC hour.", html, count=1)
+    html, n10 = re.subn(r"\(\d+ carried points in this window repeat the previous quote and are excluded",
+                        f"({n_carried} carried points in this window repeat the previous quote and are excluded", html, count=1)
 
     missed = [k for k, n in zip("tbody blocks cheapest-pct snapshot lead-para temporalCoverage dateModified method-window method-snapshot method-basis".split(), [n1, n2, n3, n4, n5, n6, n7, n8, n9, n10]) if n != 1]
     open(path, "w").write(html)
@@ -109,8 +124,8 @@ def main():
     allp = [p for p in d["points"] if p.get("priceTrx") is not None]
     # basis=quote only: `carried` repeats the previous quote (an outage artefact) and
     # would count the same price twice-plus in the hour it lands in, skewing the average.
-    pts = [p for p in allp if (p.get("basis") or "quote") == "quote"]
-    n_carried = len(allp) - len(pts)
+    pts = [p for p in allp if p.get("basis") == "quote"]
+    n_carried = sum(p.get("basis") == "carried" for p in allp)
     by = defaultdict(list)
     for p in pts:
         by[int(p["time"][11:13])].append(float(p["priceTrx"]))
@@ -152,6 +167,10 @@ def main():
         w.writerow(["hour_utc", "avg_trx_per_65k", "min_trx_per_65k", "max_trx_per_65k", "samples", "avg_sun_per_energy"])
         for r in rows:
             w.writerow([r["hour_utc"], r["avg_trx"], r["min_trx"], r["max_trx"], r["samples"], r["avg_sun_per_energy"]])
+    with open(os.path.join(OUT, "tron-energy-price-points.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(POINT_COLUMNS)
+        w.writerows(point_rows(d["points"], a.energy, url))
     missed = render_html(d, rows, pts, gen, n_carried)
     print("data.html rewrite:", "OK" if missed == [] else f"UNMATCHED {missed}")
     print(json.dumps({"generated_at": gen, "window": d.get("window"), "points": len(pts),
