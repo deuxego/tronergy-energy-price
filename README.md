@@ -6,6 +6,16 @@ Check what a USDT TRC-20 transfer costs on TRON right now. No API key.
 - **[Install an official package](https://github.com/Tronergy/tronergy-packages#install)** for TypeScript, Python, PHP or n8n
 - **[Send USDT without TRX](https://docs.tronergy.io/docs/guides/send-usdt)**
 
+```sh
+curl "https://apiv2.tronergy.io/api/relayer_tron/public/rate?energy=65000"
+```
+
+```json
+{"ok":true,"currency":"TRX","energy":65000,"billedEnergy":65000,"priceTrx":"1.443500","priceSun":"1443500","sunPerEnergy":22.2077,"quotedAt":"2026-12-26T00:21:22.837Z"}
+```
+
+This is a real answer from 26 December 2026, 00:21 UTC. That much energy is enough for one USDT transfer to someone who already holds USDT. The energy cost 1.44 TRX. Without it the network burns about 6.5 TRX. Bandwidth is extra in both cases.
+
 This repository contains the average, minimum and maximum price for each UTC hour over the last 7 days, as CSV and JSON: [`data/tron-energy-price-hourly.csv`](data/tron-energy-price-hourly.csv) and [`data/tron-energy-price-hourly.json`](data/tron-energy-price-hourly.json). Every hour behind those averages is in [`data/tron-energy-price-points.csv`](data/tron-energy-price-points.csv), marked as quoted in that hour or not. The data is published by Tronergy, which sells TRON energy, and shows Tronergy's own prices.
 
 ## What time of day is TRON energy cheapest?
@@ -112,3 +122,5 @@ Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.
 Code: [MIT](LICENSE). Everything in the `data` folder: [CC BY 4.0](data/LICENSE), credit Tronergy with a link to https://tronergy.io.
 
 Made by [Tronergy](https://tronergy.io), a TRON energy rental service. Docs: https://docs.tronergy.io
+
+Built by [Vladyslav Prytula](https://vladyslav-prytula.github.io/). Available from January 2027: [book a 15-minute call](https://cal.com/vladyslav-sfnxbc/15min).
